@@ -1,0 +1,22 @@
+get more ideas from skimming through previous projects' sh**ty code
+
+
+interactingArea:
+	default behavior if parent doesn't have function
+interactableArea:
+	default behavior if parent doesn't have function
+
+basic title screen:
+
+2d player movement
+
+stat bar:
+	use or inherit from to do stuff
+
+gameglobal:
+	loading scenes
+	
+soundfx:
+	play any sound
+saveGame:
+	saving and loading from json
