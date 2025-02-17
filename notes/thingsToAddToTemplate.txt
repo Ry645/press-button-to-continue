@@ -1,4 +1,5 @@
 get more ideas from skimming through previous projects' sh**ty code
+and seeing repeating patterns
 
 
 interactingArea:
