@@ -20,11 +20,14 @@ basic title screen:
 
 stat node:
 	use or inherit from to store and act on a stat
+	premade inherited types: timer, health, stamina
 
 stat bar:
 	a bar that takes in a stat node reference
+	health, stamina
 stat label:
 	a label that takes in a stat node reference
+	timer
 
 
 gameglobal:
