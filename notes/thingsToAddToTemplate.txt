@@ -7,6 +7,8 @@ interactingArea:
 interactableArea:
 	default behavior if parent doesn't have function
 
+
+
 basic title screen:
 	play button
 	level buttons
