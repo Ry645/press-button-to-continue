@@ -8,6 +8,8 @@ interactableArea:
 	default behavior if parent doesn't have function
 
 basic title screen:
+	play button
+	level buttons
 
 2d player movement
 
@@ -16,7 +18,8 @@ stat bar:
 
 gameglobal:
 	loading scenes
-	
+	pause execution with F7
+	resource loader
 soundfx:
 	play any sound
 saveGame:
