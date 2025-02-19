@@ -1,29 +1,40 @@
 ## attached to an object that should be interacted with
-## most methods can be overriden to do something else or defined by parent
+## most methods can be overriden to do something else or defined by user
 
 extends Area2D
 class_name InteractableArea
 
+## the user this area will affect.
+## if null, defaults to parent.
+@export var user:Node2D
+
 #TEST test all of this
 
-## if the parent doesn't have a shader material, give it an outline shader on runtime
-## make all of its children use parent material as well
+## if the user doesn't have a shader material, give it an outline shader on runtime
+## make all of its children use user material as well
 func _ready() -> void:
-	var parent:Node = get_parent()
-	if parent is CanvasItem && parent.material == null:
-		parent.material = load("res://shaders/outline/outlineShader.tres").duplicate()
+	# if only user is null, then default to owner
+	# if both user and owner is null, then default to parent
+	if user == null:
+		user = owner
+		if owner == null:
+			user = get_parent()
+	
+	
+	# setting default material
+	if user.material == null:
+		user.material = load("res://shaders/outline/outlineShader.tres").duplicate()
 		
-		setPropertyForChildren(get_parent(), "use_parent_material", true)
+		setPropertyForChildren(user, "use_parent_material", true)
 	
 	#_testMethods() #don't uncomment this unless troubleshooting
 
-## can be overriden to do something else or defined by parent
+## can be overriden to do something else or defined by user
 ## otherwise shows and hides a default outline
 func hover(args:Array = []):
-	var parent:Node = get_parent()
-	# use parent method if present
-	if parent.has_method("hover"):
-		parent.hover()
+	# use user method if present
+	if user.has_method("hover"):
+		user.hover()
 		return
 	
 	# default method
@@ -32,46 +43,46 @@ func hover(args:Array = []):
 		await get_tree().physics_frame
 		hideOutline()
 
-## can be overriden to do something else or defined by parent
+## can be overriden to do something else or defined by user
 ## otherwise throws an error
 func interact(args:Array = []):
-	if !get_parent().has_method("interact"):
+	if !user.has_method("interact"):
 		# to catch mistakes
 		breakpoint
-		printerr("interact method not defined in", get_parent())
+		printerr("interact method not defined in", user)
 		return
 	
 	# default method
 	if canInteract(args):
-		get_parent().interact()
+		user.interact()
 
 ## if not defined, defaults to true
 func canHover(args:Array = []) -> bool:
-	if get_parent().has_method("canHover"):
-		return get_parent().canHover()
+	if user.has_method("canHover"):
+		return user.canHover(args)
 	
 	return true
 
 ## if not defined, defaults to true
 func canInteract(args:Array = []) -> bool:
-	if get_parent().has_method("canInteract"):
-		return get_parent().canInteract()
+	if user.has_method("canInteract"):
+		return user.canInteract(args)
 	
 	return true
 
 func showOutline():
-	if get_parent().has_method("showOutline"):
-		get_parent().showOutline()
+	if user.has_method("showOutline"):
+		user.showOutline()
 		return
 	
-	get_parent().material.set_shader_parameter("process", true)
+	user.material.set_shader_parameter("process", true)
 
 func hideOutline():
-	if get_parent().has_method("hideOutline"):
-		get_parent().hideOutline()
+	if user.has_method("hideOutline"):
+		user.hideOutline()
 		return
 	
-	get_parent().material.set_shader_parameter("process", false)
+	user.material.set_shader_parameter("process", false)
 
 #TEST
 func setPropertyForChildren(parent:Node, property:String, value, deep:bool = true):
@@ -81,7 +92,6 @@ func setPropertyForChildren(parent:Node, property:String, value, deep:bool = tru
 		
 		if property in child:
 			child.set(property, value)
-			print(self, ": property" + property + "not in", child)
 
 
 func _testMethods():
@@ -91,3 +101,4 @@ func _testMethods():
 	canInteract()
 	showOutline()
 	hideOutline()
+	setPropertyForChildren(self, "modulate", Color(0,0,0))

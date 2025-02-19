@@ -1,22 +1,31 @@
 get more ideas from skimming through previous projects' sh**ty code
 and seeing repeating patterns
 
+DONE:
 
 interactingArea:
 	default behavior if parent doesn't have function
 interactableArea:
 	default behavior if parent doesn't have function
 
+2d player movement
 
+
+TODO:
 
 basic title screen:
 	play button
 	level buttons
 
-2d player movement
+
+stat node:
+	use or inherit from to store and act on a stat
 
 stat bar:
-	use or inherit from to do stuff
+	a bar that takes in a stat node reference
+stat label:
+	a label that takes in a stat node reference
+
 
 gameglobal:
 	loading scenes

@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://cx66jlichmx88"]
+[gd_scene load_steps=6 format=3 uid="uid://cx66jlichmx88"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_57er1"]
 [ext_resource type="Texture2D" uid="uid://d1q7chmac1irc" path="res://assets/sprites/placeholder/player/player.png" id="2_toy7d"]
+[ext_resource type="PackedScene" uid="uid://dmdmsjvauc7px" path="res://interactingArea/interacting_area.tscn" id="3_ibmg4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5tdou"]
 size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01grn"]
+size = Vector2(128, 128)
 
 [node name="player" type="CharacterBody2D"]
 script = ExtResource("1_57er1")
@@ -16,3 +20,10 @@ texture = ExtResource("2_toy7d")
 shape = SubResource("RectangleShape2D_5tdou")
 
 [node name="mainCamera" type="Camera2D" parent="."]
+
+[node name="interactingArea" parent="." instance=ExtResource("3_ibmg4")]
+
+[node name="collisionShape2d" parent="interactingArea" index="0"]
+shape = SubResource("RectangleShape2D_01grn")
+
+[editable path="interactingArea"]

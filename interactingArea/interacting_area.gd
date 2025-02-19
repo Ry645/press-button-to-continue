@@ -1,14 +1,26 @@
 extends Area2D
 class_name InteractingArea
 
+## the user this area will affect.
+## if null, defaults to parent.
+@export var user:Node2D
+
 #TEST test all of this
 
 var storedArea:InteractableArea
 
+func _ready() -> void:
+	# if only user is null, then default to owner
+	# if both user and owner is null, then default to parent
+	if user == null:
+		user = owner
+		if owner == null:
+			user = get_parent()
+
 func tryHover():
 	# override
-	if get_parent().has_method("tryHover"):
-		get_parent().tryHover()
+	if user.has_method("tryHover"):
+		user.tryHover()
 		return
 	
 	
@@ -27,8 +39,8 @@ func tryHover():
 
 
 func tryInteract():
-	if get_parent().has_method("tryInteract"):
-		get_parent().tryInteract()
+	if user.has_method("tryInteract"):
+		user.tryInteract()
 		return
 	
 	if storedArea:
