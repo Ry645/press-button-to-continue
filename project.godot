@@ -17,8 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameGlobal="*res://globals/gameGlobal/gameGlobal.tscn"
-SoundFX="*res://globals/soundFX/soundFX.tscn"
+GameGlobal="*res://globals/gameGlobal/game_global.tscn"
+SoundFX="*res://globals/soundFX/sound_fx.tscn"
+SaveGame="*res://globals/saveGame/save_game.tscn"
 
 [display]
 

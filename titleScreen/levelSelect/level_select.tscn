@@ -1,17 +1,17 @@
 [gd_scene load_steps=3 format=3 uid="uid://bxebwpng7bgv5"]
 
-[ext_resource type="Script" path="res://titleScreen/levelSelect/level_select.gd" id="1_7s73u"]
-[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://defaultTheme.tres" id="1_mhj85"]
+[ext_resource type="Script" path="res://titleScreen/levelSelect/level_select.gd" id="1_fp31x"]
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_h2eit"]
 
 [node name="levelSelect" type="Node2D"]
-script = ExtResource("1_7s73u")
+script = ExtResource("1_fp31x")
 
 [node name="main" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-theme = ExtResource("1_mhj85")
+theme = ExtResource("2_h2eit")
 
 [node name="gameTitle" type="RichTextLabel" parent="main"]
 layout_mode = 0

@@ -10,13 +10,21 @@ interactableArea:
 
 2d player movement
 
-
-TODO:
-
 basic title screen:
 	play button
 	level buttons
 
+gameglobal:
+	loading scenes
+	pause execution with F7
+	resource loader (eventually)
+soundfx:
+	play any sound
+
+saveGame:
+	saving and loading from json
+
+TODO:
 
 stat node:
 	use or inherit from to store and act on a stat
@@ -28,13 +36,3 @@ stat bar:
 stat label:
 	a label that takes in a stat node reference
 	timer
-
-
-gameglobal:
-	loading scenes
-	pause execution with F7
-	resource loader
-soundfx:
-	play any sound
-saveGame:
-	saving and loading from json

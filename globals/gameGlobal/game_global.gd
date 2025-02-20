@@ -1,8 +1,8 @@
 extends Node
 
-@export var debugMode:bool = false
+#WARNING load() functions may cause unnecessary performance issues
 
-signal coverDone
+@export var debugMode:bool = false
 
 var levelSelect:String = "res://titleScreen/levelSelect/levelSelect.tscn"
 var levels:Array[String] = [
