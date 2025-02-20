@@ -1,0 +1,39 @@
+extends Node
+class_name StatNode
+
+
+signal reachedZero
+signal updated(currentVal, minVal, maxVal)
+
+@export var currentVal:float = 100.0
+@export var minVal:float = 0.0
+@export var maxVal:float = 100.0
+
+@export var noChange:bool = false
+
+func _ready():
+	emitUpdate()
+
+func alter(amount):
+	if noChange:
+		return
+	
+	currentVal += amount
+	if currentVal <= minVal:
+		reachedZero.emit()
+	
+	clampStat()
+	
+	emitUpdate()
+
+func clampStat():
+	currentVal = clamp(currentVal, minVal, maxVal)
+
+func emitUpdate():
+	updated.emit(currentVal, minVal, maxVal)
+
+func reset(currentValue:float, minimumValue:float, maximumValue:float):
+	currentVal = currentValue
+	minVal = minimumValue
+	maxVal = maximumValue
+	emitUpdate()
