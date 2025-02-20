@@ -24,15 +24,14 @@ soundfx:
 saveGame:
 	saving and loading from json
 
-TODO:
-
 stat node:
 	use or inherit from to store and act on a stat
-	premade inherited types: timer, health, stamina
+	inherit to make a timer
+
+TODO:
 
 stat bar:
 	a bar that takes in a stat node reference
-	health, stamina
 stat label:
 	a label that takes in a stat node reference
 	timer

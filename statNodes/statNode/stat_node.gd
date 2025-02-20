@@ -22,17 +22,17 @@ func alter(amount):
 	if currentVal <= minVal:
 		reachedZero.emit()
 	
-	clampStat()
+	_clampStat()
 	
 	emitUpdate()
 
-func clampStat():
+func _clampStat():
 	currentVal = clamp(currentVal, minVal, maxVal)
 
 func emitUpdate():
 	updated.emit(currentVal, minVal, maxVal)
 
-func reset(currentValue:float, minimumValue:float, maximumValue:float):
+func reset(currentValue:float, minimumValue:float = minVal, maximumValue:float = maxVal):
 	currentVal = currentValue
 	minVal = minimumValue
 	maxVal = maximumValue
