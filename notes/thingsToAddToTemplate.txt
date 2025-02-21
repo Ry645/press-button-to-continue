@@ -28,11 +28,11 @@ stat node:
 	use or inherit from to store and act on a stat
 	inherit to make a timer
 
-TODO:
-
 stat control node
 stat bar:
 	a bar that takes in a stat node reference
 stat label:
 	a label that takes in a stat node reference
 	timer
+
+TODO:

@@ -1,8 +1,18 @@
-[gd_scene load_steps=7 format=3 uid="uid://xn1hu7kdear5"]
+[gd_scene load_steps=9 format=3 uid="uid://xn1hu7kdear5"]
 
 [ext_resource type="PackedScene" uid="uid://cx66jlichmx88" path="res://player/player.tscn" id="1_dh0q2"]
 [ext_resource type="Texture2D" uid="uid://bhrk232lgyo7c" path="res://assets/sprites/placeholder/ground/ground.png" id="2_y7kp5"]
 [ext_resource type="PackedScene" uid="uid://cgx70pf3aoyoq" path="res://interactableArea/interactable_area.tscn" id="3_y1fr2"]
+[ext_resource type="PackedScene" uid="uid://bmr2uv5en7854" path="res://statUI/timerLabel/timer_label.tscn" id="4_4e4eu"]
+
+[sub_resource type="GDScript" id="GDScript_hp1yn"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	GameGlobal.game_timer.startTimer()
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jfky1"]
 size = Vector2(2048, 2048)
@@ -20,10 +30,17 @@ func interact(args:Array):
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bre5"]
 size = Vector2(193, 241)
 
-[node name="level1" type="Node2D"]
+[node name="levelTest" type="Node2D"]
+script = SubResource("GDScript_hp1yn")
 
 [node name="player" parent="." instance=ExtResource("1_dh0q2")]
 position = Vector2(8, -65)
+
+[node name="timerLabel" parent="player" instance=ExtResource("4_4e4eu")]
+offset_left = -945.0
+offset_top = -536.0
+offset_right = -945.0
+offset_bottom = -536.0
 
 [node name="ground" type="Sprite2D" parent="."]
 position = Vector2(0, 1024)
@@ -36,15 +53,15 @@ region_rect = Rect2(0, 0, 2048, 2048)
 [node name="collisionShape2d" type="CollisionShape2D" parent="ground/staticBody2d"]
 shape = SubResource("RectangleShape2D_jfky1")
 
-[node name="node2d" type="Node2D" parent="."]
+[node name="hurtNode" type="Node2D" parent="."]
 script = SubResource("GDScript_t6p77")
 
-[node name="interactableArea" parent="node2d" instance=ExtResource("3_y1fr2")]
+[node name="interactableArea" parent="hurtNode" instance=ExtResource("3_y1fr2")]
 position = Vector2(233, -69)
 userIsParent = true
 
-[node name="collisionShape2d" parent="node2d/interactableArea" index="0"]
+[node name="collisionShape2d" parent="hurtNode/interactableArea" index="0"]
 position = Vector2(86.5, -76.5)
 shape = SubResource("RectangleShape2D_5bre5")
 
-[editable path="node2d/interactableArea"]
+[editable path="hurtNode/interactableArea"]

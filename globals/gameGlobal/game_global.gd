@@ -4,6 +4,8 @@ extends Node
 
 @export var debugMode:bool = false
 
+@onready var game_timer:TimerGame = $gameTimer
+
 var levelSelect:String = "res://titleScreen/levelSelect/levelSelect.tscn"
 var levels:Array[String] = [
 	"res://levels/level_1.tscn",
