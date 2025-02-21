@@ -12,6 +12,7 @@ signal updated(currentVal, minVal, maxVal)
 @export var noChange:bool = false
 
 func _ready():
+	await get_tree().physics_frame
 	emitUpdate()
 
 func alter(amount):

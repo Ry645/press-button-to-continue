@@ -30,6 +30,7 @@ stat node:
 
 TODO:
 
+stat control node
 stat bar:
 	a bar that takes in a stat node reference
 stat label:
