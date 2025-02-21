@@ -17,6 +17,9 @@ func _ready() -> void:
 		if owner == null:
 			user = get_parent()
 
+func _physics_process(delta: float) -> void:
+	tryHover()
+
 func tryHover():
 	# override
 	if user.has_method("tryHover"):
@@ -36,6 +39,8 @@ func tryHover():
 	if closestArea:
 		closestArea.hover()
 		storedArea = closestArea
+	else:
+		storedArea = null
 
 
 func tryInteract():
@@ -43,5 +48,5 @@ func tryInteract():
 		user.tryInteract()
 		return
 	
-	if storedArea:
+	if storedArea != null:
 		storedArea.interact([])

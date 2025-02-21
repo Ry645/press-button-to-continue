@@ -1,8 +1,12 @@
 extends CharacterBody2D
-
+class_name Player
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+
+@onready var health_stat: StatNode = %healthStat
+@onready var interacting_area: InteractingArea = %interactingArea
+
 
 
 func _physics_process(delta: float) -> void:
@@ -21,5 +25,19 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	
+	inputProcess()
+	
 	move_and_slide()
+
+func inputProcess():
+	if Input.is_action_just_pressed("interact"):
+		interacting_area.tryInteract()
+
+func tryInteract():
+	if interacting_area.storedArea != null:
+		interacting_area.storedArea.interact([self])
+
+
+func _on_health_stat_reached_zero() -> void:
+	print("ow")

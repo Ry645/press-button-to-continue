@@ -8,6 +8,10 @@ class_name InteractableArea
 ## if null, defaults to parent.
 @export var user:Node2D
 
+## if true, the user is force auto assigned to be the parent instead of the owner
+## useful for adding into a level
+@export var userIsParent:bool = false
+
 #TEST test all of this
 
 ## if the user doesn't have a shader material, give it an outline shader on runtime
@@ -17,7 +21,7 @@ func _ready() -> void:
 	# if both user and owner is null, then default to parent
 	if user == null:
 		user = owner
-		if owner == null:
+		if owner == null || userIsParent:
 			user = get_parent()
 	
 	
@@ -34,7 +38,7 @@ func _ready() -> void:
 func hover(args:Array = []):
 	# use user method if present
 	if user.has_method("hover"):
-		user.hover()
+		user.hover(args)
 		return
 	
 	# default method
@@ -54,7 +58,7 @@ func interact(args:Array = []):
 	
 	# default method
 	if canInteract(args):
-		user.interact()
+		user.interact(args)
 
 ## if not defined, defaults to true
 func canHover(args:Array = []) -> bool:

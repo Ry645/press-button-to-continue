@@ -3,6 +3,7 @@ extends StatControlNode
 
 func _onUpdate(currentVal, minVal, maxVal):
 	updateProgressBar(currentVal, minVal, maxVal)
+	updateLabel(currentVal, minVal, maxVal)
 
 func updateProgressBar(currentVal, minVal, maxVal):
 	$progressBar.max_value = maxVal

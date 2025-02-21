@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://xn1hu7kdear5"]
+
+[ext_resource type="PackedScene" uid="uid://cx66jlichmx88" path="res://player/player.tscn" id="1_dh0q2"]
+[ext_resource type="Texture2D" uid="uid://bhrk232lgyo7c" path="res://assets/sprites/placeholder/ground/ground.png" id="2_y7kp5"]
+[ext_resource type="PackedScene" uid="uid://cgx70pf3aoyoq" path="res://interactableArea/interactable_area.tscn" id="3_y1fr2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfky1"]
+size = Vector2(2048, 2048)
+
+[sub_resource type="GDScript" id="GDScript_t6p77"]
+script/source = "extends Node2D
+
+
+func interact(args:Array):
+	for arg in args:
+		if arg is Player:
+			arg.health_stat.alter(-10)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bre5"]
+size = Vector2(193, 241)
+
+[node name="level1" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_dh0q2")]
+position = Vector2(8, -65)
+
+[node name="ground" type="Sprite2D" parent="."]
+position = Vector2(0, 1024)
+texture = ExtResource("2_y7kp5")
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 2048)
+
+[node name="staticBody2d" type="StaticBody2D" parent="ground"]
+
+[node name="collisionShape2d" type="CollisionShape2D" parent="ground/staticBody2d"]
+shape = SubResource("RectangleShape2D_jfky1")
+
+[node name="node2d" type="Node2D" parent="."]
+script = SubResource("GDScript_t6p77")
+
+[node name="interactableArea" parent="node2d" instance=ExtResource("3_y1fr2")]
+position = Vector2(233, -69)
+userIsParent = true
+
+[node name="collisionShape2d" parent="node2d/interactableArea" index="0"]
+position = Vector2(86.5, -76.5)
+shape = SubResource("RectangleShape2D_5bre5")
+
+[editable path="node2d/interactableArea"]
