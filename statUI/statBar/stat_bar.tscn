@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://cvojf3qucmntn"]
 
-[ext_resource type="Script" path="res://statUI/statBar/stat_bar.gd" id="1_pw0v7"]
+[ext_resource type="Script" uid="uid://bto7v78m72hdw" path="res://statUI/statBar/stat_bar.gd" id="1_pw0v7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7m6sx"]
 bg_color = Color(0.136826, 0.136826, 0.136826, 1)

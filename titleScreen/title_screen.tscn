@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://boabbswbikkaa"]
 
-[ext_resource type="Script" path="res://titleScreen/title_screen.gd" id="1_0lwba"]
+[ext_resource type="Script" uid="uid://c0vbcvoqj6bix" path="res://titleScreen/title_screen.gd" id="1_0lwba"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_c1o04"]
 
 [node name="titleScreen" type="Node2D"]
