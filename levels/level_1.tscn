@@ -5,3 +5,7 @@
 [node name="level1" type="Node2D"]
 
 [node name="chargeNode" parent="." instance=ExtResource("1_vn7o3")]
+offset_left = 915.0
+offset_top = 180.0
+offset_right = 915.0
+offset_bottom = 180.0
