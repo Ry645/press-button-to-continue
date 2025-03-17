@@ -14,3 +14,6 @@ design:
 		having it circle back on each other can make the game feel empty and "what's the point"
 	
 	no more than 3 since that's too complicated for me and the playerbase
+
+blurry to focused game design
+	start with rudimentary game concept without any fancy movement, essentially click and drag

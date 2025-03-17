@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4fty1hkcpm7s"]
+
+[ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="1_fyckr"]
+[ext_resource type="PackedScene" uid="uid://d0kn4mml1lxm1" path="res://statUI/statControlNode/stat_control_node.tscn" id="2_smpw8"]
+
+[node name="chargeNode" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="statNode" parent="." instance=ExtResource("1_fyckr")]
+
+[node name="statControlNode" parent="." instance=ExtResource("2_smpw8")]
+layout_mode = 1

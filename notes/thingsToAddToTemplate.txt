@@ -1,6 +1,12 @@
 get more ideas from skimming through previous projects' sh**ty code
 and seeing repeating patterns
 
+TODO:
+update this accordingly 
+updated stat control node script
+add brainstorm and gameoverview
+
+
 DONE:
 
 interactingArea:
@@ -34,5 +40,3 @@ stat bar:
 stat label:
 	a label that takes in a stat node reference
 	timer
-
-TODO:
