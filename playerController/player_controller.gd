@@ -6,3 +6,5 @@ func _physics_process(delta: float) -> void:
 func inputProcess(delta: float):
 	if Input.is_action_just_pressed("space"):
 		GameGlobal.spacePressed()
+	if Input.is_action_just_released("space"):
+		GameGlobal.spaceReleased()

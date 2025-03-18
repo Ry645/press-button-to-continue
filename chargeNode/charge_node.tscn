@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://d4fty1hkcpm7s"]
+[gd_scene load_steps=5 format=3 uid="uid://d4fty1hkcpm7s"]
 
+[ext_resource type="Script" uid="uid://nc2he72mwn87" path="res://chargeNode/charge_node.gd" id="1_dvsng"]
 [ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="1_fyckr"]
-[ext_resource type="Script" uid="uid://mtu2docqh5ug" path="res://chargeNode/chargeBar.gd" id="2_fyckr"]
+[ext_resource type="Script" uid="uid://bto7v78m72hdw" path="res://statUI/statBar/stat_bar.gd" id="2_dvsng"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_smpw8"]
 
 [node name="chargeNode" type="Control" groups=["hasSpaceAction"]]
@@ -11,10 +12,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_dvsng")
 
 [node name="chargeStat" parent="." instance=ExtResource("1_fyckr")]
+currentVal = 0.0
 
-[node name="chargeBar" type="ProgressBar" parent="." node_paths=PackedStringArray("statNodeRef")]
+[node name="chargeBar" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_dvsng")
+
+[node name="progressBar" type="ProgressBar" parent="chargeBar"]
 layout_mode = 0
 offset_right = 90.0
 offset_bottom = 720.0
@@ -22,5 +31,9 @@ theme = ExtResource("2_smpw8")
 value = 50.0
 fill_mode = 3
 show_percentage = false
-script = ExtResource("2_fyckr")
-statNodeRef = NodePath("../chargeStat")
+
+[node name="label" type="Label" parent="chargeBar"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

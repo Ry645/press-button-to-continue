@@ -36,12 +36,24 @@ func exitGame():
 ## 1: a spacePriority var
 ## 2: a spaceAction func
 func spacePressed():
-	var resultNode
-	for node in get_tree().get_nodes_in_group("hasSpaceAction"):
+	var resultNode = getMostImportantSpaceActionNode()
+	
+	if resultNode && resultNode.has_method("spacePressed"):
+		resultNode.spacePressed()
+	else:
+		print("space press fail")
+
+func spaceReleased():
+	var resultNode = getMostImportantSpaceActionNode()
+	
+	if resultNode && resultNode.has_method("spaceReleased"):
+		resultNode.spaceReleased()
+	else:
+		print("space release fail")
+
+func getMostImportantSpaceActionNode() -> Node:
+	var resultNode:Node
+	for node:Node in get_tree().get_nodes_in_group("hasSpaceAction"):
 		if !resultNode || resultNode.spacePriority < node.spacePriority:
 			resultNode = node
-	
-	if resultNode:
-		resultNode.spaceAction()
-	else:
-		print("no node with spaceAction")
+	return resultNode
