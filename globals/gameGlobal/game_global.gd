@@ -31,3 +31,17 @@ func loadTitleScreen():
 
 func exitGame():
 	get_tree().quit()
+
+## anything with this group needs to have
+## 1: a spacePriority var
+## 2: a spaceAction func
+func spacePressed():
+	var resultNode
+	for node in get_tree().get_nodes_in_group("hasSpaceAction"):
+		if !resultNode || resultNode.spacePriority < node.spacePriority:
+			resultNode = node
+	
+	if resultNode:
+		resultNode.spaceAction()
+	else:
+		print("no node with spaceAction")
