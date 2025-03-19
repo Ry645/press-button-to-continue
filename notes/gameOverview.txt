@@ -3,6 +3,9 @@ edging simulator
 bar, hold space to charge, line
 go over line, die, but close to line good
 
+use basic exponential curve for DP
+"now, I hear you ask, what does DP stand for?"
+
 fight people with their own bars
 overkilling people allows you to retain hard mode
 they're stronger versions of themselves and they also give lore
@@ -13,3 +16,4 @@ inspirations:
 	let's find larry
 	generic obby game
 	ledge mogger
+	undertale

@@ -13,3 +13,8 @@ func spacePressed():
 
 func spaceReleased():
 	isCharging = false
+	
+	finishCharge()
+
+func finishCharge():
+	pass

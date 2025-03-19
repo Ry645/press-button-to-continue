@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://d4fty1hkcpm7s" path="res://chargeNode/charge_node.tscn" id="1_vn7o3"]
-[ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/player_controller.tscn" id="2_jirdo"]
+[ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="2_jirdo"]
 
 [node name="level1" type="Node2D"]
 
