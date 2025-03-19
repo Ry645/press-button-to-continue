@@ -17,4 +17,9 @@ func spaceReleased():
 	finishCharge()
 
 func finishCharge():
-	pass
+	var amount = convertChargeToDP($chargeStat.currentVal)
+	$dpStat.alter(amount)
+
+func convertChargeToDP(x:float) -> int:
+	# e^x
+	return int(exp(x))

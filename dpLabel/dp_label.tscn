@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxo4xs08dsqxv"]
+
+[ext_resource type="Script" uid="uid://ba4r0t38f3415" path="res://dpLabel/dp_label.gd" id="1_f6xg1"]
+[ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="1_fyo01"]
+
+[node name="dpLabel" type="Control" node_paths=PackedStringArray("statNodeRef")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f6xg1")
+statNodeRef = NodePath("dpStat")
+
+[node name="dpStat" parent="." instance=ExtResource("1_fyo01")]
+currentVal = 0.0
+maxVal = 6.942e+07
+
+[node name="label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
