@@ -34,6 +34,7 @@ corner_detail = 6
 
 [resource]
 default_font = ExtResource("1_e7bfs")
+default_font_size = 64
 Button/font_sizes/font_size = 48
 Button/styles/disabled = SubResource("StyleBoxFlat_tfun1")
 Button/styles/focus = SubResource("StyleBoxEmpty_5igpa")

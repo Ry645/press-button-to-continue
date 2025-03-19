@@ -1,14 +1,34 @@
-[gd_scene load_steps=3 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=5 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://d4fty1hkcpm7s" path="res://chargeNode/charge_node.tscn" id="1_vn7o3"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="2_jirdo"]
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_kx6l7"]
+[ext_resource type="PackedScene" uid="uid://dxo4xs08dsqxv" path="res://dpLabel/dp_label.tscn" id="3_bt44k"]
 
 [node name="level1" type="Node2D"]
 
 [node name="playerController" parent="." instance=ExtResource("2_jirdo")]
 
-[node name="chargeNode" parent="." instance=ExtResource("1_vn7o3")]
+[node name="mainControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_kx6l7")
+metadata/_edit_use_anchors_ = true
+
+[node name="chargeNode" parent="mainControl" instance=ExtResource("1_vn7o3")]
+layout_mode = 1
 offset_left = 915.0
 offset_top = 180.0
 offset_right = 915.0
 offset_bottom = 180.0
+
+[node name="dpLabel" parent="mainControl" instance=ExtResource("3_bt44k")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.675
+anchor_top = 0.375
+anchor_right = 1.675
+anchor_bottom = 1.375
+metadata/_edit_use_anchors_ = true

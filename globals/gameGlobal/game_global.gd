@@ -57,3 +57,6 @@ func getMostImportantSpaceActionNode() -> Node:
 		if !resultNode || resultNode.spacePriority < node.spacePriority:
 			resultNode = node
 	return resultNode
+
+func alterDP(amount:float):
+	get_tree().get_nodes_in_group("dpLabel")[0].alterDP(amount)
