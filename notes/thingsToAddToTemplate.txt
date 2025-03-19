@@ -2,10 +2,12 @@ get more ideas from skimming through previous projects' sh**ty code
 and seeing repeating patterns
 
 TODO:
-update this accordingly 
+update thingsToAddToTemplate accordingly 
 updated stat control node script
 add brainstorm and gameoverview
-
+add fonts folder
+add textBubble
+add bookNode
 
 DONE:
 

@@ -1,4 +1,6 @@
-[gd_resource type="Theme" load_steps=8 format=3 uid="uid://dxrsgk27njkyr"]
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://dxrsgk27njkyr"]
+
+[ext_resource type="FontFile" uid="uid://nmdjhipm4s5c" path="res://assets/fonts/8bitoperator_jve.ttf" id="1_e7bfs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfun1"]
 bg_color = Color(0.156863, 0.156863, 0.156863, 1)
@@ -31,6 +33,7 @@ bg_color = Color(1, 1, 1, 0.4)
 corner_detail = 6
 
 [resource]
+default_font = ExtResource("1_e7bfs")
 Button/font_sizes/font_size = 48
 Button/styles/disabled = SubResource("StyleBoxFlat_tfun1")
 Button/styles/focus = SubResource("StyleBoxEmpty_5igpa")
