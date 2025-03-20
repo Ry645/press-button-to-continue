@@ -3,6 +3,7 @@ class_name StatNode
 
 
 signal reachedZero
+signal reachedMax
 signal updated(currentVal, minVal, maxVal)
 
 @export var currentVal:float = 100.0
@@ -22,6 +23,8 @@ func alter(amount):
 	currentVal += amount
 	if currentVal <= minVal:
 		reachedZero.emit()
+	if currentVal >= maxVal:
+		reachedMax.emit()
 	
 	_clampStat()
 	

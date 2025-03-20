@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://d4fty1hkcpm7s"]
+[gd_scene load_steps=7 format=3 uid="uid://d4fty1hkcpm7s"]
 
 [ext_resource type="Script" uid="uid://nc2he72mwn87" path="res://chargeNode/charge_node.gd" id="1_dvsng"]
 [ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="1_fyckr"]
 [ext_resource type="Script" uid="uid://bto7v78m72hdw" path="res://statUI/statBar/stat_bar.gd" id="2_dvsng"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_smpw8"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="5_cdio8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdkxl"]
+atlas = ExtResource("5_cdio8")
 
 [node name="chargeNode" type="Control" groups=["hasSpaceAction"]]
 layout_mode = 3
@@ -32,7 +36,7 @@ offset_bottom = 720.0
 theme = ExtResource("2_smpw8")
 max_value = 1.0
 step = 0.0
-value = 0.5
+value = 0.9
 fill_mode = 3
 show_percentage = false
 
@@ -44,5 +48,10 @@ offset_bottom = 23.0
 
 [node name="textureRect" type="TextureRect" parent="."]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -19.0
+offset_top = 12.0
+offset_right = 109.0
+offset_bottom = 140.0
+texture = SubResource("AtlasTexture_cdkxl")
+
+[connection signal="reachedMax" from="chargeStat" to="." method="_on_charge_stat_reached_max"]
