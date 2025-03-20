@@ -16,6 +16,8 @@ var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pauseExecution") && debugMode:
 		breakpoint
+	if Input.is_action_just_pressed("ui_text_backspace") && debugMode:
+		print(get_tree().get_nodes_in_group("hasSpaceAction"))
 
 func loadScene(scene:String):
 	get_tree().change_scene_to_packed(load(scene))
@@ -32,31 +34,51 @@ func loadTitleScreen():
 func exitGame():
 	get_tree().quit()
 
-## anything with this group needs to have
-## 1: a spacePriority var
-## 2: a spaceAction func
+## anything with this group needs to have a spacePriority var
+## nodes with the same priority are interacted with at the same time
 func spacePressed():
-	var resultNode = getMostImportantSpaceActionNode()
+	var resultNodes = getPrioritySpaceActionNodes()
 	
-	if resultNode && resultNode.has_method("spacePressed"):
-		resultNode.spacePressed()
+	if resultNodes.size() > 0:
+		for resultNode in resultNodes:
+			if resultNode.has_method("spacePressed"):
+				resultNode.spacePressed()
 	else:
 		print("space press fail")
 
 func spaceReleased():
-	var resultNode = getMostImportantSpaceActionNode()
+	var resultNodes = getPrioritySpaceActionNodes()
 	
-	if resultNode && resultNode.has_method("spaceReleased"):
-		resultNode.spaceReleased()
+	if resultNodes.size() > 0:
+		for resultNode in resultNodes:
+			if resultNode.has_method("spaceReleased"):
+				resultNode.spaceReleased()
 	else:
-		print("space release fail")
+		print("space press fail")
 
-func getMostImportantSpaceActionNode() -> Node:
-	var resultNode:Node
+func getPrioritySpaceActionNodes() -> Array[Node]:
+	var resultNodes:Array[Node]
+	var highestPriority:int
 	for node:Node in get_tree().get_nodes_in_group("hasSpaceAction"):
-		if !resultNode || resultNode.spacePriority < node.spacePriority:
-			resultNode = node
-	return resultNode
+		# if start, start
+		if resultNodes.size() == 0:
+			resultNodes.append(node)
+			highestPriority = node.spacePriority
+		# if same priority, combo nodes
+		elif node.spacePriority == highestPriority:
+			resultNodes.append(node)
+		# if greater priority, kick out nodes, then add
+		elif node.spacePriority > highestPriority:
+			resultNodes.clear()
+			resultNodes.append(node)
+			highestPriority = node.spacePriority
+	return resultNodes
+
+func canBeInteractedWith(node:Node) -> bool:
+	for resultNode in getPrioritySpaceActionNodes():
+		if resultNode == node:
+			return true
+	return false
 
 func alterDP(amount:float):
 	get_tree().get_nodes_in_group("dpLabel")[0].alterDP(amount)

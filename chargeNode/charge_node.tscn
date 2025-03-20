@@ -8,6 +8,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cdkxl"]
 atlas = ExtResource("5_cdio8")
+region = Rect2(0, 0, 128, 128)
 
 [node name="chargeNode" type="Control" groups=["hasSpaceAction"]]
 layout_mode = 3

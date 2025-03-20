@@ -13,27 +13,27 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("2_c1o04")
 
-[node name="vbox" type="VBoxContainer" parent="main"]
+[node name="hbox" type="HBoxContainer" parent="main"]
 layout_mode = 0
 offset_left = 170.0
-offset_top = 468.0
+offset_top = 651.0
 offset_right = 1750.0
-offset_bottom = 952.0
+offset_bottom = 857.0
 alignment = 1
 
-[node name="playButton" type="Button" parent="main/vbox"]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-text = "Play"
-
-[node name="control" type="Control" parent="main/vbox"]
-custom_minimum_size = Vector2(0, 18)
-layout_mode = 2
-
-[node name="saveAndExitGameButton" type="Button" parent="main/vbox"]
-custom_minimum_size = Vector2(0, 128)
+[node name="saveAndExitGameButton" type="Button" parent="main/hbox"]
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 text = "Exit Game"
+
+[node name="control" type="Control" parent="main/hbox"]
+custom_minimum_size = Vector2(384, 0)
+layout_mode = 2
+
+[node name="playButton" type="Button" parent="main/hbox"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+text = "Play"
 
 [node name="gameTitle" type="RichTextLabel" parent="main"]
 layout_mode = 0
@@ -43,7 +43,7 @@ offset_right = 1785.0
 offset_bottom = 392.0
 theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
-text = "[center]Template 2D"
+text = "[center]DON'T MISS THE MARK!"
 
-[connection signal="pressed" from="main/vbox/playButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="main/vbox/saveAndExitGameButton" to="." method="_on_save_and_exit_game_button_pressed"]
+[connection signal="pressed" from="main/hbox/saveAndExitGameButton" to="." method="_on_save_and_exit_game_button_pressed"]
+[connection signal="pressed" from="main/hbox/playButton" to="." method="_on_play_button_pressed"]

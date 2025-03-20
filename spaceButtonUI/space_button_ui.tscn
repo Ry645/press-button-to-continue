@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://cg24kglgf5f67"]
+
+[ext_resource type="Script" uid="uid://cn38nx1us13al" path="res://spaceButtonUI/space_button_ui.gd" id="1_5at32"]
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_xyt2a"]
+
+[node name="spaceButtonUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_xyt2a")
+script = ExtResource("1_5at32")
+
+[node name="hbox" type="HBoxContainer" parent="."]
+offset_left = 170.0
+offset_top = 651.0
+offset_right = 1750.0
+offset_bottom = 857.0
+alignment = 1
+
+[node name="saveAndExitGameButton" type="Control" parent="hbox"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="control" type="Control" parent="hbox"]
+custom_minimum_size = Vector2(384, 0)
+layout_mode = 2
+
+[node name="playButton" type="Button" parent="hbox"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+text = "Play"

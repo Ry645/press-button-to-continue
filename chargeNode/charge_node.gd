@@ -5,6 +5,8 @@ extends Control
 @export var chargePerSecond = 0.25
 @export var failChargeThreshold = 0.9
 
+var spacePriority:int = 0
+
 func _physics_process(delta: float) -> void:
 	if isCharging:
 		$chargeStat.alter(chargePerSecond * delta)
