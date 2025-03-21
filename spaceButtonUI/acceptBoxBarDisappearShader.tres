@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://tyt1uk8a5hnl"]
+
+[ext_resource type="Shader" uid="uid://ccvoi2yd4ntat" path="res://spaceButtonUI/acceptBoxBar.gdshader" id="1_qpw6k"]
+
+[resource]
+shader = ExtResource("1_qpw6k")
+shader_parameter/proportionFilled = 0.0
+shader_parameter/degreeStart = 0.0
