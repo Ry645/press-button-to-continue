@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://cg24kglgf5f67"]
+[gd_scene load_steps=13 format=3 uid="uid://cg24kglgf5f67"]
 
 [ext_resource type="Script" uid="uid://cn38nx1us13al" path="res://spaceButtonUI/space_button_ui.gd" id="1_5at32"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_xyt2a"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_sg8eh"]
+[ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="4_52p7q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sg8eh"]
 atlas = ExtResource("3_sg8eh")
@@ -55,7 +56,7 @@ animations = [{
 atlas = ExtResource("3_sg8eh")
 region = Rect2(512, 256, 128, 128)
 
-[node name="spaceButtonUI" type="Control"]
+[node name="spaceButtonUI" type="Control" groups=["hasSpaceAction"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,7 +82,7 @@ position = Vector2(128, 128)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_sg8eh")
 
-[node name="animatedSprite2d" type="AnimatedSprite2D" parent="hbox/decline"]
+[node name="declineBar" type="AnimatedSprite2D" parent="hbox/decline"]
 position = Vector2(128, 128)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_joc3d")
@@ -99,7 +100,7 @@ position = Vector2(128, 128)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_sg8eh")
 
-[node name="textureProgressBar" type="TextureProgressBar" parent="hbox/accept"]
+[node name="acceptBar" type="TextureProgressBar" parent="hbox/accept"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -110,3 +111,15 @@ value = 0.315
 fill_mode = 5
 radial_initial_angle = 180.0
 texture_progress = SubResource("AtlasTexture_joc3d")
+
+[node name="spaceTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="chargeAcceptDelay" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="playerNode" parent="." instance=ExtResource("4_52p7q")]
+
+[connection signal="timeout" from="spaceTimer" to="." method="_on_space_timer_timeout"]
+[connection signal="timeout" from="chargeAcceptDelay" to="." method="_on_charge_accept_delay_timeout"]

@@ -35,6 +35,7 @@ func exitGame():
 	get_tree().quit()
 
 ## anything with this group needs to have a spacePriority var
+## should also have spacePressed and spaceReleased
 ## nodes with the same priority are interacted with at the same time
 func spacePressed():
 	var resultNodes = getPrioritySpaceActionNodes()
