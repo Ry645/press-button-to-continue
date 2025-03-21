@@ -6,9 +6,9 @@ extends Node
 
 @onready var game_timer:TimerGame = $gameTimer
 
-var levelSelect:String = "res://titleScreen/levelSelect/levelSelect.tscn"
 var levels:Array[String] = [
-	"res://levels/level_1.tscn",
+	"res://levels/1_tutorial.tscn",
+	"res://levels/2_charge_bar.tscn",
 ]
 var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 
@@ -24,9 +24,6 @@ func loadScene(scene:String):
 
 func loadLevel(index:int):
 	loadScene(levels[index])
-
-func loadLevelSelect():
-	loadScene(levelSelect)
 
 func loadTitleScreen():
 	loadScene(titleScreen)

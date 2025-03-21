@@ -33,7 +33,7 @@ script = ExtResource("2_dvsng")
 [node name="progressBar" type="ProgressBar" parent="chargeBar"]
 layout_mode = 0
 offset_right = 90.0
-offset_bottom = 720.0
+offset_bottom = 600.0
 theme = ExtResource("2_smpw8")
 max_value = 1.0
 step = 0.0
@@ -50,9 +50,9 @@ offset_bottom = 23.0
 [node name="textureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = -19.0
-offset_top = 12.0
+offset_top = -60.0
 offset_right = 109.0
-offset_bottom = 140.0
+offset_bottom = 68.0
 texture = SubResource("AtlasTexture_cdkxl")
 
 [connection signal="reachedMax" from="chargeStat" to="." method="_on_charge_stat_reached_max"]

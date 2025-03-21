@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://dqtbx80li1mco"]
+
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_7fals"]
+[ext_resource type="PackedScene" uid="uid://d4fty1hkcpm7s" path="res://chargeNode/charge_node.tscn" id="2_sqbbm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fp5p6"]
+atlas = ExtResource("1_7fals")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by674"]
+atlas = ExtResource("1_7fals")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ynh6n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fp5p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_by674")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="tutorial" type="Node2D"]
+
+[node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
+position = Vector2(924, 213)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ynh6n")
+frame_progress = 0.374989
+
+[node name="chargeNode" parent="." instance=ExtResource("2_sqbbm")]
+offset_left = 885.0
+offset_top = 435.0
+offset_right = 885.0
+offset_bottom = 435.0

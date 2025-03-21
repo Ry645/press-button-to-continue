@@ -3,7 +3,7 @@ extends Control
 @export var isCharging:bool = false
 #TODO change charge per second periodically like ledge mogger roblox game using curve
 @export var chargePerSecond = 0.25
-@export var failChargeThreshold = 0.9
+@export var failChargeThreshold = 1.0
 
 var spacePriority:int = 0
 
