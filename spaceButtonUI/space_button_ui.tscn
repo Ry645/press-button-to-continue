@@ -1,12 +1,60 @@
-[gd_scene load_steps=5 format=3 uid="uid://cg24kglgf5f67"]
+[gd_scene load_steps=13 format=3 uid="uid://cg24kglgf5f67"]
 
 [ext_resource type="Script" uid="uid://cn38nx1us13al" path="res://spaceButtonUI/space_button_ui.gd" id="1_5at32"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_xyt2a"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_sg8eh"]
+[ext_resource type="Material" uid="uid://tyt1uk8a5hnl" path="res://spaceButtonUI/acceptBoxBarDisappearShader.tres" id="4_52p7q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sg8eh"]
 atlas = ExtResource("3_sg8eh")
 region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52p7q"]
+atlas = ExtResource("3_sg8eh")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te2fl"]
+atlas = ExtResource("3_sg8eh")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbrq7"]
+atlas = ExtResource("3_sg8eh")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8qg5"]
+atlas = ExtResource("3_sg8eh")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmn7j"]
+atlas = ExtResource("3_sg8eh")
+region = Rect2(512, 256, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_joc3d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52p7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te2fl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbrq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8qg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmn7j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joc3d"]
+atlas = ExtResource("3_sg8eh")
+region = Rect2(512, 256, 128, 128)
 
 [node name="spaceButtonUI" type="Control"]
 layout_mode = 3
@@ -29,12 +77,13 @@ alignment = 1
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="mainBox" type="Sprite2D" parent="hbox/decline"]
+[node name="declineBox" type="Sprite2D" parent="hbox/decline"]
 position = Vector2(128, 128)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_sg8eh")
 
-[node name="animatedSprite2d" type="AnimatedSprite2D" parent="hbox/decline/mainBox"]
+[node name="animatedSprite2d" type="AnimatedSprite2D" parent="hbox/decline/declineBox"]
+sprite_frames = SubResource("SpriteFrames_joc3d")
 
 [node name="control" type="Control" parent="hbox"]
 custom_minimum_size = Vector2(384, 0)
@@ -44,9 +93,11 @@ layout_mode = 2
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 
-[node name="mainBox" type="Sprite2D" parent="hbox/accept"]
+[node name="acceptBox" type="Sprite2D" parent="hbox/accept"]
 position = Vector2(128, 128)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_sg8eh")
 
-[node name="animatedSprite2d" type="AnimatedSprite2D" parent="hbox/accept/mainBox"]
+[node name="bar" type="Sprite2D" parent="hbox/accept/acceptBox"]
+material = ExtResource("4_52p7q")
+texture = SubResource("AtlasTexture_joc3d")
