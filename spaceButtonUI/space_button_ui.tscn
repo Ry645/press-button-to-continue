@@ -67,6 +67,7 @@ theme = ExtResource("1_xyt2a")
 script = ExtResource("1_5at32")
 
 [node name="hbox" type="HBoxContainer" parent="."]
+layout_mode = 0
 offset_left = 170.0
 offset_top = 651.0
 offset_right = 1750.0
@@ -112,7 +113,7 @@ fill_mode = 5
 radial_initial_angle = 180.0
 texture_progress = SubResource("AtlasTexture_joc3d")
 
-[node name="spaceTimer" type="Timer" parent="."]
+[node name="disappearTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
 
@@ -121,5 +122,5 @@ wait_time = 0.25
 
 [node name="playerNode" parent="." instance=ExtResource("4_52p7q")]
 
-[connection signal="timeout" from="spaceTimer" to="." method="_on_space_timer_timeout"]
+[connection signal="timeout" from="disappearTimer" to="." method="_on_space_timer_timeout"]
 [connection signal="timeout" from="chargeAcceptDelay" to="." method="_on_charge_accept_delay_timeout"]

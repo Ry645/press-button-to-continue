@@ -19,17 +19,17 @@ func _process(delta: float) -> void:
 		$hbox/accept/acceptBar.value = timeHeld / acceptTime
 
 func spacePressed():
-	$spaceTimer.start()
 	$chargeAcceptDelay.start()
 
 func spaceReleased():
-	if !chargingAccept:
+	if chargingAccept:
+		stopChargingAccept()
+	else:
+		$disappearTimer.start()
 		$hbox/decline/declineBar.frame += 1
 		if $hbox/decline/declineBar.frame == 4:
-			$spaceTimer.stop()
+			$disappearTimer.stop()
 			decline.emit()
-	
-	stopChargingAccept()
 
 func startChargingAccept():
 	chargingAccept = true
