@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://di6l27oqrkmn2"]
+
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_sslbs"]
+[ext_resource type="Script" uid="uid://l4i0xlvjhxmq" path="res://shopNode/shop_node.gd" id="1_w2skv"]
+[ext_resource type="PackedScene" uid="uid://30a8ui7auq05" path="res://lerpPositionOverTimeNode/lerp_position_over_time_node.tscn" id="3_4qenp"]
+
+[node name="shopNode" type="Control" groups=["hasSpaceAction"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sslbs")
+script = ExtResource("1_w2skv")
+
+[node name="panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 32.0
+offset_right = 688.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="moveTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="lerpPositionOverTimeNode" parent="." instance=ExtResource("3_4qenp")]
+firstPosition = Vector2(0, 32)
+secondPosition = Vector2(-720, 32)

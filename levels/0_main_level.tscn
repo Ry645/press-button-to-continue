@@ -75,6 +75,22 @@ theme_override_font_sizes/font_size = 64
 text = "That's your DP. The more you make, the better."
 autowrap_mode = 3
 
+[node name="waitKeep" type="Control" parent="mainControl/bookNode"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="keep" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 642.0
+offset_top = 306.0
+offset_right = 1278.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 64
+text = "Keep pressing the button."
+
 [node name="waitBlip" type="Control" parent="mainControl/bookNode"]
 visible = false
 anchors_preset = 0
@@ -82,6 +98,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="hahaFunnyBlip" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
 layout_mode = 0
 offset_left = 633.0
 offset_top = 323.0
@@ -135,11 +152,68 @@ text = "Not that it matters."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="wait" type="Control" parent="mainControl/bookNode"]
+[node name="waitEnough" type="Control" parent="mainControl/bookNode"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="enough" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 558.0
+offset_top = 279.0
+offset_right = 1342.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 64
+text = "Enough of this."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="enough_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 558.0
+offset_top = 279.0
+offset_right = 1342.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 64
+text = "Let's make things more...
+interesting."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="waitDing" type="Control" parent="mainControl/bookNode"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="shop" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 558.0
+offset_top = 279.0
+offset_right = 1342.0
+offset_bottom = 410.0
+theme_override_font_sizes/font_size = 64
+text = "There.
+That'll do."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shop_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 509.0
+offset_top = 297.0
+offset_right = 1425.0
+offset_bottom = 428.0
+theme_override_font_sizes/font_size = 64
+text = "Hold down the button for... let's say...
+Two seconds."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="dpLabel" parent="mainControl" instance=ExtResource("4_7f0s1")]
 layout_mode = 1

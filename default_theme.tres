@@ -1,5 +1,6 @@
-[gd_resource type="Theme" load_steps=9 format=3 uid="uid://dxrsgk27njkyr"]
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://dxrsgk27njkyr"]
 
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_3taad"]
 [ext_resource type="FontFile" uid="uid://nmdjhipm4s5c" path="res://assets/fonts/8bitoperator_jve.ttf" id="1_e7bfs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfun1"]
@@ -24,6 +25,18 @@ content_margin_right = 4.0
 content_margin_bottom = 4.0
 bg_color = Color(0, 0, 0, 0.6)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j863"]
+atlas = ExtResource("1_3taad")
+region = Rect2(16, 144, 96, 96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_50bnw"]
+texture = SubResource("AtlasTexture_7j863")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 28.0
+texture_margin_bottom = 32.0
+region_rect = Rect2(0, 0, 96, 96)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a6ug"]
 bg_color = Color(0.1, 0.1, 0.1, 0.3)
 corner_detail = 6
@@ -41,5 +54,6 @@ Button/styles/focus = SubResource("StyleBoxEmpty_5igpa")
 Button/styles/hover = SubResource("StyleBoxFlat_xc13a")
 Button/styles/normal = SubResource("StyleBoxFlat_0ens0")
 Button/styles/pressed = SubResource("StyleBoxFlat_f7lqy")
+Panel/styles/panel = SubResource("StyleBoxTexture_50bnw")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_7a6ug")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_q6gmd")

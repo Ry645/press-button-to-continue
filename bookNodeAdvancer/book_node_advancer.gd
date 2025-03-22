@@ -3,32 +3,47 @@ extends Node2D
 @export var bookNode:BookNode
 @export var defaultWaitTime = 2.0
 ## page -> time wait
-@export var pagesToWaitOn:Dictionary[int, float] = {
-	0: 10.0, # waitStart
-	1: 5.0, # gameTitle
-	2: 5.0, # waitForDp
-	3: 5.0, # show dp
-	4: 4.0, # dpExplain
-	5: 4.0, # waitBlip
-	6: 0.01, #jajaFunnyBlip
-	7: 3.0, # waitExplainBlip
-	8: 5.0, # explainBlip
-	11: 5.0, # wait
+@export var pagesToWaitOn:Dictionary[String, float] = {
+	"waitStart": 10.0, # waitStart
+	"gameTitle": 5.0, # gameTitle
+	"waitForDP": 5.0, # waitForDp
+	"showDP": 5.0, # show dp
+	"dpExplain": 4.0, # dpExplain
+	"keep": 3.0,
+	"waitBlip": 4.0, # waitBlip
+	"hahaFunnyBlip": 0.01, #jajaFunnyBlip
+	"waitExplainBlip": 3.0, # waitExplainBlip
+	"explainBlip": 5.0, # explainBlip
+	"waitEnough": 5.0, # waitEnough
 }
+
+var canAdvance:bool = true
 
 func _ready() -> void:
 	if !bookNode:
 		bookNode = get_tree().get_nodes_in_group("bookNode")[0]
 	
-	$bookNodePageDelay.start(pagesToWaitOn.get(0, defaultWaitTime))
+	await get_tree().physics_frame
+	$bookNodePageDelay.start(pagesToWaitOn.get(getPageName(0), defaultWaitTime))
 
 func advance():
-	if $bookNodePageDelay.is_stopped() || GameGlobal.debugMode:
+	if ($bookNodePageDelay.is_stopped() || GameGlobal.debugMode) && canAdvance:
 		bookNode.nextPage()
 		specialEffects()
-		$bookNodePageDelay.start(pagesToWaitOn.get(bookNode.currentPage, defaultWaitTime))
+		$bookNodePageDelay.start(pagesToWaitOn.get(getPageName(), defaultWaitTime))
 
-## woooo sounds
+## woooo special effects injected into my bloodstream
 func specialEffects():
 	if bookNode.currentPage == 1:
 		SoundFX.getLayerSoundNode(2).playSounds()
+	
+	if getPageName() == "shop_2":
+		canAdvance = false
+		await GameGlobal.shopOpened
+		canAdvance = true
+
+func getPageName(pageNum = -1) -> String:
+	if pageNum < 0:
+		pageNum = bookNode.currentPage
+	
+	return bookNode.pages[pageNum].name

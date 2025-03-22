@@ -13,6 +13,9 @@ var levels:Array[String] = [
 ]
 var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 
+signal shopOpened
+signal shopClosed
+
 func _ready() -> void:
 	if !debugMode:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
