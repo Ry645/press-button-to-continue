@@ -19,4 +19,4 @@ func playSounds():
 		if child is AudioStreamPlayer:
 			child.play()
 			if includeDelays:
-				await get_tree().create_timer(soundDelays[i])
+				await get_tree().create_timer(soundDelays[i]).timeout

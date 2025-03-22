@@ -19,4 +19,10 @@ func _ready() -> void:
 func advance():
 	if $bookNodePageDelay.is_stopped() || GameGlobal.debugMode:
 		bookNode.nextPage()
+		specialEffects()
 		$bookNodePageDelay.start(pagesToWaitOn.get(bookNode.currentPage, defaultWaitTime))
+
+## woooo sounds
+func specialEffects():
+	if bookNode.currentPage == 1:
+		SoundFX.getLayerSoundNode(2).playSounds()
