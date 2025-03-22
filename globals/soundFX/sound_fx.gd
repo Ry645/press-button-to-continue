@@ -1,9 +1,9 @@
 extends Node
 
-func getSoundLayerNode(index:int) -> SoundLayerNode:
+func getLayerSoundNode(index:int) -> LayerSoundNode:
 	var i = 0
 	for child in get_children():
-		if child is SoundLayerNode:
+		if child is LayerSoundNode:
 			if i >= index:
 				return child
 			i+=1

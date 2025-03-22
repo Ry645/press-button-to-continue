@@ -1,11 +1,29 @@
-[gd_scene load_steps=3 format=3 uid="uid://i6ih6difrjd3"]
+[gd_scene load_steps=7 format=3 uid="uid://i6ih6difrjd3"]
 
 [ext_resource type="Script" uid="uid://sxc83lepq62u" path="res://globals/soundFX/sound_fx.gd" id="1_qav0d"]
 [ext_resource type="PackedScene" uid="uid://b7fgu6ndumhb8" path="res://soundLayerNode/sound_layer_node.tscn" id="2_hyyev"]
+[ext_resource type="AudioStream" uid="uid://dbopoaoq2q6mh" path="res://assets/audio/sfxr/buttonPress.wav" id="3_eh88w"]
+[ext_resource type="AudioStream" uid="uid://cukmf3po4jfax" path="res://assets/audio/sfxr/buttonPress2.wav" id="4_o6cvk"]
+[ext_resource type="AudioStream" uid="uid://l0ekha01vt4j" path="res://assets/audio/sfxr/buttonRelease.wav" id="5_y018v"]
+[ext_resource type="AudioStream" uid="uid://dnh72cf3vops4" path="res://assets/audio/sfxr/buttonRelease2.wav" id="6_dtl7v"]
 
 [node name="soundFX" type="Node"]
 script = ExtResource("1_qav0d")
 
-[node name="soundLayerNode" parent="." instance=ExtResource("2_hyyev")]
+[node name="buttonPress" parent="." instance=ExtResource("2_hyyev")]
 
-[node name="sound1" type="AudioStreamPlayer" parent="soundLayerNode"]
+[node name="sound" type="AudioStreamPlayer" parent="buttonPress"]
+stream = ExtResource("3_eh88w")
+volume_db = -6.0
+
+[node name="sound_2" type="AudioStreamPlayer" parent="buttonPress"]
+stream = ExtResource("4_o6cvk")
+
+[node name="buttonRelease" parent="." instance=ExtResource("2_hyyev")]
+
+[node name="sound" type="AudioStreamPlayer" parent="buttonRelease"]
+stream = ExtResource("5_y018v")
+volume_db = -6.0
+
+[node name="sound_2" type="AudioStreamPlayer" parent="buttonRelease"]
+stream = ExtResource("6_dtl7v")

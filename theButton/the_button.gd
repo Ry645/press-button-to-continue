@@ -9,10 +9,12 @@ func _ready() -> void:
 
 func spacePressed():
 	setPushed(true)
+	SoundFX.getLayerSoundNode(0).playSounds()
 
 func spaceReleased():
 	setPushed(false)
 	pushed.emit()
+	SoundFX.getLayerSoundNode(1).playSounds()
 
 func setPushed(a:bool):
 	$transform/button.visible = !a
