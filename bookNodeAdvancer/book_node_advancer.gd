@@ -14,6 +14,6 @@ func _ready() -> void:
 	$bookNodePageDelay.start(pagesToWaitOn.get(0, defaultWaitTime))
 
 func advance():
-	if $bookNodePageDelay.is_stopped():
+	if $bookNodePageDelay.is_stopped() || GameGlobal.debugMode:
 		bookNode.nextPage()
 		$bookNodePageDelay.start(pagesToWaitOn.get(bookNode.currentPage, defaultWaitTime))
