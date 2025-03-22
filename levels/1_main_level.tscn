@@ -19,10 +19,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="chargeNode" parent="mainControl" instance=ExtResource("3_m4vpg")]
 layout_mode = 1
-offset_left = 915.0
-offset_top = 180.0
-offset_right = 915.0
-offset_bottom = 180.0
+offset_left = 896.0
+offset_top = 402.0
+offset_right = 896.0
+offset_bottom = 402.0
 
 [node name="dpLabel" parent="mainControl" instance=ExtResource("4_7f0s1")]
 layout_mode = 1

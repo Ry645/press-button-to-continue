@@ -1,7 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dqtbx80li1mco"]
+[gd_scene load_steps=9 format=3 uid="uid://dqtbx80li1mco"]
 
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_7fals"]
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_fp5p6"]
 [ext_resource type="PackedScene" uid="uid://d4fty1hkcpm7s" path="res://chargeNode/charge_node.tscn" id="2_sqbbm"]
+[ext_resource type="PackedScene" uid="uid://dxo4xs08dsqxv" path="res://dpLabel/dp_label.tscn" id="4_by674"]
+[ext_resource type="PackedScene" uid="uid://cey4ds3g7osvi" path="res://textBubble/text_bubble.tscn" id="5_by674"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fp5p6"]
 atlas = ExtResource("1_7fals")
@@ -28,13 +31,38 @@ animations = [{
 [node name="tutorial" type="Node2D"]
 
 [node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
-position = Vector2(924, 213)
+position = Vector2(936, 208)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_ynh6n")
-frame_progress = 0.374989
+autoplay = "default"
+frame_progress = 0.134662
 
-[node name="chargeNode" parent="." instance=ExtResource("2_sqbbm")]
-offset_left = 885.0
-offset_top = 435.0
-offset_right = 885.0
-offset_bottom = 435.0
+[node name="mainControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_fp5p6")
+metadata/_edit_use_anchors_ = true
+
+[node name="chargeNode" parent="mainControl" instance=ExtResource("2_sqbbm")]
+layout_mode = 1
+offset_left = 896.0
+offset_top = 402.0
+offset_right = 896.0
+offset_bottom = 402.0
+
+[node name="dpLabel" parent="mainControl" instance=ExtResource("4_by674")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.675
+anchor_top = 0.375
+anchor_right = 1.675
+anchor_bottom = 1.375
+metadata/_edit_use_anchors_ = true
+
+[node name="textBubble" parent="." instance=ExtResource("5_by674")]
+offset_left = 1067.0
+offset_top = 121.0
+offset_right = 1067.0
+offset_bottom = 121.0

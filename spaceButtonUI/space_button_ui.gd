@@ -17,6 +17,9 @@ func _process(delta: float) -> void:
 	if chargingAccept:
 		timeHeld += delta
 		$hbox/accept/acceptBar.value = timeHeld / acceptTime
+	
+	if timeHeld >= acceptTime:
+		accept.emit()
 
 func spacePressed():
 	$chargeAcceptDelay.start()

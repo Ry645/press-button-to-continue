@@ -7,8 +7,9 @@ extends Node
 @onready var game_timer:TimerGame = $gameTimer
 
 var levels:Array[String] = [
-	"res://levels/1_tutorial.tscn",
-	"res://levels/2_charge_bar.tscn",
+	"res://levels/0_tutorial.tscn",
+	"res://levels/1_main_level.tscn",
+	"res://levels/2_green_guy_fight.tscn"
 ]
 var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 

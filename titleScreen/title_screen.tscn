@@ -29,3 +29,6 @@ bbcode_enabled = true
 text = "[center]DON'T MISS THE MARK!"
 
 [node name="playerNode" parent="." instance=ExtResource("4_lads2")]
+
+[connection signal="accept" from="main/spaceButtonUI" to="." method="_on_play_button_pressed"]
+[connection signal="decline" from="main/spaceButtonUI" to="." method="_on_save_and_exit_game_button_pressed"]
