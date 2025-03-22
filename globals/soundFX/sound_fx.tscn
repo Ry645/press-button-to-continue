@@ -13,17 +13,17 @@ script = ExtResource("1_qav0d")
 [node name="buttonPress" parent="." instance=ExtResource("2_hyyev")]
 
 [node name="sound" type="AudioStreamPlayer" parent="buttonPress"]
-stream = ExtResource("3_eh88w")
+stream = ExtResource("5_y018v")
 volume_db = -6.0
 
 [node name="sound_2" type="AudioStreamPlayer" parent="buttonPress"]
-stream = ExtResource("4_o6cvk")
+stream = ExtResource("6_dtl7v")
 
 [node name="buttonRelease" parent="." instance=ExtResource("2_hyyev")]
 
 [node name="sound" type="AudioStreamPlayer" parent="buttonRelease"]
-stream = ExtResource("5_y018v")
+stream = ExtResource("3_eh88w")
 volume_db = -6.0
 
 [node name="sound_2" type="AudioStreamPlayer" parent="buttonRelease"]
-stream = ExtResource("6_dtl7v")
+stream = ExtResource("4_o6cvk")
