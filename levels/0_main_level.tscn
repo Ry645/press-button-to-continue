@@ -126,3 +126,4 @@ text = "+1"
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]
 [connection signal="updatedDPText" from="dpGenerator" to="mainControl/popupNode" method="updateWithContentAndReveal"]
+[connection signal="turnedToPage" from="mainControl/bookNode" to="mainControl/dpLabel" method="setVisibleOnPage"]

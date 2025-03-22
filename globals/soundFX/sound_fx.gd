@@ -21,3 +21,9 @@ func getAudioPlayer(index:int) -> AudioStreamPlayer:
 	
 	assert(false, "tried to get out of bounds audio")
 	return null
+
+func playLayerSoundNode(index:int):
+	getLayerSoundNode(index).playSounds()
+
+func playAudioPlayer(index:int):
+	getAudioPlayer(index).play()

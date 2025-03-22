@@ -20,3 +20,4 @@ func alterDP(amount:float):
 func setVisibleOnPage(page:int):
 	if page == revealOnPage:
 		visible = true
+		SoundFX.playAudioPlayer(0)

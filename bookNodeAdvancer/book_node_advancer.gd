@@ -7,7 +7,7 @@ extends Node2D
 	0: 10.0,
 	1: 3.0, # metal hitting sound like ds3 subnautica sound
 	2: 10.0,
-	3: 5.0,
+	3: 5.0, # show
 }
 
 func _ready() -> void:
