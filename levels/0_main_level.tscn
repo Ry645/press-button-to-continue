@@ -30,6 +30,8 @@ theme = ExtResource("2_ve77g")
 
 [node name="bookNode" parent="mainControl" instance=ExtResource("3_h171g")]
 layout_mode = 1
+pageNumberToPrintName = 5
+pageNameToPrintNumber = "4_textBox"
 
 [node name="0_control" type="Control" parent="mainControl/bookNode"]
 anchors_preset = 0
@@ -37,6 +39,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="1_gameTitle" type="RichTextLabel" parent="mainControl/bookNode"]
+visible = false
 layout_mode = 0
 offset_left = 135.0
 offset_top = 137.0
@@ -47,59 +50,44 @@ bbcode_enabled = true
 text = "[center]PRESS BUTTON TO CONTINUE"
 
 [node name="2_control" type="Control" parent="mainControl/bookNode"]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="3_control" type="Control" parent="mainControl/bookNode"]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="3_textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+[node name="4_textBox_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
 layout_mode = 0
-offset_left = 744.0
-offset_top = 318.0
-offset_right = 1182.0
-offset_bottom = 414.0
-text = "You need me."
+offset_left = 79.0
+offset_top = 123.0
+offset_right = 512.0
+offset_bottom = 321.0
+theme_override_font_sizes/font_size = 64
+text = "That's your DP. The more you make, the better."
+autowrap_mode = 3
 
-[node name="textBox_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+[node name="control" type="Control" parent="mainControl/bookNode"]
 visible = false
-layout_mode = 0
-offset_left = 744.0
-offset_top = 318.0
-offset_right = 1182.0
-offset_bottom = 414.0
-text = "That's a fact."
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="textBox_3" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+[node name="4_textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
 layout_mode = 0
-offset_left = 225.0
-offset_top = 309.0
-offset_right = 1743.0
-offset_bottom = 405.0
-text = "You attempt an escape, I speak your name."
-
-[node name="textBox_4" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 682.0
-offset_top = 292.0
-offset_right = 1240.0
-offset_bottom = 388.0
-text = "And you return."
-
-[node name="textBox_5" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 748.0
-offset_top = 271.0
-offset_right = 1168.0
-offset_bottom = 367.0
-text = "Every time."
+offset_left = 715.0
+offset_top = 246.0
+offset_right = 1148.0
+offset_bottom = 444.0
+theme_override_font_sizes/font_size = 64
+text = "That's your DP. The more you make, the better."
+autowrap_mode = 3
 
 [node name="dpLabel" parent="mainControl" instance=ExtResource("4_7f0s1")]
 layout_mode = 1
@@ -113,6 +101,7 @@ revealOnPage = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="popupNode" parent="mainControl" instance=ExtResource("9_v0l06")]
+visible = false
 layout_mode = 1
 
 [node name="label" type="Label" parent="mainControl/popupNode"]
