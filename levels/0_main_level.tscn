@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=12 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://s71ec4gjogrp" path="res://bookNode/book_node.tscn" id="3_h171g"]
 [ext_resource type="PackedScene" uid="uid://dxo4xs08dsqxv" path="res://dpLabel/dp_label.tscn" id="4_7f0s1"]
 [ext_resource type="PackedScene" uid="uid://djjoxqe8xfh18" path="res://bookNodeAdvancer/book_node_advancer.tscn" id="4_gej3k"]
+[ext_resource type="PackedScene" uid="uid://di6l27oqrkmn2" path="res://shopNode/shop_node.tscn" id="6_p7fha"]
 [ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 [ext_resource type="PackedScene" uid="uid://cdtcrs3megvk4" path="res://popup/popupNode.tscn" id="9_v0l06"]
 
@@ -30,6 +31,11 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("2_ve77g")
+
+[node name="shopNode" parent="mainControl" instance=ExtResource("6_p7fha")]
+layout_mode = 1
+offset_right = 1880.0
+offset_bottom = 1040.0
 
 [node name="bookNode" parent="mainControl" instance=ExtResource("3_h171g")]
 layout_mode = 1
@@ -222,6 +228,8 @@ anchor_left = 0.675
 anchor_top = 0.375
 anchor_right = 1.675
 anchor_bottom = 1.375
+grow_horizontal = 1
+grow_vertical = 1
 visibleOnStart = false
 revealOnPage = 3
 metadata/_edit_use_anchors_ = true

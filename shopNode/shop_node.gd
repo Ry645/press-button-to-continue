@@ -1,20 +1,29 @@
 extends Control
+class_name ShopNode
 
 var spacePriority = 0
+var shopOpen:bool = false
 
-func _process(delta: float) -> void:
-	if GameGlobal.debugMode && Input.is_action_just_pressed("space"):
-		open()
-	if GameGlobal.debugMode && Input.is_action_just_pressed("ui_text_backspace"):
-		close()
+#func _process(delta: float) -> void:
+	#if GameGlobal.debugMode && Input.is_action_just_pressed("space"):
+		#open()
+	#if GameGlobal.debugMode && Input.is_action_just_pressed("ui_text_backspace"):
+		#close()
 
 func _ready() -> void:
+	$panel.position = Vector2(1920.0, 32.0)
 	spacePriority = 0
+	
+	# emitted in the button
+	GameGlobal.connect("shopOpened", Callable(self, "open"))
+	GameGlobal.connect("shopClosed", Callable(self, "close"))
 
 func open():
 	$lerpPositionOverTimeNode.setPositions(false)
 	spacePriority = 1
+	shopOpen = true
 
 func close():
 	$lerpPositionOverTimeNode.setPositions(true)
 	spacePriority = 0
+	shopOpen = false

@@ -5,6 +5,7 @@ extends Node
 @export var debugMode:bool = false
 
 @onready var game_timer:TimerGame = $gameTimer
+var shopNodeRef:ShopNode 
 
 var levels:Array[String] = [
 	"res://levels/0_tutorial.tscn",
@@ -19,6 +20,8 @@ signal shopClosed
 func _ready() -> void:
 	if !debugMode:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	shopNodeRef = get_tree().get_nodes_in_group("shop")[0]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
