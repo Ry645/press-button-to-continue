@@ -4,10 +4,16 @@ extends Node2D
 @export var defaultWaitTime = 2.0
 ## page -> time wait
 @export var pagesToWaitOn:Dictionary[int, float] = {
-	0: 10.0,
-	1: 3.0, # metal hitting sound like ds3 subnautica sound
-	2: 10.0,
-	3: 5.0, # show
+	0: 10.0, # waitStart
+	1: 5.0, # gameTitle
+	2: 5.0, # waitForDp
+	3: 5.0, # show dp
+	4: 4.0, # dpExplain
+	5: 4.0, # waitBlip
+	6: 0.01, #jajaFunnyBlip
+	7: 3.0, # waitExplainBlip
+	8: 5.0, # explainBlip
+	11: 5.0, # wait
 }
 
 func _ready() -> void:

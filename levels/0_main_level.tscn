@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=11 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://djjoxqe8xfh18" path="res://bookNodeAdvancer/book_node_advancer.tscn" id="4_gej3k"]
 [ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 [ext_resource type="PackedScene" uid="uid://cdtcrs3megvk4" path="res://popup/popupNode.tscn" id="9_v0l06"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v0l06"]
+font_size = 32
 
 [node name="mainLevel" type="Node2D"]
 
@@ -31,14 +34,14 @@ theme = ExtResource("2_ve77g")
 [node name="bookNode" parent="mainControl" instance=ExtResource("3_h171g")]
 layout_mode = 1
 pageNumberToPrintName = 5
-pageNameToPrintNumber = "4_textBox"
+pageNameToPrintNumber = "waitBlip"
 
-[node name="0_control" type="Control" parent="mainControl/bookNode"]
+[node name="waitStart" type="Control" parent="mainControl/bookNode"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="1_gameTitle" type="RichTextLabel" parent="mainControl/bookNode"]
+[node name="gameTitle" type="RichTextLabel" parent="mainControl/bookNode"]
 visible = false
 layout_mode = 0
 offset_left = 135.0
@@ -49,19 +52,19 @@ theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
 text = "[center]PRESS BUTTON TO CONTINUE"
 
-[node name="2_control" type="Control" parent="mainControl/bookNode"]
+[node name="waitForDP" type="Control" parent="mainControl/bookNode"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="3_control" type="Control" parent="mainControl/bookNode"]
+[node name="showDP" type="Control" parent="mainControl/bookNode"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="4_textBox_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+[node name="dpExplain" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
 layout_mode = 0
 offset_left = 79.0
@@ -72,20 +75,71 @@ theme_override_font_sizes/font_size = 64
 text = "That's your DP. The more you make, the better."
 autowrap_mode = 3
 
-[node name="control" type="Control" parent="mainControl/bookNode"]
+[node name="waitBlip" type="Control" parent="mainControl/bookNode"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+[node name="hahaFunnyBlip" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 layout_mode = 0
-offset_left = 642.0
-offset_top = 311.0
-offset_right = 1278.0
-offset_bottom = 375.0
+offset_left = 633.0
+offset_top = 323.0
+offset_right = 1269.0
+offset_bottom = 355.0
 theme_override_font_sizes/font_size = 64
-text = "Keep pressing the button."
+text = "don't stop"
+label_settings = SubResource("LabelSettings_v0l06")
+horizontal_alignment = 1
+
+[node name="waitExplainBlip" type="Control" parent="mainControl/bookNode"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="explainBlip" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 558.0
+offset_top = 279.0
+offset_right = 1342.0
+offset_bottom = 410.0
+theme_override_font_sizes/font_size = 64
+text = "You saw that?
+The button controls time."
+horizontal_alignment = 1
+
+[node name="explainBlip_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 558.0
+offset_top = 223.0
+offset_right = 1342.0
+offset_bottom = 421.0
+theme_override_font_sizes/font_size = 64
+text = "Slow down to observe the world.
+Or, go faster.
+Ignore it."
+horizontal_alignment = 1
+
+[node name="explainBlip_3" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 558.0
+offset_top = 279.0
+offset_right = 1342.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 64
+text = "Not that it matters."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="wait" type="Control" parent="mainControl/bookNode"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="dpLabel" parent="mainControl" instance=ExtResource("4_7f0s1")]
 layout_mode = 1
