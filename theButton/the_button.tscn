@@ -1,8 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://5j3nm7sqx8gc"]
+[gd_scene load_steps=9 format=3 uid="uid://5j3nm7sqx8gc"]
 
 [ext_resource type="Script" uid="uid://cybf5fltgc4kn" path="res://theButton/the_button.gd" id="1_ka8fm"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_yeawr"]
-[ext_resource type="PackedScene" uid="uid://dabqxjkfd2dcr" path="res://statNodes/gameTimer/game_timer.tscn" id="3_5rgsa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5rgsa"]
 atlas = ExtResource("2_yeawr")
@@ -65,4 +64,14 @@ sprite_frames = SubResource("SpriteFrames_5uhv7")
 autoplay = "default"
 frame_progress = 0.399596
 
-[node name="timeHeld" parent="." instance=ExtResource("3_5rgsa")]
+[node name="timers" type="Node" parent="."]
+
+[node name="shopTimer" type="Timer" parent="timers"]
+wait_time = 2.0
+one_shot = true
+
+[node name="shopChargeTimer" type="Timer" parent="timers"]
+one_shot = true
+
+[connection signal="timeout" from="timers/shopTimer" to="." method="_on_shop_timer_timeout"]
+[connection signal="timeout" from="timers/shopChargeTimer" to="." method="_on_shop_charge_timer_timeout"]
