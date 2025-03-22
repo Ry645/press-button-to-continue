@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/buttonPress2.wav-97bdaf67134003358b2743240c9b
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
