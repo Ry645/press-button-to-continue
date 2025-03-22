@@ -8,6 +8,7 @@ add brainstorm and gameoverview
 add fonts folder
 add textBubble
 add bookNode
+add soundLayerNode
 
 DONE:
 

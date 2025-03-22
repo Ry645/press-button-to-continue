@@ -31,12 +31,12 @@ theme = ExtResource("2_ve77g")
 [node name="bookNode" parent="mainControl" instance=ExtResource("3_h171g")]
 layout_mode = 1
 
-[node name="control" type="Control" parent="mainControl/bookNode"]
+[node name="0_control" type="Control" parent="mainControl/bookNode"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="gameTitle" type="RichTextLabel" parent="mainControl/bookNode"]
+[node name="1_gameTitle" type="RichTextLabel" parent="mainControl/bookNode"]
 layout_mode = 0
 offset_left = 135.0
 offset_top = 137.0
@@ -46,17 +46,17 @@ theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
 text = "[center]PRESS BUTTON TO CONTINUE"
 
-[node name="control_3" type="Control" parent="mainControl/bookNode"]
+[node name="2_control" type="Control" parent="mainControl/bookNode"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="control_4" type="Control" parent="mainControl/bookNode"]
+[node name="3_control" type="Control" parent="mainControl/bookNode"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+[node name="3_textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
 layout_mode = 0
 offset_left = 744.0
@@ -109,6 +109,7 @@ anchor_top = 0.375
 anchor_right = 1.675
 anchor_bottom = 1.375
 visibleOnStart = false
+revealOnPage = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="popupNode" parent="mainControl" instance=ExtResource("9_v0l06")]
