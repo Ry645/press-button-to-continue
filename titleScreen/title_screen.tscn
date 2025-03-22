@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://boabbswbikkaa"]
+[gd_scene load_steps=4 format=3 uid="uid://boabbswbikkaa"]
 
 [ext_resource type="Script" uid="uid://c0vbcvoqj6bix" path="res://titleScreen/title_screen.gd" id="1_0lwba"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_c1o04"]
-[ext_resource type="PackedScene" uid="uid://cg24kglgf5f67" path="res://spaceButtonUI/space_button_ui.tscn" id="3_u7rnn"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="4_lads2"]
 
 [node name="titleScreen" type="Node2D"]
@@ -15,9 +14,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("2_c1o04")
 
-[node name="spaceButtonUI" parent="main" instance=ExtResource("3_u7rnn")]
-layout_mode = 1
-
 [node name="gameTitle" type="RichTextLabel" parent="main"]
 layout_mode = 0
 offset_left = 135.0
@@ -26,9 +22,6 @@ offset_right = 1785.0
 offset_bottom = 392.0
 theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
-text = "[center]DON'T MISS THE MARK!"
+text = "[center]No Light, Only Button"
 
 [node name="playerNode" parent="." instance=ExtResource("4_lads2")]
-
-[connection signal="accept" from="main/spaceButtonUI" to="." method="_on_play_button_pressed"]
-[connection signal="decline" from="main/spaceButtonUI" to="." method="_on_save_and_exit_game_button_pressed"]

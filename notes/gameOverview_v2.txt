@@ -3,22 +3,11 @@ clicker game
 
 press button for dopamine
 
-use basic exponential curve for DP
-"now, I hear you ask, what does DP stand for?"
-"why, good sir or madam, I'm glad you asked!"
-""
-""
-"Anyways, let's get on with"
-
-fight people by pressing button
-overkilling people allows you to retain hard mode
-they're stronger versions of themselves and they also give lore
-joking versions turn into family and friends
-
-"ever since you hooked up to that thing"
+"You need me."
 
 inspirations:
 	let's find larry
 	generic obby game
 	clickholding
 	undertale
+	alan becker
