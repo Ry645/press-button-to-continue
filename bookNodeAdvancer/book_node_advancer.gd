@@ -1,12 +1,19 @@
 extends Node2D
 
 @export var bookNode:BookNode
+@export var defaultWaitTime = 2.0
+## page -> time wait
+@export var pagesToWaitOn:Dictionary[int, float] = {
+	0: 10.0
+}
 
 func _ready() -> void:
 	if !bookNode:
 		bookNode = get_tree().get_nodes_in_group("bookNode")[0]
+	
+	$bookNodePageDelay.start(pagesToWaitOn.get(0, defaultWaitTime))
 
 func advance():
 	if $bookNodePageDelay.is_stopped():
-		$bookNodePageDelay.start()
 		bookNode.nextPage()
+		$bookNodePageDelay.start(pagesToWaitOn.get(bookNode.currentPage, defaultWaitTime))

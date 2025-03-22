@@ -13,6 +13,9 @@ var levels:Array[String] = [
 ]
 var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pauseExecution") && debugMode:

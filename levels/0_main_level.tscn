@@ -36,7 +36,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="gameTitle" type="RichTextLabel" parent="main/bookNode"]
-visible = false
 layout_mode = 0
 offset_left = 135.0
 offset_top = 241.0
@@ -44,7 +43,7 @@ offset_right = 1785.0
 offset_bottom = 424.0
 theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
-text = "[center]No Light, Only Button"
+text = "[center]PRESS BUTTON TO CONTINUE"
 
 [node name="control_3" type="Control" parent="main/bookNode"]
 anchors_preset = 0
@@ -93,12 +92,16 @@ offset_bottom = 388.0
 text = "And you return."
 
 [node name="textBox_5" parent="main/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
 layout_mode = 0
 offset_left = 748.0
 offset_top = 271.0
 offset_right = 1168.0
 offset_bottom = 367.0
 text = "Every time."
+
+[node name="bookNode_2" parent="main" instance=ExtResource("3_h171g")]
+layout_mode = 1
 
 [node name="dpLabel" parent="main" instance=ExtResource("4_7f0s1")]
 layout_mode = 1
