@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3 uid="uid://5j3nm7sqx8gc"]
+
+[ext_resource type="Script" uid="uid://cybf5fltgc4kn" path="res://theButton/the_button.gd" id="1_ka8fm"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_yeawr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rgsa"]
+atlas = ExtResource("2_yeawr")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u15ji"]
+atlas = ExtResource("2_yeawr")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bi6b1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rgsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u15ji")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqtug"]
+atlas = ExtResource("2_yeawr")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hfcd"]
+atlas = ExtResource("2_yeawr")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5uhv7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqtug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hfcd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="theButton" type="Node2D" groups=["hasSpaceAction"]]
+script = ExtResource("1_ka8fm")
+
+[node name="transform" type="Node2D" parent="."]
+scale = Vector2(6, 6)
+
+[node name="button" type="AnimatedSprite2D" parent="transform"]
+sprite_frames = SubResource("SpriteFrames_bi6b1")
+autoplay = "default"
+frame_progress = 0.399596
+
+[node name="pushedButton" type="AnimatedSprite2D" parent="transform"]
+visible = false
+sprite_frames = SubResource("SpriteFrames_5uhv7")
+autoplay = "default"
+frame_progress = 0.399596

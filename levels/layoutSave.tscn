@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dqtbx80li1mco"]
+[gd_scene load_steps=9 format=3 uid="uid://d3utmu1ciorpg"]
 
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_7fals"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_fp5p6"]

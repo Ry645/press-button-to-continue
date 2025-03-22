@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1bj7ol3fohxo"]
+
+[ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
+[ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_ve77g"]
+[ext_resource type="PackedScene" uid="uid://s71ec4gjogrp" path="res://bookNode/book_node.tscn" id="3_h171g"]
+
+[node name="mainLevel" type="Node2D"]
+
+[node name="theButton" parent="." instance=ExtResource("1_lw0h0")]
+position = Vector2(956, 788)
+
+[node name="playerController" parent="." instance=ExtResource("1_n83hg")]
+
+[node name="main" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_ve77g")
+
+[node name="bookNode" parent="main" instance=ExtResource("3_h171g")]
+layout_mode = 1
+
+[node name="control" type="Control" parent="main/bookNode"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="gameTitle" type="RichTextLabel" parent="main/bookNode"]
+visible = false
+layout_mode = 0
+offset_left = 135.0
+offset_top = 241.0
+offset_right = 1785.0
+offset_bottom = 424.0
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "[center]No Light, Only Button"
+
+[connection signal="pushed" from="theButton" to="main/bookNode" method="nextPage"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="No Light, Only Button"
-run/main_scene="res://levels/1_main_level.tscn"
+run/main_scene="res://levels/0_main_level.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 

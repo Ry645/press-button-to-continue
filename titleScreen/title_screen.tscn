@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://boabbswbikkaa"]
+[gd_scene load_steps=5 format=3 uid="uid://boabbswbikkaa"]
 
 [ext_resource type="Script" uid="uid://c0vbcvoqj6bix" path="res://titleScreen/title_screen.gd" id="1_0lwba"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_c1o04"]
+[ext_resource type="PackedScene" uid="uid://s71ec4gjogrp" path="res://bookNode/book_node.tscn" id="3_lads2"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="4_lads2"]
 
 [node name="titleScreen" type="Node2D"]
@@ -14,7 +15,15 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("2_c1o04")
 
-[node name="gameTitle" type="RichTextLabel" parent="main"]
+[node name="bookNode" parent="main" instance=ExtResource("3_lads2")]
+layout_mode = 1
+
+[node name="control" type="Control" parent="main/bookNode"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="gameTitle" type="RichTextLabel" parent="main/bookNode"]
 layout_mode = 0
 offset_left = 135.0
 offset_top = 209.0
