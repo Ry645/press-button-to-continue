@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=9 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="2_ve77g"]
+[ext_resource type="PackedScene" uid="uid://c5ug6pvpq51vb" path="res://dpGenerator/dp_generator.tscn" id="3_3tor1"]
 [ext_resource type="PackedScene" uid="uid://s71ec4gjogrp" path="res://bookNode/book_node.tscn" id="3_h171g"]
+[ext_resource type="PackedScene" uid="uid://dxo4xs08dsqxv" path="res://dpLabel/dp_label.tscn" id="4_7f0s1"]
+[ext_resource type="PackedScene" uid="uid://djjoxqe8xfh18" path="res://bookNodeAdvancer/book_node_advancer.tscn" id="4_gej3k"]
+[ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 
 [node name="mainLevel" type="Node2D"]
 
@@ -11,6 +15,10 @@
 position = Vector2(956, 788)
 
 [node name="playerController" parent="." instance=ExtResource("1_n83hg")]
+
+[node name="dpGenerator" parent="." instance=ExtResource("3_3tor1")]
+
+[node name="bookNodeAdvancer" parent="." instance=ExtResource("4_gej3k")]
 
 [node name="main" type="Control" parent="."]
 layout_mode = 3
@@ -38,4 +46,68 @@ theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
 text = "[center]No Light, Only Button"
 
-[connection signal="pushed" from="theButton" to="main/bookNode" method="nextPage"]
+[node name="control_3" type="Control" parent="main/bookNode"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="control_4" type="Control" parent="main/bookNode"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="textBox" parent="main/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 744.0
+offset_top = 318.0
+offset_right = 1182.0
+offset_bottom = 414.0
+text = "You need me."
+
+[node name="textBox_2" parent="main/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 744.0
+offset_top = 318.0
+offset_right = 1182.0
+offset_bottom = 414.0
+text = "That's a fact."
+
+[node name="textBox_3" parent="main/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 225.0
+offset_top = 309.0
+offset_right = 1743.0
+offset_bottom = 405.0
+text = "You attempt an escape, I speak your name."
+
+[node name="textBox_4" parent="main/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 682.0
+offset_top = 292.0
+offset_right = 1240.0
+offset_bottom = 388.0
+text = "And you return."
+
+[node name="textBox_5" parent="main/bookNode" instance=ExtResource("7_ixcuw")]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 271.0
+offset_right = 1168.0
+offset_bottom = 367.0
+text = "Every time."
+
+[node name="dpLabel" parent="main" instance=ExtResource("4_7f0s1")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.675
+anchor_top = 0.375
+anchor_right = 1.675
+anchor_bottom = 1.375
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
+[connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]

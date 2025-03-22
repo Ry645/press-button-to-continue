@@ -1,4 +1,5 @@
 extends Control
+class_name BookNode
 
 signal turnedToPage(pageNum:int)
 @onready var pages:Array[Node]

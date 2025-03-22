@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5ug6pvpq51vb"]
+
+[ext_resource type="Script" uid="uid://cl0wjygiro7pb" path="res://dpGenerator/dp_generator.gd" id="1_oyou4"]
+
+[node name="dpGenerator" type="Node2D"]
+script = ExtResource("1_oyou4")
