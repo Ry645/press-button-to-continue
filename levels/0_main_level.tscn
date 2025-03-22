@@ -78,16 +78,14 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="4_textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
+[node name="textBox" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 layout_mode = 0
-offset_left = 715.0
-offset_top = 246.0
-offset_right = 1148.0
-offset_bottom = 444.0
+offset_left = 642.0
+offset_top = 311.0
+offset_right = 1278.0
+offset_bottom = 375.0
 theme_override_font_sizes/font_size = 64
-text = "That's your DP. The more you make, the better."
-autowrap_mode = 3
+text = "Keep pressing the button."
 
 [node name="dpLabel" parent="mainControl" instance=ExtResource("4_7f0s1")]
 layout_mode = 1
