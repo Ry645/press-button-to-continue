@@ -1,5 +1,13 @@
 extends "res://statUI/statControlNode/stat_control_node.gd"
 
+@export var visibleOnStart = true
+@export var revealOnPage = 1
+
+func _ready() -> void:
+	super._ready()
+	
+	visible = visibleOnStart
+
 func _onUpdate(_currentVal, _minVal, _maxVal):
 	$label.text = "DP: " + str(int(_currentVal))
 
@@ -8,3 +16,7 @@ func _onZero():
 
 func alterDP(amount:float):
 	$dpStat.alter(amount)
+
+func setVisibleOnPage(page:int):
+	if page == revealOnPage:
+		visible = true

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdtcrs3megvk4"]
+
+[ext_resource type="Script" uid="uid://bae3qoebp2cp0" path="res://popup/popupNode.gd" id="1_eu504"]
+
+[node name="popupNode" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eu504")
+
+[node name="timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

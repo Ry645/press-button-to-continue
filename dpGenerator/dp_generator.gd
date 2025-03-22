@@ -1,4 +1,11 @@
 extends Node2D
 
+signal updatedDPText(text)
+
 func generateDP():
-	GameGlobal.alterDP(1)
+	var dp = getDPIncrement()
+	GameGlobal.alterDP(dp)
+	updatedDPText.emit("+" + str(dp))
+
+func getDPIncrement():
+	return 1
