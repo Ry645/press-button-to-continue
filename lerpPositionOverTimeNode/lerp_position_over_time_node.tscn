@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://deuk4j717vm2r" path="res://lerpPositionOverTimeNode/lerp_position_over_time_node.gd" id="1_noqg0"]
 
 [sub_resource type="Curve" id="Curve_noqg0"]
-_data = [Vector2(0, 0), 0.0, 5.6213, 0, 0, Vector2(0.4, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 5.6213, 0, 0, Vector2(0.404255, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [node name="lerpPositionOverTimeNode" type="Node2D"]

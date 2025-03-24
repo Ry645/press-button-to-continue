@@ -11,12 +11,15 @@ var shopOpen:bool = false
 		#close()
 
 func _ready() -> void:
+	position = Vector2(0.0, 0.0)
 	$panel.position = Vector2(1920.0, 32.0)
 	spacePriority = 0
 	
 	# emitted in the button
 	GameGlobal.connect("shopOpened", Callable(self, "open"))
 	GameGlobal.connect("shopClosed", Callable(self, "close"))
+	
+	visible = true
 
 func open():
 	$lerpPositionOverTimeNode.setPositions(false)

@@ -1,7 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://5j3nm7sqx8gc"]
+[gd_scene load_steps=11 format=3 uid="uid://5j3nm7sqx8gc"]
 
 [ext_resource type="Script" uid="uid://cybf5fltgc4kn" path="res://theButton/the_button.gd" id="1_ka8fm"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_yeawr"]
+[ext_resource type="PackedScene" uid="uid://30a8ui7auq05" path="res://lerpPositionOverTimeNode/lerp_position_over_time_node.tscn" id="3_5rgsa"]
+[ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="4_u15ji"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5rgsa"]
 atlas = ExtResource("2_yeawr")
@@ -72,6 +74,18 @@ one_shot = true
 
 [node name="shopChargeTimer" type="Timer" parent="timers"]
 one_shot = true
+
+[node name="spamThresholdTimer" type="Timer" parent="timers"]
+wait_time = 0.25
+one_shot = true
+
+[node name="lerpPositionOverTimeNode" parent="." instance=ExtResource("3_5rgsa")]
+firstPosition = Vector2(956, 788)
+secondPosition = Vector2(620, 788)
+
+[node name="chargeMeter" parent="." instance=ExtResource("4_u15ji")]
+currentVal = 0.0
+maxVal = 5.0
 
 [connection signal="timeout" from="timers/shopTimer" to="." method="_on_shop_timer_timeout"]
 [connection signal="timeout" from="timers/shopChargeTimer" to="." method="_on_shop_charge_timer_timeout"]

@@ -6,6 +6,9 @@ var spacePriority = 1
 
 func _ready() -> void:
 	setPushed(false)
+	
+	GameGlobal.connect("shopOpened", Callable(self, "onShopOpen"))
+	GameGlobal.connect("shopClosed", Callable(self, "onShopClosed"))
 
 func spacePressed():
 	setPushed(true)
@@ -17,6 +20,9 @@ func spaceReleased():
 	setPushed(false)
 	pushed.emit()
 	SoundFX.getLayerSoundNode(1).playSounds()
+	
+	if isChargeMeterActive():
+		$chargeMeter
 	
 	stopTimers()
 
@@ -34,7 +40,8 @@ func stopTimers():
 		$timers/shopTimer.stop()
 		$timers/shopChargeTimer.stop()
 
-
+func isChargeMeterActive():
+	return GameGlobal.shopNodeRef.shopOpen
 
 
 
@@ -45,3 +52,11 @@ func _on_shop_timer_timeout() -> void:
 
 func _on_shop_charge_timer_timeout() -> void:
 	SoundFX.playAudioPlayer(1)
+
+
+func onShopOpen():
+	$lerpPositionOverTimeNode.setPositions(false)
+
+
+func onShopClose():
+	$lerpPositionOverTimeNode.setPositions(true)
