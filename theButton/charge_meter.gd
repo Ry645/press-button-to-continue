@@ -1,0 +1,26 @@
+extends "res://statUI/statControlNode/stat_control_node.gd"
+
+@onready var filled_meter: AnimatedSprite2D = $transform/filledMeter
+
+var chargeToProgress:Dictionary[int, float] = {
+	0 : 0.0,
+	1 : 0.31,
+	2 : 0.46,
+	3 : 0.6,
+	4 : 0.712,
+	5 : 1.0,
+}
+
+func _ready() -> void:
+	super._ready()
+	
+	filled_meter.set_instance_shader_parameter("topToBottom", false)
+	filled_meter.set_instance_shader_parameter("progress", 0.0)
+	filled_meter.set_instance_shader_parameter("leftUpMostPoint", Vector2(0.0, 256.0))
+	filled_meter.set_instance_shader_parameter("rightDownMostPoint", Vector2(511.0, 383.0))
+
+func _onUpdate(_currentVal, _minVal, _maxVal):
+	setChargeProgress(chargeToProgress.get(int(_currentVal)))
+
+func setChargeProgress(progress:float):
+	filled_meter.set_instance_shader_parameter("progress", progress)

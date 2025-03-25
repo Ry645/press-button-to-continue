@@ -22,7 +22,7 @@ func spaceReleased():
 	SoundFX.getLayerSoundNode(1).playSounds()
 	
 	if isChargeMeterActive():
-		$chargeMeter
+		$chargeMeter/chargeMeterStat.alter(1)
 	
 	stopTimers()
 
