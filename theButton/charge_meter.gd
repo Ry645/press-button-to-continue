@@ -11,6 +11,8 @@ var chargeToProgress:Dictionary[int, float] = {
 	5 : 1.0,
 }
 
+var resetting:bool = false
+
 func _ready() -> void:
 	super._ready()
 	
@@ -18,9 +20,25 @@ func _ready() -> void:
 	filled_meter.set_instance_shader_parameter("progress", 0.0)
 	filled_meter.set_instance_shader_parameter("leftUpMostPoint", Vector2(0.0, 256.0))
 	filled_meter.set_instance_shader_parameter("rightDownMostPoint", Vector2(511.0, 383.0))
+	
+	$transform/emptyMeter.stop()
+	$transform/filledMeter.stop()
+	
+	$transform/emptyMeter.play()
+	$transform/filledMeter.play()
+
+func _physics_process(delta: float) -> void:
+	if resetting:
+		$chargeMeterStat.alter(-8.0 * delta)
 
 func _onUpdate(_currentVal, _minVal, _maxVal):
 	setChargeProgress(chargeToProgress.get(int(_currentVal)))
 
 func setChargeProgress(progress:float):
 	filled_meter.set_instance_shader_parameter("progress", progress)
+
+func resetToZero():
+	resetting = true
+
+func _onZero():
+	resetting = false

@@ -21,8 +21,13 @@ func spaceReleased():
 	pushed.emit()
 	SoundFX.getLayerSoundNode(1).playSounds()
 	
-	if isChargeMeterActive():
+	if isChargeMeterActive() && !$timers/spamThresholdTimer.is_stopped():
 		$chargeMeter/chargeMeterStat.alter(1)
+		
+		# close shop
+		if $chargeMeter/chargeMeterStat.currentVal >= 5.0:
+			GameGlobal.shopClosed.emit()
+			$chargeMeter.resetToZero()
 	
 	stopTimers()
 
@@ -34,11 +39,15 @@ func startTimers():
 	if !GameGlobal.shopNodeRef.shopOpen:
 		$timers/shopTimer.start()
 		$timers/shopChargeTimer.start()
+	
+	$timers/spamThresholdTimer.start()
 
 func stopTimers():
 	if !GameGlobal.shopNodeRef.shopOpen:
 		$timers/shopTimer.stop()
 		$timers/shopChargeTimer.stop()
+	
+	$timers/spamThresholdTimer.stop()
 
 func isChargeMeterActive():
 	return GameGlobal.shopNodeRef.shopOpen
@@ -58,5 +67,5 @@ func onShopOpen():
 	$lerpPositionOverTimeNode.setPositions(false)
 
 
-func onShopClose():
+func onShopClosed():
 	$lerpPositionOverTimeNode.setPositions(true)
