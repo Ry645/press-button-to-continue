@@ -38,7 +38,7 @@ script = ExtResource("1_tka5o")
 [node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ffspo")
 autoplay = "default"
-frame_progress = 0.0934434
+frame_progress = 0.468289
 
 [node name="bounceArea" type="Area2D" parent="."]
 collision_layer = 2

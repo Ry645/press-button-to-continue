@@ -12,6 +12,7 @@ func _physics_process(delta: float) -> void:
 	
 	#emergency reflect
 	if !screenBounds.encloses(Rect2(position, Vector2.ZERO)):
+		assert(false, "reached failsafe, reflect didn't call")
 		velocity = -velocity
 
 
