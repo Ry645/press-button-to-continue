@@ -118,7 +118,7 @@ frame_progress = 0.399596
 [node name="timers" type="Node" parent="."]
 
 [node name="shopTimer" type="Timer" parent="timers"]
-wait_time = 2.0
+wait_time = 1.77
 one_shot = true
 
 [node name="shopChargeTimer" type="Timer" parent="timers"]

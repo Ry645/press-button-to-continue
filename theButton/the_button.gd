@@ -27,7 +27,6 @@ func spaceReleased():
 		# close shop
 		if $chargeMeter/chargeMeterStat.currentVal >= 5.0:
 			GameGlobal.shopClosed.emit()
-			$chargeMeter.resetToZero()
 	
 	stopTimers()
 
@@ -66,6 +65,8 @@ func _on_shop_charge_timer_timeout() -> void:
 func onShopOpen():
 	$lerpPositionOverTimeNode.setPositions(false)
 	$chargeMeter/lerpPositionOverTimeNode.setPositions(false)
+	
+	$chargeMeter/chargeMeterStat.reset(0.0)
 
 
 func onShopClosed():

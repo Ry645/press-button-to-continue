@@ -30,8 +30,9 @@ func _ready() -> void:
 	$transform/filledMeter.play()
 
 func _physics_process(delta: float) -> void:
-	if resetting:
-		$chargeMeterStat.alter(-8.0 * delta)
+	#if resetting:
+		#$chargeMeterStat.alter(-8.0 * delta)
+	pass
 
 func _onUpdate(_currentVal, _minVal, _maxVal):
 	setChargeProgress(chargeToProgress.get(int(_currentVal)))
