@@ -16,6 +16,8 @@ func _onZero():
 
 func alterDP(amount:float):
 	$dpStat.alter(amount)
+	
+	#SoundFX.playAudioPlayer(4)
 
 func setVisibleOnPage(page:int):
 	if page == revealOnPage:

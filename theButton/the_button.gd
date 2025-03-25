@@ -21,12 +21,16 @@ func spaceReleased():
 	pushed.emit()
 	SoundFX.getLayerSoundNode(1).playSounds()
 	
+	
 	if isChargeMeterActive() && !$timers/spamThresholdTimer.is_stopped():
 		$chargeMeter/chargeMeterStat.alter(1)
 		
 		# close shop
 		if $chargeMeter/chargeMeterStat.currentVal >= 5.0:
 			GameGlobal.shopClosed.emit()
+			SoundFX.playAudioPlayer(3)
+		else:
+			SoundFX.playAudioPlayer(2)
 	
 	stopTimers()
 
