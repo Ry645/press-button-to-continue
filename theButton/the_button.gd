@@ -65,7 +65,9 @@ func _on_shop_charge_timer_timeout() -> void:
 
 func onShopOpen():
 	$lerpPositionOverTimeNode.setPositions(false)
+	$chargeMeter/lerpPositionOverTimeNode.setPositions(false)
 
 
 func onShopClosed():
 	$lerpPositionOverTimeNode.setPositions(true)
+	$chargeMeter/lerpPositionOverTimeNode.setPositions(true)

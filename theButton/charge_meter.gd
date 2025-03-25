@@ -16,6 +16,8 @@ var resetting:bool = false
 func _ready() -> void:
 	super._ready()
 	
+	position = Vector2(200.0, 0.0)
+	
 	filled_meter.set_instance_shader_parameter("topToBottom", false)
 	filled_meter.set_instance_shader_parameter("progress", 0.0)
 	filled_meter.set_instance_shader_parameter("leftUpMostPoint", Vector2(0.0, 256.0))
