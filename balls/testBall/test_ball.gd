@@ -21,6 +21,6 @@ func reflectBall(n:Vector2):
 
 func _on_bounce_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("wall"):
-		reflectBall(Vector2(0, 1))
-	else:
 		reflectBall(Vector2(1, 0))
+	else:
+		reflectBall(Vector2(0, 1))

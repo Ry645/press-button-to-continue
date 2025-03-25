@@ -1,6 +1,9 @@
 ## attached to an object that should be interacted with
 ## most methods can be overriden to do something else or defined by user
 
+## define these methods in parent:
+## hover, interact, canHover, canInteract, showOutline, hideOutline
+
 extends Area2D
 class_name InteractableArea
 
