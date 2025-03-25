@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=14 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://di6l27oqrkmn2" path="res://shopNode/shop_node.tscn" id="6_p7fha"]
 [ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 [ext_resource type="PackedScene" uid="uid://cdtcrs3megvk4" path="res://popup/popupNode.tscn" id="9_v0l06"]
+[ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
+[ext_resource type="PackedScene" uid="uid://vamqatmtw2fa" path="res://balls/testBall/test_ball.tscn" id="12_5nulm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v0l06"]
 font_size = 32
@@ -252,6 +254,12 @@ offset_top = 386.0
 offset_right = 973.0
 offset_bottom = 450.0
 text = "+1"
+
+[node name="boundingBox" parent="." instance=ExtResource("11_u6lcd")]
+visible = false
+
+[node name="testBall" parent="." instance=ExtResource("12_5nulm")]
+position = Vector2(636, 385)
 
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://vamqatmtw2fa"]
+
+[ext_resource type="Script" uid="uid://ys1svwievn5o" path="res://balls/testBall/test_ball.gd" id="1_tka5o"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_kqr1e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy0pg"]
+atlas = ExtResource("2_kqr1e")
+region = Rect2(0, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62clj"]
+atlas = ExtResource("2_kqr1e")
+region = Rect2(128, 1152, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ffspo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hy0pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62clj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tka5o"]
+radius = 40.0
+
+[node name="testBall" type="Node2D"]
+script = ExtResource("1_tka5o")
+
+[node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ffspo")
+autoplay = "default"
+frame_progress = 0.76802
+
+[node name="bounceArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="collisionShape2d" type="CollisionShape2D" parent="bounceArea"]
+shape = SubResource("CircleShape2D_tka5o")
+
+[connection signal="area_entered" from="bounceArea" to="." method="_on_bounce_area_area_entered"]
