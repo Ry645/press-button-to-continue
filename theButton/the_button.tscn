@@ -142,7 +142,7 @@ script = ExtResource("4_bi6b1")
 
 [node name="chargeMeterStat" parent="chargeMeter" instance=ExtResource("4_u15ji")]
 currentVal = 0.0
-maxVal = 5.0
+maxVal = 6.0
 
 [node name="transform" type="Node2D" parent="chargeMeter"]
 z_index = -1

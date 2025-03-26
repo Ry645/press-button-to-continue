@@ -30,7 +30,7 @@ func spaceReleased():
 		$chargeMeter/chargeMeterStat.alter(1)
 		
 		# close shop
-		if $chargeMeter/chargeMeterStat.currentVal >= 5.0:
+		if $chargeMeter/chargeMeterStat.currentVal >= 6.0:
 			GameGlobal.shopClosed.emit()
 			SoundFX.playAudioPlayer(3)
 		else:
