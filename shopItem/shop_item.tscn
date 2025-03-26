@@ -67,6 +67,25 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 172)
 layout_mode = 2
 
+[node name="itemNameLabel" type="Label" parent="vBoxContainer_2/panel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 54.0
+offset_right = 228.0
+offset_bottom = 118.0
+text = "DEFAULT TITLE"
+
+[node name="priceLabel" type="Label" parent="vBoxContainer_2/panel"]
+layout_mode = 0
+offset_left = 425.0
+offset_top = 6.0
+offset_right = 482.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 24
+text = "100 DP"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="spacer" type="Control" parent="vBoxContainer_2"]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
