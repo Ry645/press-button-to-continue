@@ -17,8 +17,11 @@ func _physics_process(delta: float) -> void:
 	
 	#emergency reflect
 	if !screenBounds.encloses(Rect2(position, Vector2.ZERO)):
-		#assert(false, "reached failsafe, reflect didn't call")
+		print("ball failsafe reached")
 		velocity = -velocity
+		var margin:Vector2 = Vector2(20.0, 20.0)
+		var a = position.clamp(margin, screenBounds.end - margin)
+		position = position.clamp(margin, screenBounds.end - margin)
 
 
 func reflectBall(n:Vector2):

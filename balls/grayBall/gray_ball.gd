@@ -8,6 +8,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var directionToPoint:Vector2 = (pointOfGravity - global_position).normalized()
-	velocity += directionToPoint * gravity
+	velocity += directionToPoint * gravity * delta
 	
 	super._physics_process(delta)

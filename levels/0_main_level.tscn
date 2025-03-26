@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=17 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
 [ext_resource type="PackedScene" uid="uid://eydpryemt0r2" path="res://statBoostNode/stat_boost_node.tscn" id="13_bijjc"]
 [ext_resource type="PackedScene" uid="uid://dhb1hc7egby1w" path="res://balls/redBall/red_ball.tscn" id="13_rfw2j"]
+[ext_resource type="PackedScene" uid="uid://caec1p2f7ueng" path="res://balls/blueBall/blue_ball.tscn" id="14_pd1tf"]
 [ext_resource type="PackedScene" uid="uid://dxuu1gjberqx0" path="res://balls/greenBall/green_ball.tscn" id="16_lbxcb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v0l06"]
@@ -273,7 +274,9 @@ position = Vector2(960, 270)
 position = Vector2(550, 283)
 
 [node name="greenBall" parent="." instance=ExtResource("16_lbxcb")]
-centerPoint = Vector2(960, 270)
+
+[node name="blueBall" parent="." instance=ExtResource("14_pd1tf")]
+position = Vector2(327, 518)
 
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]
