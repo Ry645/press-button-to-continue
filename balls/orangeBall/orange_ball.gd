@@ -5,7 +5,7 @@ extends "res://balls/defaultBall/default_ball.gd"
 
 func _ready() -> void:
 	var directionToPoint:Vector2 = (centerPoint - global_position).normalized()
-	velocity += directionToPoint * speed
+	velocity = directionToPoint * speed
 
 func reflectBall(n:Vector2):
 	velocity = -velocity

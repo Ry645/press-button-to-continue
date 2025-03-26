@@ -26,12 +26,12 @@ animations = [{
 "speed": 18.0
 }]
 
-[node name="greenBall" instance=ExtResource("1_3ce2t")]
+[node name="grayBall" instance=ExtResource("1_3ce2t")]
 script = ExtResource("2_f81w6")
 pointOfGravity = Vector2(960, 270)
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_g7l01")
-frame_progress = 0.794763
+frame_progress = 0.574201
 
 [editable path="interactableArea"]
