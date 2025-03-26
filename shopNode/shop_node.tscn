@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_sslbs"]
 [ext_resource type="Script" uid="uid://l4i0xlvjhxmq" path="res://shopNode/shop_node.gd" id="1_w2skv"]
 [ext_resource type="PackedScene" uid="uid://30a8ui7auq05" path="res://lerpPositionOverTimeNode/lerp_position_over_time_node.tscn" id="3_4qenp"]
-[ext_resource type="PackedScene" uid="uid://ck5278cc3rkff" path="res://shopItem/shop_item.tscn" id="3_abqmr"]
+[ext_resource type="PackedScene" uid="uid://bncv446ccj6qf" path="res://shopItem/shop_item.tscn" id="3_abqmr"]
 
 [node name="shopNode" type="Control" groups=["hasSpaceAction", "shop"]]
 z_index = 1
@@ -40,15 +40,18 @@ offset_bottom = 984.0
 layout_mode = 0
 offset_top = 91.0
 offset_right = 624.0
-offset_bottom = 948.0
+offset_bottom = 903.0
 
-[node name="shopItem" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
-[node name="shopItem_2" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item_2" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
-[node name="shopItem_3" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item_3" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+layout_mode = 2
+
+[node name="shop_item_4" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
 [node name="label" type="Label" parent="panel/queue"]

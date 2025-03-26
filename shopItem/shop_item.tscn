@@ -1,27 +1,70 @@
-[gd_scene load_steps=2 format=3 uid="uid://ck5278cc3rkff"]
+[gd_scene load_steps=7 format=3 uid="uid://bncv446ccj6qf"]
 
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_y0fuo"]
+[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="2_o1y0n"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_bepgf"]
 
-[node name="shopItem" type="Control"]
-layout_mode = 3
-anchors_preset = 0
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl68d"]
+atlas = ExtResource("3_bepgf")
+region = Rect2(0, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vy1i"]
+atlas = ExtResource("3_bepgf")
+region = Rect2(128, 1152, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c2xty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xl68d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vy1i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="shop_item" type="HBoxContainer"]
+offset_right = 624.0
+offset_bottom = 192.0
 theme = ExtResource("1_y0fuo")
 
-[node name="hBoxContainer" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_right = 490.0
-offset_bottom = 202.0
-
-[node name="vBoxContainer" type="VBoxContainer" parent="hBoxContainer"]
-custom_minimum_size = Vector2(160, 0)
+[node name="vBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 
-[node name="panelContainer" type="PanelContainer" parent="hBoxContainer/vBoxContainer"]
-custom_minimum_size = Vector2(0, 100)
+[node name="panelContainer" type="Panel" parent="vBoxContainer"]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
-[node name="panelContainer_2" type="PanelContainer" parent="hBoxContainer/vBoxContainer"]
+[node name="itemTransform" type="Control" parent="vBoxContainer/panelContainer"]
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="boilSprite" parent="vBoxContainer/panelContainer/itemTransform" instance=ExtResource("2_o1y0n")]
+sprite_frames = SubResource("SpriteFrames_c2xty")
+
+[node name="panelContainer_2" type="Panel" parent="vBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="hBoxContainer" type="HBoxContainer" parent="hBoxContainer/vBoxContainer/panelContainer_2"]
+[node name="spacer" type="Control" parent="vBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="vBoxContainer_2" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(492, 0)
+layout_mode = 2
+
+[node name="panel" type="Panel" parent="vBoxContainer_2"]
+custom_minimum_size = Vector2(0, 172)
+layout_mode = 2
+
+[node name="spacer" type="Control" parent="vBoxContainer_2"]
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
