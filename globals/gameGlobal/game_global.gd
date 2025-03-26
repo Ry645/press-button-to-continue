@@ -17,6 +17,8 @@ var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 signal shopOpened
 signal shopClosed
 
+signal ballEnter
+
 func _ready() -> void:
 	if !debugMode:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

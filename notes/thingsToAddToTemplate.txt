@@ -9,6 +9,7 @@ add fonts folder
 add textBubble
 add bookNode
 add soundLayerNode
+update interacting area
 
 DONE:
 

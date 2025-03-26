@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://c7708kbkgbb7c"]
+[gd_scene load_steps=15 format=3 uid="uid://c7708kbkgbb7c"]
 
 [ext_resource type="Script" uid="uid://bo4h2yofogre0" path="res://ballRing/ball_ring.gd" id="1_qvugq"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_3fcx2"]
@@ -44,6 +44,9 @@ animations = [{
 "name": &"default",
 "speed": 18.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5045x"]
+radius = 210.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gsyk8"]
 atlas = ExtResource("2_3fcx2")
@@ -91,9 +94,16 @@ sprite_frames = SubResource("SpriteFrames_nbq6l")
 autoplay = "default"
 
 [node name="interactingArea" parent="." instance=ExtResource("3_5045x")]
+collision_layer = 4
+collision_mask = 4
+
+[node name="collisionShape2d" parent="interactingArea" index="0"]
+shape = SubResource("CircleShape2D_5045x")
 
 [node name="effect" type="AnimatedSprite2D" parent="."]
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_cn168")
 frame = 3
 frame_progress = 1.0
+
+[editable path="interactingArea"]

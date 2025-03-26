@@ -20,10 +20,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	tryHover()
 
-func tryHover():
+func tryHover(args:Array = [], skipMethodCheck:bool = false):
 	# override
-	if user.has_method("tryHover"):
-		user.tryHover()
+	if user.has_method("tryHover") && !skipMethodCheck:
+		user.tryHover(args)
 		return
 	
 	
@@ -31,22 +31,22 @@ func tryHover():
 	# closest interactable object gets the hover outline
 	var closestArea:InteractableArea
 	for area:Area2D in get_overlapping_areas():
-		if area is InteractableArea && area.canHover([]): # empty args
+		if area is InteractableArea && area.canHover(args): # empty args
 			if !closestArea:
 				closestArea = area
 			if area.global_position.distance_to(global_position) < closestArea.global_position.distance_to(global_position):
 				closestArea = area
 	if closestArea:
-		closestArea.hover()
+		closestArea.hover(args)
 		storedArea = closestArea
 	else:
 		storedArea = null
 
 
-func tryInteract():
-	if user.has_method("tryInteract"):
-		user.tryInteract()
+func tryInteract(args:Array = [], skipMethodCheck:bool = false):
+	if user.has_method("tryInteract") && !skipMethodCheck:
+		user.tryInteract(args)
 		return
 	
 	if storedArea != null:
-		storedArea.interact([])
+		storedArea.interact(args)

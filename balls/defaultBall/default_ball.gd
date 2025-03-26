@@ -42,15 +42,9 @@ func randomizeVelocity():
 	velocity = randomUnitVector * speed
 
 # hover, interact, canHover, canInteract
-## has to include ball ring as first arg
+## does nothing since it's all handled by ball ring, no outline
 func hover(args:Array = []):
-	var ballRing:BallRing = args[0]
-	
-	#EXPENSIVE
-	if $interactableArea.canHover(args):
-		ballRing.playAnimation(1)
-		await get_tree().physics_frame
-		ballRing.playAnimation(0)
+	pass
 
 ## has to include ball ring as first arg
 func interact(args:Array = []):
