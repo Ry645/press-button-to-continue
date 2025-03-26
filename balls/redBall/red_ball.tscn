@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhb1hc7egby1w"]
+
+[ext_resource type="PackedScene" uid="uid://vamqatmtw2fa" path="res://balls/defaultBall/default_ball.tscn" id="1_y33la"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_lx2bb"]
+[ext_resource type="Script" uid="uid://dm2l60iqkn742" path="res://balls/redBall/red_ball.gd" id="2_qcxeq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khjc2"]
+atlas = ExtResource("2_lx2bb")
+region = Rect2(768, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcxeq"]
+atlas = ExtResource("2_lx2bb")
+region = Rect2(896, 1152, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7qqgj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khjc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcxeq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="redBall" instance=ExtResource("1_y33la")]
+script = ExtResource("2_qcxeq")
+
+[node name="animatedSprite2d" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_7qqgj")
+frame_progress = 0.984999
+
+[editable path="interactableArea"]

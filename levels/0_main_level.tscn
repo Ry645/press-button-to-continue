@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=19 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -11,8 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 [ext_resource type="PackedScene" uid="uid://cdtcrs3megvk4" path="res://popup/popupNode.tscn" id="9_v0l06"]
 [ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
-[ext_resource type="PackedScene" uid="uid://vamqatmtw2fa" path="res://balls/testBall/test_ball.tscn" id="12_5nulm"]
 [ext_resource type="PackedScene" uid="uid://eydpryemt0r2" path="res://statBoostNode/stat_boost_node.tscn" id="13_bijjc"]
+[ext_resource type="PackedScene" uid="uid://dhb1hc7egby1w" path="res://balls/redBall/red_ball.tscn" id="13_rfw2j"]
+[ext_resource type="PackedScene" uid="uid://caec1p2f7ueng" path="res://balls/blueBall/blue_ball.tscn" id="14_pd1tf"]
+[ext_resource type="PackedScene" uid="uid://rdm14silldxg" path="res://balls/grayBall/gray_ball.tscn" id="15_j0wti"]
+[ext_resource type="PackedScene" uid="uid://dxuu1gjberqx0" path="res://balls/greenBall/green_ball.tscn" id="16_lbxcb"]
+[ext_resource type="PackedScene" uid="uid://ctwavr8ti6ars" path="res://balls/orangeBall/orange_ball.tscn" id="17_1kv5t"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v0l06"]
 font_size = 32
@@ -258,15 +262,30 @@ text = "+1"
 
 [node name="boundingBox" parent="." instance=ExtResource("11_u6lcd")]
 
-[node name="testBall" parent="." instance=ExtResource("12_5nulm")]
-position = Vector2(636, 385)
-
 [node name="statBoostNode" parent="." node_paths=PackedStringArray("statNodeRef") instance=ExtResource("13_bijjc")]
 offset_left = 1078.0
 offset_top = 450.0
 offset_right = 1078.0
 offset_bottom = 450.0
 statNodeRef = NodePath("statNode")
+
+[node name="tempPos" type="Node2D" parent="."]
+position = Vector2(960, 270)
+
+[node name="redBall" parent="." instance=ExtResource("13_rfw2j")]
+position = Vector2(550, 283)
+
+[node name="blueBall" parent="." instance=ExtResource("14_pd1tf")]
+position = Vector2(359, 464)
+
+[node name="greenBall" parent="." instance=ExtResource("15_j0wti")]
+position = Vector2(1447, 279)
+
+[node name="greenBall_2" parent="." instance=ExtResource("16_lbxcb")]
+position = Vector2(806, 195)
+
+[node name="orangeBall" parent="." instance=ExtResource("17_1kv5t")]
+position = Vector2(1350, 631)
 
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]

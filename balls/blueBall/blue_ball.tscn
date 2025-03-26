@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://caec1p2f7ueng"]
+
+[ext_resource type="PackedScene" uid="uid://vamqatmtw2fa" path="res://balls/defaultBall/default_ball.tscn" id="1_mah2r"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_7pulc"]
+[ext_resource type="Script" uid="uid://cy13hy70wsyrb" path="res://balls/blueBall/blue_ball.gd" id="2_foi58"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foi58"]
+atlas = ExtResource("2_7pulc")
+region = Rect2(0, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ndel"]
+atlas = ExtResource("2_7pulc")
+region = Rect2(128, 1280, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2d8i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_foi58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ndel")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="blueBall" instance=ExtResource("1_mah2r")]
+script = ExtResource("2_foi58")
+
+[node name="animatedSprite2d" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_b2d8i")
+frame_progress = 0.0
+
+[editable path="interactableArea"]

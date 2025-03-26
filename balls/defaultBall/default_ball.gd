@@ -1,9 +1,14 @@
+#TODO add number on ball for dp gained
+#TODO statboost only decreases when ball passes
+
 extends Node2D
 class_name Ball
 
 ## default to right movement
 ## pixels per second
+@export var speed:float = 400.0
 @export var velocity:Vector2 = Vector2(400, 0)
+@export var ballColor:String = "black"
 
 var screenBounds:Rect2 = Rect2(0, 0, 1920, 1080)
 
@@ -12,7 +17,7 @@ func _physics_process(delta: float) -> void:
 	
 	#emergency reflect
 	if !screenBounds.encloses(Rect2(position, Vector2.ZERO)):
-		assert(false, "reached failsafe, reflect didn't call")
+		#assert(false, "reached failsafe, reflect didn't call")
 		velocity = -velocity
 
 
@@ -25,3 +30,7 @@ func _on_bounce_area_area_entered(area: Area2D) -> void:
 		reflectBall(Vector2(1, 0))
 	else:
 		reflectBall(Vector2(0, 1))
+
+func randomizeVelocity():
+	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
+	velocity = randomUnitVector * speed

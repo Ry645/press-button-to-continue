@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://ctwavr8ti6ars"]
+
+[ext_resource type="PackedScene" uid="uid://vamqatmtw2fa" path="res://balls/defaultBall/default_ball.tscn" id="1_uavva"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_23vw6"]
+[ext_resource type="Script" uid="uid://c54ac74psninb" path="res://balls/orangeBall/orange_ball.gd" id="2_f8ke8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8ke8"]
+atlas = ExtResource("2_23vw6")
+region = Rect2(512, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m43yw"]
+atlas = ExtResource("2_23vw6")
+region = Rect2(640, 1152, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0lvod"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8ke8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m43yw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="orangeBall" instance=ExtResource("1_uavva")]
+script = ExtResource("2_f8ke8")
+timerRange = Vector2(1, 3)
+centerPoint = Vector2(960, 270)
+speed = 800.0
+velocity = Vector2(800, 0)
+
+[node name="animatedSprite2d" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_0lvod")
+frame_progress = 0.0
+
+[node name="shootTimer" type="Timer" parent="." index="3"]
+
+[editable path="interactableArea"]

@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3 uid="uid://rdm14silldxg"]
+
+[ext_resource type="PackedScene" uid="uid://vamqatmtw2fa" path="res://balls/defaultBall/default_ball.tscn" id="1_3ce2t"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_8clyy"]
+[ext_resource type="Script" uid="uid://cgvshjjmwqedo" path="res://balls/grayBall/gray_ball.gd" id="2_f81w6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f81w6"]
+atlas = ExtResource("2_8clyy")
+region = Rect2(256, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5jn0"]
+atlas = ExtResource("2_8clyy")
+region = Rect2(384, 1280, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g7l01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f81w6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5jn0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="greenBall" instance=ExtResource("1_3ce2t")]
+script = ExtResource("2_f81w6")
+pointOfGravity = Vector2(960, 270)
+
+[node name="animatedSprite2d" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_g7l01")
+frame_progress = 0.794763
+
+[editable path="interactableArea"]

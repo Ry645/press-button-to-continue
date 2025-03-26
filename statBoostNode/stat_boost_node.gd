@@ -63,14 +63,5 @@ func decrementStatBoost():
 func setLabelScale(theScale:float):
 	$transform.scale = Vector2(theScale, theScale)
 
-#func setLabelShake():
-	#shakeAmount *= -1.0
-	#$transform.position.x += shakeAmount
-	#var previous:float = shakeAmount
-	#shakeAmount += -shakeDecay * sign(shakeAmount)
-	#if sign(previous) != sign(shakeAmount):
-		#labelState = LabelState.STILL
-		#$transform.position = $labelDefaultTransform.position
-
 func _on_timer_timeout() -> void:
 	decrementStatBoost()
