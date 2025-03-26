@@ -31,6 +31,7 @@ script = ExtResource("2_f8ke8")
 timerRange = Vector2(1, 3)
 centerPoint = Vector2(960, 270)
 speed = 800.0
+ballColor = "orange"
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_0lvod")

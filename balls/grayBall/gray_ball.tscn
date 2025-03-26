@@ -30,6 +30,7 @@ animations = [{
 script = ExtResource("2_f81w6")
 pointOfGravity = Vector2(960, 270)
 speed = 800.0
+ballColor = "gray"
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_g7l01")

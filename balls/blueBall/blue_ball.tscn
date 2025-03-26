@@ -29,6 +29,7 @@ animations = [{
 [node name="blueBall" instance=ExtResource("1_mah2r")]
 script = ExtResource("2_foi58")
 speed = 1600.0
+ballColor = "blue"
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_b2d8i")

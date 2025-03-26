@@ -30,6 +30,7 @@ animations = [{
 script = ExtResource("2_e7e6k")
 centerPoint = Vector2(960, 270)
 speed = 800.0
+ballColor = "green"
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_7qqgj")
