@@ -73,7 +73,8 @@ offset_left = 32.0
 offset_top = 54.0
 offset_right = 228.0
 offset_bottom = 118.0
-text = "DEFAULT TITLE"
+text = "DEFAULT NAME"
+vertical_alignment = 1
 
 [node name="priceLabel" type="Label" parent="vBoxContainer_2/panel"]
 layout_mode = 0
