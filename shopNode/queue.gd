@@ -17,7 +17,7 @@ func _ready() -> void:
 	loadAll()
 	
 	#clear children to fill in with own
-	for child in get_children():
+	for child in item_holder.get_children():
 		child.queue_free()
 	
 	#yahoo

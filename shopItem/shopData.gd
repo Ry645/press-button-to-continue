@@ -31,13 +31,14 @@ static func getRandomItemStruct(boughtItems:Array[ShopData.ItemStruct]) -> ShopD
 	
 	var weightArr:PackedFloat32Array
 	for key in itemWeights.keys():
-		if boughtItems.size() > key:
+		if boughtItems.size() >= key:
 			weightArr = itemWeights.get(key)
 			break
 	
 	var chosenIndex:int = GameGlobal.rng.rand_weighted(weightArr)
+	var shopItemDataKey:StringName = getAllItemKeys()[chosenIndex]
 	
-	return getAllItemKeys()[chosenIndex]
+	return shopItemData.get(shopItemDataKey)
 
 class ItemStruct:
 	var displayName:String
