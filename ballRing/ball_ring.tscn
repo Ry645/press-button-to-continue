@@ -1,0 +1,99 @@
+[gd_scene load_steps=14 format=3 uid="uid://c7708kbkgbb7c"]
+
+[ext_resource type="Script" uid="uid://bo4h2yofogre0" path="res://ballRing/ball_ring.gd" id="1_qvugq"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_3fcx2"]
+[ext_resource type="PackedScene" uid="uid://dmdmsjvauc7px" path="res://interactingArea/interacting_area.tscn" id="3_5045x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbq6l"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(256, 1408, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ct18"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(384, 1408, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5045x"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(0, 1408, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2ynt"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(128, 1408, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nbq6l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbq6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ct18")
+}],
+"loop": true,
+"name": &"active",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5045x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2ynt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsyk8"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(640, 1408, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcorc"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(768, 1408, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5r3b"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(896, 1408, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n6ho"]
+atlas = ExtResource("2_3fcx2")
+region = Rect2(512, 1408, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cn168"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsyk8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcorc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5r3b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n6ho")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="ballRing" type="Node2D"]
+script = ExtResource("1_qvugq")
+
+[node name="mainRing" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_nbq6l")
+autoplay = "default"
+
+[node name="interactingArea" parent="." instance=ExtResource("3_5045x")]
+
+[node name="effect" type="AnimatedSprite2D" parent="."]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_cn168")
+frame = 3
+frame_progress = 1.0

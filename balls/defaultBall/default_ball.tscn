@@ -27,6 +27,8 @@ shape = SubResource("CircleShape2D_hy0pg")
 
 [node name="interactableArea" parent="." instance=ExtResource("3_hy0pg")]
 visible = false
+collision_layer = 4
+collision_mask = 4
 
 [node name="collisionShape2d" parent="interactableArea" index="0"]
 shape = SubResource("CircleShape2D_62clj")

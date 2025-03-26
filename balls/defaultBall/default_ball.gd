@@ -9,6 +9,8 @@ class_name Ball
 @export var speed:float = 400.0
 @export var ballColor:String = "black"
 
+signal ballCaught(ball:Ball)
+
 var velocity:Vector2
 var screenBounds:Rect2 = Rect2(0, 0, 1920, 1080)
 
@@ -38,3 +40,23 @@ func _on_bounce_area_area_entered(area: Area2D) -> void:
 func randomizeVelocity():
 	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
 	velocity = randomUnitVector * speed
+
+# hover, interact, canHover, canInteract
+## has to include ball ring as first arg
+func hover(args:Array = []):
+	var ballRing:BallRing = args[0]
+	
+	#EXPENSIVE
+	if $interactableArea.canHover(args):
+		ballRing.playAnimation(1)
+		await get_tree().physics_frame
+		ballRing.playAnimation(0)
+
+## has to include ball ring as first arg
+func interact(args:Array = []):
+	var ballRing:BallRing = args[0]
+	
+	ballCaught.emit(self)
+	
+	if $interactableArea.canInteract(args):
+		ballRing.activateEffect()
