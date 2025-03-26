@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=19 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://cdtcrs3megvk4" path="res://popup/popupNode.tscn" id="9_v0l06"]
 [ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
 [ext_resource type="PackedScene" uid="uid://eydpryemt0r2" path="res://statBoostNode/stat_boost_node.tscn" id="13_bijjc"]
-[ext_resource type="PackedScene" uid="uid://c7708kbkgbb7c" path="res://ballRing/ball_ring.tscn" id="13_pd1tf"]
 [ext_resource type="PackedScene" uid="uid://dhb1hc7egby1w" path="res://balls/redBall/red_ball.tscn" id="13_rfw2j"]
 [ext_resource type="PackedScene" uid="uid://caec1p2f7ueng" path="res://balls/blueBall/blue_ball.tscn" id="14_pd1tf"]
 [ext_resource type="PackedScene" uid="uid://rdm14silldxg" path="res://balls/grayBall/gray_ball.tscn" id="15_j0wti"]
@@ -26,10 +25,6 @@ font_size = 32
 
 [node name="theButton" parent="." instance=ExtResource("1_lw0h0")]
 position = Vector2(956, 788)
-
-[node name="ballRing" parent="theButton" instance=ExtResource("13_pd1tf")]
-z_index = -2
-position = Vector2(4, -488)
 
 [node name="playerController" parent="." instance=ExtResource("1_n83hg")]
 

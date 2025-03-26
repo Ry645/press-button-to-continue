@@ -1,6 +1,7 @@
 extends Node2D
 
 signal pushed
+signal released
 
 var spacePriority = 1
 
@@ -12,16 +13,19 @@ func _ready() -> void:
 
 func spacePressed():
 	setPushed(true)
+	pushed.emit()
 	SoundFX.getLayerSoundNode(0).playSounds()
+	
+	$ballRing.tryInteract()
 	
 	startTimers()
 
 func spaceReleased():
 	setPushed(false)
-	pushed.emit()
+	released.emit()
 	SoundFX.getLayerSoundNode(1).playSounds()
 	
-	
+	#hold button stuff using timers
 	if isChargeMeterActive() && !$timers/spamThresholdTimer.is_stopped():
 		$chargeMeter/chargeMeterStat.alter(1)
 		

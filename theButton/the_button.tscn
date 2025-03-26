@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://5j3nm7sqx8gc"]
+[gd_scene load_steps=21 format=3 uid="uid://5j3nm7sqx8gc"]
 
 [ext_resource type="Script" uid="uid://cybf5fltgc4kn" path="res://theButton/the_button.gd" id="1_ka8fm"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_yeawr"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dboit8e8guwr2" path="res://theButton/charge_meter.gd" id="4_bi6b1"]
 [ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="4_u15ji"]
 [ext_resource type="Shader" uid="uid://drplk5ngvsolc" path="res://theButton/filledMeter.gdshader" id="6_pqtug"]
+[ext_resource type="PackedScene" uid="uid://c7708kbkgbb7c" path="res://ballRing/ball_ring.tscn" id="7_3hfcd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5rgsa"]
 atlas = ExtResource("2_yeawr")
@@ -161,6 +162,10 @@ frame_progress = 0.703591
 
 [node name="lerpPositionOverTimeNode" parent="chargeMeter" instance=ExtResource("3_5rgsa")]
 firstPosition = Vector2(200, 0)
+
+[node name="ballRing" parent="." instance=ExtResource("7_3hfcd")]
+z_index = -2
+position = Vector2(4, -488)
 
 [connection signal="timeout" from="timers/shopTimer" to="." method="_on_shop_timer_timeout"]
 [connection signal="timeout" from="timers/shopChargeTimer" to="." method="_on_shop_charge_timer_timeout"]

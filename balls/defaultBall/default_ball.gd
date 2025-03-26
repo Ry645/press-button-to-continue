@@ -50,7 +50,6 @@ func hover(args:Array = []):
 func interact(args:Array = []):
 	var ballRing:BallRing = args[0]
 	
-	ballCaught.emit(self)
-	
 	if $interactableArea.canInteract(args):
+		ballCaught.emit(self)
 		ballRing.activateEffect()

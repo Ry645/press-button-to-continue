@@ -3,7 +3,7 @@ class_name BallRing
 
 @onready var animated_sprite_2d: AnimatedSprite2D = %mainRing
 
-@export var storedBallAreas:Array[InteractableArea] = []
+var storedBallAreas:Array[InteractableArea] = []
 
 func _ready() -> void:
 	animated_sprite_2d.animation = "default"
@@ -19,6 +19,7 @@ func playAnimation(index:int):
 	animated_sprite_2d.play(theAnim)
 
 func activateEffect():
+	$effect.stop()
 	$effect.play()
 
 #CONTINUE
@@ -35,6 +36,6 @@ func tryHover(args:Array = []):
 	
 	storedBallAreas = allBallAreas
 
-func tryInteract(args:Array = [], skipMethodCheck:bool = false):
+func tryInteract(_args:Array = []):
 	for area in storedBallAreas:
-		area.interact(args)
+		area.interact([self])
