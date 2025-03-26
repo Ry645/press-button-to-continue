@@ -12,7 +12,7 @@ func _ready() -> void:
 		return
 	
 	$vBoxContainer_2/panel/itemNameLabel.text = itemData.displayName
-	$vBoxContainer_2/panel/priceLabel.text = str(itemData.baseCost) + " DP"
+	$vBoxContainer_2/panel/priceLabel.text = str(int(itemData.baseCost)) + " DP"
 	
 	var scene:PackedScene = load(itemData.spritePath)
 	$vBoxContainer/panelContainer/itemTransform.add_child(scene.instantiate())
