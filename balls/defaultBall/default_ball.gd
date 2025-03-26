@@ -7,9 +7,9 @@ class_name Ball
 ## default to right movement
 ## pixels per second
 @export var speed:float = 400.0
-@export var velocity:Vector2 = Vector2(400, 0)
 @export var ballColor:String = "black"
 
+var velocity:Vector2
 var screenBounds:Rect2 = Rect2(0, 0, 1920, 1080)
 
 func _physics_process(delta: float) -> void:

@@ -9,7 +9,7 @@ func _ready() -> void:
 
 func reflectBall(n:Vector2):
 	velocity = -velocity
-	$shootTimer.start(randi_range(timerRange.x, timerRange.y))
+	$shootTimer.start(randf_range(timerRange.x, timerRange.y))
 
 func _physics_process(delta: float) -> void:
 	if !$shootTimer.is_stopped():

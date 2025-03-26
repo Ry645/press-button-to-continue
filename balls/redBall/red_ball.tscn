@@ -28,6 +28,7 @@ animations = [{
 
 [node name="redBall" instance=ExtResource("1_y33la")]
 script = ExtResource("2_qcxeq")
+speed = 800.0
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_7qqgj")
