@@ -1,31 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://bncv446ccj6qf"]
+[gd_scene load_steps=3 format=3 uid="uid://bncv446ccj6qf"]
 
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_y0fuo"]
 [ext_resource type="Script" uid="uid://gwlytc1id5s1" path="res://shopItem/shop_item.gd" id="2_bepgf"]
-[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="2_o1y0n"]
-[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_bepgf"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xl68d"]
-atlas = ExtResource("3_bepgf")
-region = Rect2(0, 1152, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7vy1i"]
-atlas = ExtResource("3_bepgf")
-region = Rect2(128, 1152, 128, 128)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_o1y0n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xl68d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7vy1i")
-}],
-"loop": true,
-"name": &"default",
-"speed": 18.0
-}]
 
 [node name="shop_item" type="HBoxContainer"]
 offset_right = 624.0
@@ -47,9 +23,6 @@ offset_left = 64.0
 offset_top = 64.0
 offset_right = 64.0
 offset_bottom = 64.0
-
-[node name="itemSprite" parent="vBoxContainer/panelContainer/itemTransform" instance=ExtResource("2_o1y0n")]
-sprite_frames = SubResource("SpriteFrames_o1y0n")
 
 [node name="panelContainer_2" type="Panel" parent="vBoxContainer"]
 custom_minimum_size = Vector2(0, 40)

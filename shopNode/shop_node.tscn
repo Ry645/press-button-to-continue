@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://di6l27oqrkmn2"]
+[gd_scene load_steps=6 format=3 uid="uid://di6l27oqrkmn2"]
 
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_sslbs"]
 [ext_resource type="Script" uid="uid://l4i0xlvjhxmq" path="res://shopNode/shop_node.gd" id="1_w2skv"]
 [ext_resource type="PackedScene" uid="uid://30a8ui7auq05" path="res://lerpPositionOverTimeNode/lerp_position_over_time_node.tscn" id="3_4qenp"]
+[ext_resource type="Script" uid="uid://ck6pv0o8fv7lv" path="res://shopNode/queue.gd" id="3_5pwvv"]
 [ext_resource type="PackedScene" uid="uid://bncv446ccj6qf" path="res://shopItem/shop_item.tscn" id="3_abqmr"]
 
 [node name="shopNode" type="Control" groups=["hasSpaceAction", "shop"]]
@@ -35,23 +36,25 @@ offset_left = 32.0
 offset_top = 32.0
 offset_right = 656.0
 offset_bottom = 984.0
+script = ExtResource("3_5pwvv")
 
-[node name="vBoxContainer" type="VBoxContainer" parent="panel/queue"]
+[node name="itemHolder" type="VBoxContainer" parent="panel/queue"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_top = 91.0
 offset_right = 624.0
 offset_bottom = 903.0
 
-[node name="shop_item" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item" parent="panel/queue/itemHolder" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
-[node name="shop_item_2" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item_2" parent="panel/queue/itemHolder" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
-[node name="shop_item_3" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item_3" parent="panel/queue/itemHolder" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
-[node name="shop_item_4" parent="panel/queue/vBoxContainer" instance=ExtResource("3_abqmr")]
+[node name="shop_item_4" parent="panel/queue/itemHolder" instance=ExtResource("3_abqmr")]
 layout_mode = 2
 
 [node name="label" type="Label" parent="panel/queue"]

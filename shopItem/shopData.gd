@@ -14,7 +14,7 @@ class ItemStruct:
 	var baseCost:float
 	var spritePath:StringName
 	
-	func _init(name:String, baseCost:float, spritePath:StringName) -> void:
-		self.name = name
+	func _init(displayName:String, baseCost:float, spritePath:StringName) -> void:
+		self.displayName = displayName
 		self.baseCost = baseCost
 		self.spritePath = spritePath
