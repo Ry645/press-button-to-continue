@@ -37,5 +37,8 @@ func tryHover(args:Array = []):
 	storedBallAreas = allBallAreas
 
 func tryInteract(_args:Array = []):
+	if storedBallAreas.size() > 0:
+		SoundFX.playAudioPlayer(8)
+	
 	for area in storedBallAreas:
 		area.interact([self])

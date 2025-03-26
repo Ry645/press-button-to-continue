@@ -271,18 +271,23 @@ statNodeRef = NodePath("statNode")
 
 [node name="redBall" parent="." instance=ExtResource("13_rfw2j")]
 position = Vector2(550, 283)
+ballColor = "black"
 
 [node name="greenBall" parent="." instance=ExtResource("16_lbxcb")]
 position = Vector2(283, 908)
+ballColor = "black"
 
 [node name="blueBall" parent="." instance=ExtResource("14_pd1tf")]
 position = Vector2(327, 518)
+ballColor = "black"
 
 [node name="grayBall" parent="." instance=ExtResource("15_j0wti")]
 position = Vector2(1465, 345)
+ballColor = "black"
 
 [node name="orangeBall" parent="." instance=ExtResource("17_1kv5t")]
 position = Vector2(789, 403)
+ballColor = "black"
 
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]
