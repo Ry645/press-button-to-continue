@@ -1,5 +1,6 @@
-T : ball movement, ball circle, shop queue, boosters
-W : boss fight, reward ball modifier, text boxes, dialogue, movement
+DONE: ball movement, 
+
+W : ball circle, shop queue, boosters, boss fight, reward ball modifier, text boxes, dialogue, movement
 R : all 5 boss fights, story, undertones and subtext, 2 endings, hourglass ending, house ending
 F : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
 S : should be done by now

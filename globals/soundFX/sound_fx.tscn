@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://i6ih6difrjd3"]
+[gd_scene load_steps=21 format=3 uid="uid://i6ih6difrjd3"]
 
 [ext_resource type="Script" uid="uid://sxc83lepq62u" path="res://globals/soundFX/sound_fx.gd" id="1_qav0d"]
 [ext_resource type="PackedScene" uid="uid://b7fgu6ndumhb8" path="res://soundLayerNode/sound_layer_node.tscn" id="2_hyyev"]
@@ -19,96 +19,100 @@
 [ext_resource type="AudioStream" uid="uid://cv5jh3grm885t" path="res://assets/audio/sfxr/dpEarn.wav" id="15_7scax"]
 [ext_resource type="AudioStream" uid="uid://doi052vfjyyus" path="res://assets/audio/sfxr/increaseStatBoostOther.wav" id="18_n35wt"]
 [ext_resource type="AudioStream" uid="uid://duygrepk0nbg0" path="res://assets/audio/sfxr/decreaseStatBoost.wav" id="19_1q20u"]
+[ext_resource type="AudioStream" uid="uid://uyhaa31oy8k8" path="res://assets/audio/sfxr/ballBounce.wav" id="20_1q20u"]
 
 [node name="soundFX" type="Node"]
 script = ExtResource("1_qav0d")
 
-[node name="buttonPress" parent="." instance=ExtResource("2_hyyev")]
+[node name="buttonPress_0" parent="." instance=ExtResource("2_hyyev")]
 
-[node name="sound" type="AudioStreamPlayer" parent="buttonPress"]
+[node name="sound" type="AudioStreamPlayer" parent="buttonPress_0"]
 stream = ExtResource("5_y018v")
 volume_db = -6.0
 
-[node name="sound_2" type="AudioStreamPlayer" parent="buttonPress"]
+[node name="sound_2" type="AudioStreamPlayer" parent="buttonPress_0"]
 stream = ExtResource("6_dtl7v")
 
-[node name="buttonRelease" parent="." instance=ExtResource("2_hyyev")]
+[node name="buttonRelease_1" parent="." instance=ExtResource("2_hyyev")]
 
-[node name="sound" type="AudioStreamPlayer" parent="buttonRelease"]
+[node name="sound" type="AudioStreamPlayer" parent="buttonRelease_1"]
 stream = ExtResource("3_eh88w")
 volume_db = -6.0
 
-[node name="sound_2" type="AudioStreamPlayer" parent="buttonRelease"]
+[node name="sound_2" type="AudioStreamPlayer" parent="buttonRelease_1"]
 stream = ExtResource("4_o6cvk")
 
-[node name="gameStart" parent="." instance=ExtResource("2_hyyev")]
+[node name="gameStart_2" parent="." instance=ExtResource("2_hyyev")]
 includeDelays = true
 soundDelays = Array[float]([1.0, 0.0])
 
-[node name="sound" type="AudioStreamPlayer" parent="gameStart"]
+[node name="sound" type="AudioStreamPlayer" parent="gameStart_2"]
 stream = ExtResource("7_dtl7v")
 volume_db = -6.478
 
-[node name="sound_2" type="AudioStreamPlayer" parent="gameStart"]
+[node name="sound_2" type="AudioStreamPlayer" parent="gameStart_2"]
 stream = ExtResource("8_se13e")
 volume_db = -6.478
 
-[node name="shopOpen" parent="." instance=ExtResource("2_hyyev")]
+[node name="shopOpen_3" parent="." instance=ExtResource("2_hyyev")]
 includeDelays = true
 soundDelays = Array[float]([0.23, 0.0])
 
-[node name="sound_2" type="AudioStreamPlayer" parent="shopOpen"]
+[node name="sound_2" type="AudioStreamPlayer" parent="shopOpen_3"]
 stream = ExtResource("10_6i2oa")
 
-[node name="sound" type="AudioStreamPlayer" parent="shopOpen"]
+[node name="sound" type="AudioStreamPlayer" parent="shopOpen_3"]
 stream = ExtResource("9_kxsun")
 volume_db = -6.478
 
-[node name="purchase" parent="." instance=ExtResource("2_hyyev")]
+[node name="purchase_4" parent="." instance=ExtResource("2_hyyev")]
 includeDelays = true
 soundDelays = Array[float]([0.15, 0.0])
 
-[node name="sound" type="AudioStreamPlayer" parent="purchase"]
+[node name="sound" type="AudioStreamPlayer" parent="purchase_4"]
 stream = ExtResource("11_aoryn")
 volume_db = -5.622
 
-[node name="sound_2" type="AudioStreamPlayer" parent="purchase"]
+[node name="sound_2" type="AudioStreamPlayer" parent="purchase_4"]
 stream = ExtResource("12_sm5c1")
 volume_db = -8.433
 
-[node name="sound" parent="." instance=ExtResource("2_hyyev")]
+[node name="sound_5" parent="." instance=ExtResource("2_hyyev")]
 includeDelays = true
 soundDelays = Array[float]([0.23, 0.0])
 
-[node name="sound" type="AudioStreamPlayer" parent="sound"]
+[node name="sound" type="AudioStreamPlayer" parent="sound_5"]
 
-[node name="sound_2" type="AudioStreamPlayer" parent="sound"]
+[node name="sound_2" type="AudioStreamPlayer" parent="sound_5"]
 
-[node name="notifSound" type="AudioStreamPlayer" parent="."]
+[node name="notifSound_0" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("9_hsvro")
 volume_db = -1.0
 
-[node name="buttonHold" type="AudioStreamPlayer" parent="."]
+[node name="buttonHold_1" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("12_6i2oa")
 
-[node name="chargeSound" type="AudioStreamPlayer" parent="."]
+[node name="chargeSound_2" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_4glfp")
 volume_db = -7.0
 
-[node name="chargeEnd" type="AudioStreamPlayer" parent="."]
+[node name="chargeEnd_3" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14_xa54w")
 volume_db = -7.0
 
-[node name="dpEarn" type="AudioStreamPlayer" parent="."]
+[node name="dpEarn_4" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_7scax")
 volume_db = -6.0
 
-[node name="increaseStatBoost" type="AudioStreamPlayer" parent="."]
+[node name="increaseStatBoost_5" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("18_n35wt")
 volume_db = -5.0
 
-[node name="decreaseStatBoost" type="AudioStreamPlayer" parent="."]
+[node name="decreaseStatBoost_6" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("19_1q20u")
 volume_db = -12.0
 
-[node name="sound_3" type="AudioStreamPlayer" parent="."]
+[node name="ballBounce_7" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_1q20u")
+
+[node name="sound_8" type="AudioStreamPlayer" parent="."]

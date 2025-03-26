@@ -27,12 +27,13 @@ func _physics_process(delta: float) -> void:
 func reflectBall(n:Vector2):
 	velocity = velocity.bounce(n)
 
-
 func _on_bounce_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("wall"):
 		reflectBall(Vector2(1, 0))
 	else:
 		reflectBall(Vector2(0, 1))
+	
+	SoundFX.playAudioPlayer(7)
 
 func randomizeVelocity():
 	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
