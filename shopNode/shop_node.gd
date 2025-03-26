@@ -20,6 +20,8 @@ func _ready() -> void:
 	GameGlobal.connect("shopClosed", Callable(self, "close"))
 	
 	visible = true
+	
+	$panel/restockPos/panel/control/chargeReqSprite.setCharge(5)
 
 func open():
 	$lerpPositionOverTimeNode.setPositions(false)
