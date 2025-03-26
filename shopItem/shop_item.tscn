@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bncv446ccj6qf"]
+[gd_scene load_steps=4 format=3 uid="uid://bncv446ccj6qf"]
 
 [ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_y0fuo"]
 [ext_resource type="Script" uid="uid://gwlytc1id5s1" path="res://shopItem/shop_item.gd" id="2_bepgf"]
+[ext_resource type="PackedScene" uid="uid://cu0gbjbh6qigp" path="res://chargeRequirement/charge_req_sprite.tscn" id="3_o1y0n"]
 
 [node name="shop_item" type="HBoxContainer"]
 offset_right = 624.0
@@ -27,6 +28,15 @@ offset_bottom = 64.0
 [node name="panelContainer_2" type="Panel" parent="vBoxContainer"]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+
+[node name="chargeReqPos" type="Control" parent="vBoxContainer/panelContainer_2"]
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 21.0
+offset_right = 64.0
+offset_bottom = 21.0
+
+[node name="chargeReqSprite" parent="vBoxContainer/panelContainer_2/chargeReqPos" instance=ExtResource("3_o1y0n")]
 
 [node name="spacer" type="Control" parent="vBoxContainer"]
 custom_minimum_size = Vector2(0, 16)

@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://cu0gbjbh6qigp"]
+
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_2chhu"]
+[ext_resource type="Script" uid="uid://bgo5p8smirbku" path="res://chargeRequirement/charge_req_sprite.gd" id="1_4rmxd"]
+[ext_resource type="Shader" uid="uid://drplk5ngvsolc" path="res://theButton/filledMeter.gdshader" id="3_sr2bx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eip2i"]
+atlas = ExtResource("1_2chhu")
+region = Rect2(0, 1536, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5b4r"]
+atlas = ExtResource("1_2chhu")
+region = Rect2(0, 1664, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4rmxd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eip2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5b4r")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kwek"]
+shader = ExtResource("3_sr2bx")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ip0m"]
+atlas = ExtResource("1_2chhu")
+region = Rect2(128, 1536, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndeud"]
+atlas = ExtResource("1_2chhu")
+region = Rect2(128, 1664, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kwek"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ip0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndeud")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="chargeReqSprite" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_4rmxd")
+autoplay = "default"
+frame = 1
+frame_progress = 0.811643
+script = ExtResource("1_4rmxd")
+
+[node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_4kwek")
+instance_shader_parameters/horizontal = true
+instance_shader_parameters/leftUpMostPoint = Vector2(128, 1536)
+instance_shader_parameters/progress = 0.0
+instance_shader_parameters/rightDownMostPoint = Vector2(255, 1791)
+instance_shader_parameters/topToBottom = true
+sprite_frames = SubResource("SpriteFrames_4kwek")
+autoplay = "default"

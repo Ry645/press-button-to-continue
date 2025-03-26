@@ -2,6 +2,7 @@
 
 shader_type canvas_item;
 
+instance uniform bool horizontal;
 instance uniform bool topToBottom;
 instance uniform float progress : hint_range(0.0, 1.0);
 instance uniform vec2 leftUpMostPoint = vec2(0, 256);
@@ -18,8 +19,17 @@ void fragment() {
 	vec2 endUV = vec2(rightDownMostPoint.x * TEXTURE_PIXEL_SIZE.x, rightDownMostPoint.y * TEXTURE_PIXEL_SIZE.y);
 	if (!(UV.x < startUV.x || UV.x > endUV.x || UV.y < startUV.y || UV.y > endUV.y)) {
 		// converting progress into progress using certain area UV instead of UV of whole atlas texture
-		actualProgress = startUV.y + actualProgress * (endUV.y - startUV.y);
-		float result = UV.y - actualProgress;
+		float result;
+		
+		// switch to x or y depending on horizontal
+		if (horizontal) {
+			actualProgress = startUV.x + actualProgress * (endUV.x - startUV.x);
+			result = UV.x - actualProgress;
+		} else {
+			actualProgress = startUV.y + actualProgress * (endUV.y - startUV.y);
+			result = UV.y - actualProgress;
+		}
+		
 		if (topToBottom) {
 			result *= -1.0;
 		}
