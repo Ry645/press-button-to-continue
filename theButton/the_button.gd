@@ -25,6 +25,10 @@ func spaceReleased():
 	released.emit()
 	SoundFX.getLayerSoundNode(1).playSounds()
 	
+	checkHoldTimers()
+	stopTimers()
+
+func checkHoldTimers():
 	#hold button stuff using timers
 	if isChargeMeterActive() && !$timers/spamThresholdTimer.is_stopped():
 		$chargeMeter/chargeMeterStat.alter(1)
@@ -35,8 +39,6 @@ func spaceReleased():
 			SoundFX.playAudioPlayer(3)
 		else:
 			SoundFX.playAudioPlayer(2)
-	
-	stopTimers()
 
 func setPushed(a:bool):
 	$transform/button.visible = !a

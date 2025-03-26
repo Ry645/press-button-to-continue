@@ -1,7 +1,7 @@
-DONE: ball movement, ball ring, 
+DONE: ball movement, ball ring, shop queue, 
 
-W : shop queue, boosters, boss fight, reward ball modifier, text boxes, dialogue, movement
-R : all 5 boss fights, story, undertones and subtext, 2 endings, hourglass ending, house ending
+W : buying items, boosters, boss fight, reward ball modifier, text boxes, dialogue, movement
+R : progress with book node, all 5 boss fights, story, undertones and subtext, 2 endings, hourglass ending, house ending
 F : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
 S : should be done by now
 U : should be done by now
