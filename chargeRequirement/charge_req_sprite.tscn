@@ -54,8 +54,6 @@ animations = [{
 [node name="chargeReqSprite" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_4rmxd")
 autoplay = "default"
-frame = 1
-frame_progress = 0.811643
 script = ExtResource("1_4rmxd")
 
 [node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]

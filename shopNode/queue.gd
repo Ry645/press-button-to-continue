@@ -19,13 +19,23 @@ func _ready() -> void:
 	#clear children to fill in with own
 	for child in item_holder.get_children():
 		child.queue_free()
-	
+		# prevent charge order bug
+		item_holder.remove_child(child)
 	#yahoo
 	for i in range(shopSize):
-		item_holder.add_child(shopItemScene.instantiate().withData(getRandomItemData())) # need item data with weights
+		addItem()
+	
+	updateChargeOrder()
 
 func loadAll():
 	shopItemScene = load(shopItemPath)
 
 func getRandomItemData() -> ShopData.ItemStruct:
 	return ShopData.getRandomItemStruct(boughtItems)
+
+func addItem():
+	item_holder.add_child(shopItemScene.instantiate().withData(getRandomItemData())) # need item data with weights
+
+func updateChargeOrder():
+	for i in range(item_holder.get_children().size()):
+		item_holder.get_child(i).setChargeAmount(i)

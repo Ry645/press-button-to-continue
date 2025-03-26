@@ -9,7 +9,7 @@ var chargeToProgress:Dictionary[int, float] = {
 	3 : 0.6,
 	4 : 0.712,
 	5 : 1.0,
-	6: 1.0,
+	6 : 1.0,
 }
 
 var resetting:bool = false
