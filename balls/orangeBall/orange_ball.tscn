@@ -37,5 +37,6 @@ sprite_frames = SubResource("SpriteFrames_0lvod")
 frame_progress = 0.0
 
 [node name="shootTimer" type="Timer" parent="." index="3"]
+one_shot = true
 
 [editable path="interactableArea"]
