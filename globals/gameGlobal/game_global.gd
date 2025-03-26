@@ -5,7 +5,9 @@ extends Node
 @export var debugMode:bool = false
 
 @onready var game_timer:TimerGame = $gameTimer
-var shopNodeRef:ShopNode 
+var shopNodeRef:ShopNode
+
+var rng = RandomNumberGenerator.new()
 
 var levels:Array[String] = [
 	"res://levels/0_tutorial.tscn",

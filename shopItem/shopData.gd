@@ -9,11 +9,42 @@ static var shopItemData:Dictionary[StringName, ItemStruct] = {
 	"orangeBall" : ItemStruct.new("ORANGE BALL", 200.0, "res://shopItemSprites/orangeBallSprite.tscn"),
 }
 
+# each array should have the same length as shopItemData.keys().size()
+static var itemWeights:Dictionary[int, PackedFloat32Array] = {
+	0 : PackedFloat32Array([3, 1, 0, 0, 0])
+}
+
+#INFO meant as documentation
+#var allItemKeys:Array[StringName] = [
+	#"greenBall",
+	#"redBall",
+	#"blueBall",
+	#"grayBall",
+	#"orangeBall",
+#]
+
+static func getAllItemKeys():
+	return shopItemData.keys()
+
+static func getRandomItemStruct(boughtItems:Array[ShopData.ItemStruct]) -> ShopData.ItemStruct:
+	var keys:Array[StringName] = shopItemData.keys()
+	
+	var weightArr:PackedFloat32Array
+	for key in itemWeights.keys():
+		if boughtItems.size() > key:
+			weightArr = itemWeights.get(key)
+			break
+	
+	var chosenIndex:int = GameGlobal.rng.rand_weighted(weightArr)
+	
+	return getAllItemKeys()[chosenIndex]
+
 class ItemStruct:
 	var displayName:String
 	var baseCost:float
 	var spritePath:StringName
 	
+	@warning_ignore("shadowed_variable")
 	func _init(displayName:String, baseCost:float, spritePath:StringName) -> void:
 		self.displayName = displayName
 		self.baseCost = baseCost

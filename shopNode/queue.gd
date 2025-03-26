@@ -22,12 +22,10 @@ func _ready() -> void:
 	
 	#yahoo
 	for i in range(shopSize):
-		item_holder.add_child(shopItemScene.instantiate()) # need item data with weights
+		item_holder.add_child(shopItemScene.instantiate().withData(getRandomItemData())) # need item data with weights
 
 func loadAll():
 	shopItemScene = load(shopItemPath)
 
 func getRandomItemData() -> ShopData.ItemStruct:
-	
-	
-	return
+	return ShopData.getRandomItemStruct(boughtItems)
