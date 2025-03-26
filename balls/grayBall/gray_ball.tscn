@@ -29,6 +29,7 @@ animations = [{
 [node name="grayBall" instance=ExtResource("1_3ce2t")]
 script = ExtResource("2_f81w6")
 pointOfGravity = Vector2(960, 270)
+speed = 1000.0
 
 [node name="animatedSprite2d" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_g7l01")
