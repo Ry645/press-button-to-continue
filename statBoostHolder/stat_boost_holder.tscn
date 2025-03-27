@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://bumqxy7mgvscx"]
+
+[ext_resource type="Script" uid="uid://cw2grbm2bxg5l" path="res://statBoostHolder/stat_boost_holder.gd" id="1_n3blc"]
+[ext_resource type="PackedScene" uid="uid://eydpryemt0r2" path="res://statBoostNode/stat_boost_node.tscn" id="2_hqeso"]
+
+[node name="statBoostHolder" type="VBoxContainer"]
+alignment = 2
+script = ExtResource("1_n3blc")
+
+[node name="orange" parent="." instance=ExtResource("2_hqeso")]
+layout_mode = 2
+statColor = Color(1, 0.384314, 0, 1)
+
+[node name="gray" parent="." instance=ExtResource("2_hqeso")]
+layout_mode = 2
+statColor = Color(0.411765, 0.415686, 0.415686, 1)
+
+[node name="blue" parent="." instance=ExtResource("2_hqeso")]
+layout_mode = 2
+statColor = Color(0.356863, 0.431373, 0.882353, 1)
+
+[node name="red" parent="." instance=ExtResource("2_hqeso")]
+layout_mode = 2
+statColor = Color(0.811765, 0, 0, 1)
+
+[node name="green" parent="." instance=ExtResource("2_hqeso")]
+layout_mode = 2
+statColor = Color(0.231373, 0.768627, 0, 1)

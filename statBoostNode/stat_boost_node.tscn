@@ -11,12 +11,9 @@ _data = [Vector2(1e-05, 1.01124), 0.0, 0.0, 0, 0, Vector2(0.234043, 1.88764), 0.
 point_count = 4
 
 [node name="statBoostNode" type="Control" groups=["statBoostNode"]]
+custom_minimum_size = Vector2(56, 64)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 theme = ExtResource("1_c36wh")
 script = ExtResource("1_tspvb")
 timeToScaleCurve = SubResource("Curve_c36wh")
@@ -31,10 +28,8 @@ anchors_preset = 0
 [node name="label" type="Label" parent="transform"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -28.0
-offset_top = -32.0
-offset_right = 28.0
-offset_bottom = 32.0
+offset_right = 56.0
+offset_bottom = 64.0
 text = "x2"
 
 [node name="shakeParentNode" parent="transform" instance=ExtResource("4_ltitd")]
@@ -43,5 +38,3 @@ maxStrength = 5.0
 [node name="timer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
-
-[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

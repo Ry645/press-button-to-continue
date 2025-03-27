@@ -7,12 +7,13 @@ class_name Ball
 ## default to right movement
 ## pixels per second
 @export var speed:float = 400.0
-@export var ballColor:String = "black"
-
-signal ballCaught(ball:Ball)
+@export var ballColor:String = "default"
 
 var velocity:Vector2
 var screenBounds:Rect2 = Rect2(0, 0, 1920, 1080)
+## determines dec stat boost
+## resets to false on bounce
+var interactedWith:bool = false
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
@@ -36,6 +37,7 @@ func _on_bounce_area_area_entered(area: Area2D) -> void:
 		reflectBall(Vector2(0, 1))
 	
 	SoundFX.playAudioPlayer(7)
+	interactedWith = false
 
 func randomizeVelocity():
 	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
@@ -51,5 +53,12 @@ func interact(args:Array = []):
 	var ballRing:BallRing = args[0]
 	
 	if $interactableArea.canInteract(args):
-		ballCaught.emit(self)
+		GameGlobal.ballCaught.emit(self)
 		ballRing.activateEffect()
+		
+		interactedWith = true
+
+
+func _on_interactable_area_area_exited(area: Area2D) -> void:
+	if area.get_parent() is BallRing:
+		GameGlobal.ballLeftRing.emit(self)

@@ -24,7 +24,8 @@ signal buttonBuyItem(buttonCharge:int)
 signal shopDeclinePurchase()
 signal shopSpawnItem(item)
 
-signal ballEnter
+signal ballCaught(ball:Ball)
+signal ballLeftRing(ball:Ball)
 
 func _ready() -> void:
 	if !debugMode:

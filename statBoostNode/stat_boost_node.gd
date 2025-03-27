@@ -15,7 +15,7 @@ func _ready() -> void:
 	
 	self_modulate = statColor
 	
-	incrementStatBoost()
+	visible = false
 
 func _process(delta: float) -> void:
 	var value = (timeLimit - $timer.time_left)
@@ -39,7 +39,7 @@ func _onUpdate(_currentVal, _minVal, _maxVal):
 func _onZero():
 	if GameGlobal.debugMode:
 		return
-	queue_free()
+	visible = false
 
 func _boostStat(stat):
 	return stat;
@@ -51,6 +51,8 @@ func incrementStatBoost():
 	labelState = LabelState.SCALE
 	
 	SoundFX.playAudioPlayer(5)
+	
+	visible = true
 
 func decrementStatBoost():
 	$statNode.alter(-1.0)
@@ -62,6 +64,3 @@ func decrementStatBoost():
 
 func setLabelScale(theScale:float):
 	$transform.scale = Vector2(theScale, theScale)
-
-func _on_timer_timeout() -> void:
-	decrementStatBoost()

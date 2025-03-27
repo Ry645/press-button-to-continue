@@ -1,6 +1,6 @@
-DONE: ball movement, ball ring, shop queue, buying items,
+DONE: ball movement, ball ring, shop queue, buying items, spawning balls,
 
-W : spawning balls, boosters, boss fight, reward ball modifier, text boxes, dialogue, movement
+W : ball data, give dp, boosters, boss fight, reward ball modifier, text boxes, dialogue, movement, price curve
 R : progress with book node, all 5 boss fights, story, undertones and subtext, 2 endings, hourglass ending, house ending
 F : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
 S : should be done by now
