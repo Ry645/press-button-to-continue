@@ -1,4 +1,3 @@
-#TODO prevent ball from being used again until bounce, use self mod gray to communicate
 #TODO reset shop should make a sound and cost money and later increase in cost
 
 extends Node2D

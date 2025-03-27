@@ -54,14 +54,14 @@ layout_mode = 2
 layout_mode = 0
 offset_left = 32.0
 offset_top = 54.0
-offset_right = 228.0
+offset_right = 467.0
 offset_bottom = 118.0
 text = "DEFAULT NAME"
 vertical_alignment = 1
 
 [node name="priceLabel" type="Label" parent="vBoxContainer_2/panel"]
 layout_mode = 0
-offset_left = 363.0
+offset_left = 25.0
 offset_top = 6.0
 offset_right = 477.0
 offset_bottom = 54.0

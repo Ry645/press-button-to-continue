@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://18brk1nvxvrl"]
+
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_ws7ud"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4xx3"]
+atlas = ExtResource("1_ws7ud")
+region = Rect2(768, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6sgf"]
+atlas = ExtResource("1_ws7ud")
+region = Rect2(896, 1152, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_52y3o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4xx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6sgf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="boilSprite" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_52y3o")
+autoplay = "default"

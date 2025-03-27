@@ -7,8 +7,14 @@ class_name ShopQueue
 var shopItemScene:PackedScene
 var shopItemPath:String = "res://shopItem/shop_item.tscn"
 
-#SAVE bought items should save
+#SAVE bought items should save and spawn in on game reopen
 var boughtItems:Array[ShopData.ItemStruct]
+
+# for debug only
+var debugTestItems:Array[StringName] = [
+	"orangeGirl", "greenGuy", "redGuy", "blueMom", "grayGrandma"
+]
+var debugTestItemsIndex:int = 0
 
 # amount of items bought directly coorelates with random weights of balls that can show up in shop
 # use dictionary for this by storing weights with num bought items
@@ -25,7 +31,13 @@ func getRandomItemData() -> ShopData.ItemStruct:
 	return ShopData.getRandomItemStruct(boughtItems)
 
 func addItem():
-	item_holder.add_child(shopItemScene.instantiate().withData(getRandomItemData())) # need item data with weights
+	var data:ShopData.ItemStruct = getRandomItemData()
+	# custom to test items
+	if GameGlobal.debugMode:
+		data = ShopData.shopItemDataGet(debugTestItems[debugTestItemsIndex])
+		debugTestItemsIndex = (debugTestItemsIndex + 1) % debugTestItems.size()
+	
+	item_holder.add_child(shopItemScene.instantiate().withData(data)) # need item data with weights
 
 func updateChargeOrder():
 	for i in range(item_holder.get_children().size()):
