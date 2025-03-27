@@ -1,4 +1,5 @@
-#TODO prevent ball from being used again until bounce, use self mod to communicate
+#TODO prevent ball from being used again until bounce, use self mod gray to communicate
+#TODO reset shop should make a sound and cost money and later increase in cost
 
 extends Node2D
 class_name Ball
@@ -36,7 +37,7 @@ func _on_bounce_area_area_entered(area: Area2D) -> void:
 		reflectBall(Vector2(0, 1))
 	
 	SoundFX.playAudioPlayer(7)
-	interactedWith = false
+	setInteractedWith(false)
 
 func randomizeVelocity():
 	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
@@ -55,8 +56,18 @@ func interact(args:Array = []):
 		GameGlobal.ballCaught.emit(self)
 		ballRing.activateEffect()
 		
-		interactedWith = true
+		setInteractedWith(true)
 
+func canHover(args:Array = []) -> bool:
+	return !interactedWith
+
+func setInteractedWith(yes:bool):
+	interactedWith = yes
+	
+	if yes:
+		modulate.a = 0.35
+	else:
+		modulate.a = 1.0
 
 func _on_interactable_area_area_exited(area: Area2D) -> void:
 	if area.get_parent() is BallRing:
