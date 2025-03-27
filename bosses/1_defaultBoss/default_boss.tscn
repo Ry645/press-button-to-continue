@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://cx7nx6r0yj3i1"]
+[gd_scene load_steps=8 format=3 uid="uid://cx7nx6r0yj3i1"]
 
 [ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="1_fqe40"]
 [ext_resource type="Script" uid="uid://cjr2um248sf1d" path="res://bosses/1_defaultBoss/default_boss.gd" id="1_x1ion"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_x1ion"]
+[ext_resource type="PackedScene" uid="uid://cey4ds3g7osvi" path="res://textBubble/text_bubble.tscn" id="4_q1asa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1asa"]
 atlas = ExtResource("2_x1ion")
@@ -32,4 +33,10 @@ script = ExtResource("1_x1ion")
 [node name="boilSprite" parent="." instance=ExtResource("1_fqe40")]
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_4dj4q")
-frame_progress = 0.206034
+frame_progress = 0.941742
+
+[node name="textBubble" parent="." instance=ExtResource("4_q1asa")]
+offset_left = 163.0
+offset_top = -216.0
+offset_right = 163.0
+offset_bottom = -216.0
