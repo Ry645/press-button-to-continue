@@ -131,6 +131,9 @@ one_shot = true
 
 [node name="buyTimer" type="Timer" parent="timers"]
 
+[node name="buySoundTimer" type="Timer" parent="timers"]
+wait_time = 0.5
+
 [node name="lerpPositionOverTimeNode" parent="." instance=ExtResource("3_5rgsa")]
 firstPosition = Vector2(956, 788)
 secondPosition = Vector2(620, 788)
@@ -171,3 +174,4 @@ position = Vector2(4, -488)
 
 [connection signal="timeout" from="timers/shopTimer" to="." method="_on_shop_timer_timeout"]
 [connection signal="timeout" from="timers/shopChargeTimer" to="." method="_on_shop_charge_timer_timeout"]
+[connection signal="timeout" from="timers/buyTimer" to="." method="_on_buy_timer_timeout"]

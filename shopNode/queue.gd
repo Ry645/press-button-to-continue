@@ -15,17 +15,8 @@ var boughtItems:Array[ShopData.ItemStruct]
 
 func _ready() -> void:
 	loadAll()
-	
-	#clear children to fill in with own
-	for child in item_holder.get_children():
-		child.queue_free()
-		# prevent charge order bug
-		item_holder.remove_child(child)
-	#yahoo
-	for i in range(shopSize):
-		addItem()
-	
-	updateChargeOrder()
+	restockShop()
+	GameGlobal.connect("buttonBuyItem", Callable(self, "buyItem"))
 
 func loadAll():
 	shopItemScene = load(shopItemPath)
@@ -39,3 +30,35 @@ func addItem():
 func updateChargeOrder():
 	for i in range(item_holder.get_children().size()):
 		item_holder.get_child(i).setChargeAmount(i)
+
+func buyItem(charge:int):
+	if charge in range(1, 5):
+		GameGlobal.shopSpawnItem.emit(1)
+		var child = item_holder.get_child(charge - 1)
+		boughtItems.append(child.itemData)
+		# die
+		child.queue_free()
+		# weak
+		item_holder.remove_child(child)
+		
+		# forgive me my children
+		addItem()
+		
+		# waaaaaaaaaaaaaaaaaaaaaaa
+		updateChargeOrder()
+	
+	if charge == 5:
+		restockShop()
+		#TODO play sound
+
+func restockShop():
+	#clear children to fill in with own
+	for child in item_holder.get_children():
+		child.queue_free()
+		# prevent charge order bug
+		item_holder.remove_child(child)
+	#yahoo
+	for i in range(shopSize):
+		addItem()
+	
+	updateChargeOrder()

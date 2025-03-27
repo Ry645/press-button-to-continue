@@ -29,7 +29,7 @@ func spaceReleased():
 	stopTimers()
 
 func checkHoldTimers():
-	#hold button stuff using timers
+	# spam threshold timer if statement
 	if isChargeMeterActive() && !$timers/spamThresholdTimer.is_stopped():
 		$chargeMeter/chargeMeterStat.alter(1)
 		
@@ -49,12 +49,19 @@ func startTimers():
 		$timers/shopTimer.start()
 		$timers/shopChargeTimer.start()
 	
+	if GameGlobal.shopNodeRef.shopOpen:
+		# WARNING continues to buy things when hold button down, may be a bad thing, but may be convenient
+		$timers/buyTimer.start()
+		$timers/buySoundTimer
+	
 	$timers/spamThresholdTimer.start()
 
 func stopTimers():
-	if !GameGlobal.shopNodeRef.shopOpen:
-		$timers/shopTimer.stop()
-		$timers/shopChargeTimer.stop()
+	#if !GameGlobal.shopNodeRef.shopOpen:
+	$timers/shopTimer.stop()
+	$timers/shopChargeTimer.stop()
+	$timers/buyTimer.stop()
+	$timers/buySoundTimer.stop()
 	
 	$timers/spamThresholdTimer.stop()
 
@@ -82,3 +89,7 @@ func onShopOpen():
 func onShopClosed():
 	$lerpPositionOverTimeNode.setPositions(true)
 	$chargeMeter/lerpPositionOverTimeNode.setPositions(true)
+
+
+func _on_buy_timer_timeout() -> void:
+	GameGlobal.buttonBuyItem.emit(int($chargeMeter/chargeMeterStat.currentVal))

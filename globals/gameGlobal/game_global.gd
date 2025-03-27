@@ -19,6 +19,9 @@ var titleScreen:String = "res://titleScreen/titleScreen.tscn"
 signal shopOpened
 signal shopClosed
 
+signal buttonBuyItem(buttonCharge:int)
+signal shopSpawnItem(item)
+
 signal ballEnter
 
 func _ready() -> void:
