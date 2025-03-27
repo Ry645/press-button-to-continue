@@ -24,6 +24,9 @@ static var itemWeights:Dictionary[int, PackedFloat32Array] = {
 	#"orangeBall",
 #]
 
+static func shopItemDataGet(key:StringName) -> ItemStruct:
+	return shopItemData.get(key).duplicate()
+
 static func getAllItemKeys():
 	return shopItemData.keys()
 
@@ -39,7 +42,7 @@ static func getRandomItemStruct(boughtItems:Array[ShopData.ItemStruct]) -> ShopD
 	var chosenIndex:int = GameGlobal.rng.rand_weighted(weightArr)
 	var shopItemDataKey:StringName = getAllItemKeys()[chosenIndex]
 	
-	return shopItemData.get(shopItemDataKey)
+	return shopItemDataGet(shopItemDataKey)
 
 class ItemStruct:
 	var displayName:String
@@ -53,3 +56,6 @@ class ItemStruct:
 		self.baseCost = baseCost
 		self.spritePath = spritePath
 		self.itemScenePath = itemScenePath
+	
+	func duplicate() -> ItemStruct:
+		return ItemStruct.new(displayName, baseCost, spritePath, itemScenePath)

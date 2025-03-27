@@ -103,4 +103,4 @@ func canBeInteractedWith(node:Node) -> bool:
 	return false
 
 func alterDP(amount:float):
-	get_tree().get_nodes_in_group("dpLabel")[0].alterDP(amount)
+	dpLabelRef.alterDP(amount)

@@ -1,5 +1,4 @@
-#TODO add number on ball for dp gained
-#TODO statboost only decreases when ball passes
+#TODO prevent ball from being used again until bounce, use self mod to communicate
 
 extends Node2D
 class_name Ball

@@ -1,0 +1,26 @@
+extends Node
+class_name BallData
+
+static var colorToStruct:Dictionary[StringName, BallStruct] = {
+	"green" : BallStruct.new(1.0, 0.2),
+	"red" : BallStruct.new(5.0, 2.0),
+	"blue" : BallStruct.new(2.0, 1.0),
+	"gray" : BallStruct.new(10.0, 3.0),
+	"orange" : BallStruct.new(20.0, 5.0),
+}
+
+static func colorToStructGet(key:StringName) -> BallStruct:
+	return colorToStruct.get(key).duplicate()
+
+
+class BallStruct:
+	var baseDp:float
+	var multiplierInfluence:float
+	
+	@warning_ignore("shadowed_variable")
+	func _init(baseDp:float,multiplierInfluence:float) -> void:
+		self.baseDp = baseDp
+		self.multiplierInfluence = multiplierInfluence
+	
+	func duplicate():
+		return BallStruct.new(baseDp, multiplierInfluence)

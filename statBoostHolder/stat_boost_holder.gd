@@ -5,6 +5,8 @@ func _ready() -> void:
 	GameGlobal.connect("ballLeftRing", Callable(self, "decStat"))
 
 func incStat(ball:Ball):
+	increaseDp(ball)
+	
 	var color = ball.ballColor
 	var node:StatBoostNode = matchColor(color)
 	node.incrementStatBoost()
@@ -17,7 +19,7 @@ func decStat(ball:Ball):
 	var node:StatBoostNode = matchColor(color)
 	node.decrementStatBoost()
 
-func matchColor(color:String) -> Node:
+func matchColor(color:String) -> StatBoostNode:
 	match color:
 		"green":
 			return $green
@@ -31,3 +33,11 @@ func matchColor(color:String) -> Node:
 			return $orange
 	
 	return null
+
+func increaseDp(ball:Ball):
+	var ballStruct:BallData.BallStruct = BallData.colorToStructGet(ball.ballColor)
+	
+	var multiplier:float = matchColor(ball.ballColor).statNodeRef.currentVal
+	var dpInc = ballStruct.baseDp * max(1.0, multiplier * ballStruct.multiplierInfluence)
+	
+	GameGlobal.alterDP(dpInc)
