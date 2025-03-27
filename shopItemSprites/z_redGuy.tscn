@@ -2,22 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="1_2c7ba"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_h4xx3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2c7ba"]
 atlas = ExtResource("1_2c7ba")
-region = Rect2(768, 1152, 128, 128)
+region = Rect2(0, 640, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s6sgf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_eahrr"]
 atlas = ExtResource("1_2c7ba")
-region = Rect2(896, 1152, 128, 128)
+region = Rect2(128, 640, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_52y3o"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h4xx3")
+"texture": SubResource("AtlasTexture_2c7ba")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_s6sgf")
+"texture": SubResource("AtlasTexture_eahrr")
 }],
 "loop": true,
 "name": &"default",
@@ -27,3 +27,4 @@ animations = [{
 [node name="boilSprite" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_52y3o")
 autoplay = "default"
+frame_progress = 0.0056871

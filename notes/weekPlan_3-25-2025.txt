@@ -1,6 +1,6 @@
-DONE: ball movement, ball ring, shop queue, buying items, spawning balls, boosters, ball data, give dp,
+DONE: ball movement, ball ring, shop queue, buying items, spawning balls, boosters, ball data, give dp, shop data with characters
 
-R1: shop data with characters, spawn in, affect ring, 
+R1: spawn in, affect ring, 
 R2: buy character, boss fight, reward ball modifier, text boxes, dialogue, movement,
 F : progress with book node, all 5 boss fights, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing,
 S : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
