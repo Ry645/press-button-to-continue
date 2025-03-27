@@ -1,10 +1,9 @@
 DONE: ball movement, ball ring, shop queue, buying items,
 spawning balls, boosters, ball data, give dp,
 shop data with characters, spawn in, affect ring, ball handler, default boss,
-disappear shop, buy character,
+disappear shop, buy character, text bubble with dialogue, 
 
-R1: text bubble with dialogue, revert back to normal
-R2: boss fight, reward ball modifier, text boxes, dialogue, shield
-F : progress with book node, all 5 boss fights, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing,
+R2: speech struct, array of speech structs, timer, projectiles, boss timer, boss health, boss regen, reward ball modifier, text boxes, dialogue, shield, revert back to normal, all 5 boss fights,
+F : progress with book node, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing,
 S : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
 U : should be done by now

@@ -10,6 +10,8 @@ var textBuffer:String = ""
 var timeSinceText:float = 0.0
 var timeSinceSound:float = 0.0
 
+signal textDone
+
 func _process(delta: float) -> void:
 	# for debugging
 	inputProcess()
@@ -30,7 +32,12 @@ func addText():
 	timeSinceText = 0.0
 	
 	$text.text += textBuffer.substr(0, 1)
-	textBuffer = "" if textBuffer.length() == 1 else textBuffer.substr(1)
+	
+	if textBuffer.length() == 1:
+		textBuffer = ""
+		textDone.emit()
+	else:
+		textBuffer = textBuffer.substr(1)
 
 func addSound():
 	# check sound speed (invert)
