@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://bqs657dlm7v2v" path="res://shakeParentNode/shake_parent_node.tscn" id="4_ltitd"]
 
 [sub_resource type="Curve" id="Curve_c36wh"]
-_limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(1e-05, 1.01124), 0.0, 0.0, 0, 0, Vector2(0.234043, 1.88764), 0.0, 0.0, 0, 0, Vector2(0.526596, 2), 0.0, 0.0, 0, 0, Vector2(1, 0.966292), 0.0, 0.0, 0, 0]
-point_count = 4
+_limits = [0.0, 1.2, 0.0, 0.1]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.0510638, 1.2), 0.0, 0.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [node name="statBoostNode" type="Control" groups=["statBoostNode"]]
 custom_minimum_size = Vector2(56, 64)
@@ -38,3 +38,9 @@ maxStrength = 5.0
 [node name="timer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
+
+[node name="disappearTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="disappearTimer" to="." method="_on_disappear_timer_timeout"]

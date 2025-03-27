@@ -13,9 +13,9 @@ var labelState:int = LabelState.STILL
 func _ready() -> void:
 	super._ready()
 	
-	self_modulate = statColor
+	%label.self_modulate = statColor
 	
-	visible = false
+	setVisiblity(false)
 
 func _process(delta: float) -> void:
 	var value = (timeLimit - $timer.time_left)
@@ -37,9 +37,9 @@ func _onUpdate(_currentVal, _minVal, _maxVal):
 	%label.text = "x" + str(int(_currentVal))
 
 func _onZero():
-	if GameGlobal.debugMode:
-		return
-	visible = false
+	#if GameGlobal.debugMode:
+		#return
+	$disappearTimer.start()
 
 func _boostStat(stat):
 	return stat;
@@ -50,9 +50,11 @@ func incrementStatBoost():
 	$timer.start(timeLimit)
 	labelState = LabelState.SCALE
 	
-	SoundFX.playAudioPlayer(5)
+	# already taken up by ball ring
+	#SoundFX.playAudioPlayer(5)
 	
-	visible = true
+	setVisiblity(true)
+	$disappearTimer.stop()
 
 func decrementStatBoost():
 	$statNode.alter(-1.0)
@@ -60,7 +62,18 @@ func decrementStatBoost():
 	$timer.start(timeLimit)
 	labelState = LabelState.SHAKE
 	
-	SoundFX.playAudioPlayer(6)
+	if %label.self_modulate.a > 0.0:
+		SoundFX.playAudioPlayer(6)
 
 func setLabelScale(theScale:float):
 	$transform.scale = Vector2(theScale, theScale)
+
+func setVisiblity(yes:bool):
+	if yes:
+		%label.self_modulate.a = 1.0
+	else:
+		%label.self_modulate.a = 0.0
+
+
+func _on_disappear_timer_timeout() -> void:
+	setVisiblity(false)
