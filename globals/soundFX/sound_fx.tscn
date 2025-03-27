@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://i6ih6difrjd3"]
+[gd_scene load_steps=24 format=3 uid="uid://i6ih6difrjd3"]
 
 [ext_resource type="Script" uid="uid://sxc83lepq62u" path="res://globals/soundFX/sound_fx.gd" id="1_qav0d"]
 [ext_resource type="PackedScene" uid="uid://b7fgu6ndumhb8" path="res://soundLayerNode/sound_layer_node.tscn" id="2_hyyev"]
@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://uyhaa31oy8k8" path="res://assets/audio/sfxr/ballBounce.wav" id="20_1q20u"]
 [ext_resource type="AudioStream" uid="uid://b8aohgd6hnas5" path="res://assets/audio/sfxr/ballCatch.wav" id="21_ln1ql"]
 [ext_resource type="AudioStream" uid="uid://dgbkglo8kh3s1" path="res://assets/audio/sfxr/shopCharge.wav" id="22_6fnyr"]
+[ext_resource type="AudioStream" uid="uid://e7df8tb4jj18" path="res://assets/audio/sfxr/talk.wav" id="23_1er6n"]
 
 [node name="soundFX" type="Node"]
 script = ExtResource("1_qav0d")
@@ -124,4 +125,8 @@ stream = ExtResource("21_ln1ql")
 stream = ExtResource("22_6fnyr")
 volume_db = -7.0
 
-[node name="sound_10" type="AudioStreamPlayer" parent="."]
+[node name="talk_10" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_1er6n")
+volume_db = -18.0
+
+[node name="sound_11" type="AudioStreamPlayer" parent="."]
