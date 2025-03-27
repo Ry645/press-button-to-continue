@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=15 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -7,16 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://s71ec4gjogrp" path="res://bookNode/book_node.tscn" id="3_h171g"]
 [ext_resource type="PackedScene" uid="uid://dxo4xs08dsqxv" path="res://dpLabel/dp_label.tscn" id="4_7f0s1"]
 [ext_resource type="PackedScene" uid="uid://djjoxqe8xfh18" path="res://bookNodeAdvancer/book_node_advancer.tscn" id="4_gej3k"]
+[ext_resource type="PackedScene" uid="uid://784ntybhmilv" path="res://shopSpawner/shop_spawner.tscn" id="4_pd1tf"]
 [ext_resource type="PackedScene" uid="uid://di6l27oqrkmn2" path="res://shopNode/shop_node.tscn" id="6_p7fha"]
 [ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 [ext_resource type="PackedScene" uid="uid://cdtcrs3megvk4" path="res://popup/popupNode.tscn" id="9_v0l06"]
 [ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
 [ext_resource type="PackedScene" uid="uid://eydpryemt0r2" path="res://statBoostNode/stat_boost_node.tscn" id="13_bijjc"]
-[ext_resource type="PackedScene" uid="uid://dhb1hc7egby1w" path="res://balls/redBall/red_ball.tscn" id="13_rfw2j"]
-[ext_resource type="PackedScene" uid="uid://caec1p2f7ueng" path="res://balls/blueBall/blue_ball.tscn" id="14_pd1tf"]
-[ext_resource type="PackedScene" uid="uid://rdm14silldxg" path="res://balls/grayBall/gray_ball.tscn" id="15_j0wti"]
-[ext_resource type="PackedScene" uid="uid://dxuu1gjberqx0" path="res://balls/greenBall/green_ball.tscn" id="16_lbxcb"]
-[ext_resource type="PackedScene" uid="uid://ctwavr8ti6ars" path="res://balls/orangeBall/orange_ball.tscn" id="17_1kv5t"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v0l06"]
 font_size = 32
@@ -29,6 +25,8 @@ position = Vector2(956, 788)
 [node name="playerController" parent="." instance=ExtResource("1_n83hg")]
 
 [node name="dpGenerator" parent="." instance=ExtResource("3_3tor1")]
+
+[node name="shopSpawner" parent="." instance=ExtResource("4_pd1tf")]
 
 [node name="bookNodeAdvancer" parent="." instance=ExtResource("4_gej3k")]
 
@@ -268,26 +266,6 @@ offset_top = 450.0
 offset_right = 1078.0
 offset_bottom = 450.0
 statNodeRef = NodePath("statNode")
-
-[node name="redBall" parent="." instance=ExtResource("13_rfw2j")]
-position = Vector2(550, 283)
-ballColor = "black"
-
-[node name="greenBall" parent="." instance=ExtResource("16_lbxcb")]
-position = Vector2(283, 908)
-ballColor = "black"
-
-[node name="blueBall" parent="." instance=ExtResource("14_pd1tf")]
-position = Vector2(327, 518)
-ballColor = "black"
-
-[node name="grayBall" parent="." instance=ExtResource("15_j0wti")]
-position = Vector2(1465, 345)
-ballColor = "black"
-
-[node name="orangeBall" parent="." instance=ExtResource("17_1kv5t")]
-position = Vector2(789, 403)
-ballColor = "black"
 
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]

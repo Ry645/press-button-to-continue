@@ -2,12 +2,13 @@ class_name ShopData
 
 ## contains item structs
 static var shopItemData:Dictionary[StringName, ItemStruct] = {
-	"greenBall" : ItemStruct.new("GREEN BALL", 10.0, "res://shopItemSprites/greenBallSprite.tscn"),
-	"redBall" : ItemStruct.new("RED BALL", 20.0, "res://shopItemSprites/redBallSprite.tscn"),
-	"blueBall" : ItemStruct.new("BLUE BALL", 50.0, "res://shopItemSprites/blueBallSprite.tscn"),
-	"grayBall" : ItemStruct.new("GRAY BALL", 100.0, "res://shopItemSprites/grayBallSprite.tscn"),
-	"orangeBall" : ItemStruct.new("ORANGE BALL", 200.0, "res://shopItemSprites/orangeBallSprite.tscn"),
+	"greenBall" : ItemStruct.new("GREEN BALL", 10.0, "res://shopItemSprites/greenBallSprite.tscn", "res://balls/greenBall/green_ball.tscn"),
+	"redBall" : ItemStruct.new("RED BALL", 20.0, "res://shopItemSprites/redBallSprite.tscn", "res://balls/redBall/red_ball.tscn"),
+	"blueBall" : ItemStruct.new("BLUE BALL", 50.0, "res://shopItemSprites/blueBallSprite.tscn", "res://balls/blueBall/blue_ball.tscn"),
+	"grayBall" : ItemStruct.new("GRAY BALL", 100.0, "res://shopItemSprites/grayBallSprite.tscn", "res://balls/grayBall/gray_ball.tscn"),
+	"orangeBall" : ItemStruct.new("ORANGE BALL", 200.0, "res://shopItemSprites/orangeBallSprite.tscn", "res://balls/orangeBall/orange_ball.tscn"),
 }
+
 
 # each array should have the same length as shopItemData.keys().size()
 static var itemWeights:Dictionary[int, PackedFloat32Array] = {
@@ -44,9 +45,11 @@ class ItemStruct:
 	var displayName:String
 	var baseCost:float
 	var spritePath:StringName
+	var itemScenePath:StringName
 	
 	@warning_ignore("shadowed_variable")
-	func _init(displayName:String, baseCost:float, spritePath:StringName) -> void:
+	func _init(displayName:String, baseCost:float, spritePath:StringName, itemScenePath:StringName) -> void:
 		self.displayName = displayName
 		self.baseCost = baseCost
 		self.spritePath = spritePath
+		self.itemScenePath = itemScenePath

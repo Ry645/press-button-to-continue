@@ -33,8 +33,11 @@ func updateChargeOrder():
 
 func buyItem(charge:int):
 	if charge in range(1, 5):
-		GameGlobal.shopSpawnItem.emit(1)
 		var child = item_holder.get_child(charge - 1)
+		
+		var scene:PackedScene = load(child.itemData.itemScenePath)
+		GameGlobal.shopSpawnItem.emit(scene.instantiate())
+		
 		boughtItems.append(child.itemData)
 		# die
 		child.queue_free()

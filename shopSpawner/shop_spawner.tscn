@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://784ntybhmilv"]
+
+[ext_resource type="Script" uid="uid://cqgimdmpc0ogx" path="res://shopSpawner/shop_spawner.gd" id="1_nhccf"]
+
+[node name="shopSpawner" type="Node2D"]
+script = ExtResource("1_nhccf")
