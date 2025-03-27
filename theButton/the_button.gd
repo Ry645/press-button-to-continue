@@ -11,6 +11,8 @@ func _ready() -> void:
 	GameGlobal.connect("shopOpened", Callable(self, "onShopOpen"))
 	GameGlobal.connect("shopClosed", Callable(self, "onShopClosed"))
 	GameGlobal.connect("shopDeclinePurchase", Callable(self, "onShopDecline"))
+	
+	print($ballRing.global_position)
 
 func spacePressed():
 	setPushed(true)
@@ -46,7 +48,7 @@ func setPushed(a:bool):
 	$transform/pushedButton.visible = a
 
 func startTimers():
-	if !GameGlobal.shopNodeRef.shopOpen:
+	if !GameGlobal.shopNodeRef.shopOpen && !GameGlobal.combatEnabled:
 		$timers/shopTimer.start()
 		$timers/shopChargeTimer.start()
 	

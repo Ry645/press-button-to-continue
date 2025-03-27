@@ -100,7 +100,7 @@ collision_mask = 4
 [node name="collisionShape2d" parent="interactingArea" index="0"]
 shape = SubResource("CircleShape2D_5045x")
 
-[node name="effect" type="AnimatedSprite2D" parent="."]
+[node name="effect" type="AnimatedSprite2D" parent="." groups=["ballRing"]]
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_cn168")
 frame = 3

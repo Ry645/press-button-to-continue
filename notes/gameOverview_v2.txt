@@ -23,6 +23,7 @@ inspirations:
 	generic obby game
 	clinical trial
 	let's find larry
+	Frankenstein
 	
 	
 animation inspirations:

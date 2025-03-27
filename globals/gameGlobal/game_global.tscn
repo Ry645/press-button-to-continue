@@ -9,3 +9,5 @@ script = ExtResource("1_mljr7")
 debugMode = true
 
 [node name="gameTimer" parent="." instance=ExtResource("2_4hvmj")]
+
+[connection signal="setCombatEnabled" from="." to="." method="_on_set_combat_enabled"]

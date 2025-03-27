@@ -19,6 +19,8 @@ func _ready() -> void:
 	GameGlobal.connect("shopOpened", Callable(self, "open"))
 	GameGlobal.connect("shopClosed", Callable(self, "close"))
 	
+	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
+	
 	visible = true
 	
 	$panel/restockPos/panel/control/chargeReqSprite.setCharge(5)
@@ -32,3 +34,17 @@ func close():
 	$lerpPositionOverTimeNode.setPositions(true)
 	spacePriority = 0
 	shopOpen = false
+
+func onSetCombatEnabled(combat:bool):
+	if combat:
+		GameGlobal.shopClosed.emit()
+	else:
+		setEnabled(true)
+
+func setEnabled(enabled:bool):
+	visible = enabled
+	process_mode = Node.PROCESS_MODE_DISABLED if !enabled else Node.PROCESS_MODE_INHERIT
+
+func _on_move_timer_timeout() -> void:
+	if GameGlobal.combatEnabled:
+		setEnabled(false)

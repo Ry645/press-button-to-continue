@@ -7,6 +7,8 @@ var storedBallAreas:Array[InteractableArea] = []
 
 func _ready() -> void:
 	animated_sprite_2d.animation = "default"
+	
+	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
 
 func playAnimation(index:int):
 	var theAnim:String = ""
@@ -42,3 +44,8 @@ func tryInteract(_args:Array = []):
 	
 	for area in storedBallAreas:
 		area.interact([self])
+
+
+func onSetCombatEnabled(combatEnabled:bool):
+	visible = !combatEnabled
+	process_mode = Node.PROCESS_MODE_DISABLED if combatEnabled else Node.PROCESS_MODE_INHERIT

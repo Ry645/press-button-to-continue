@@ -29,6 +29,9 @@ position = Vector2(956, 788)
 
 [node name="boundingBox" parent="." instance=ExtResource("11_u6lcd")]
 
+[node name="bossPosition" type="Node2D" parent="." groups=["bossPosition"]]
+position = Vector2(960, 300)
+
 [node name="bookNodeAdvancer" parent="." instance=ExtResource("4_gej3k")]
 
 [node name="mainControl" type="Control" parent="."]

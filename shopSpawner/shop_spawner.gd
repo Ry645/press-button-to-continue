@@ -10,4 +10,11 @@ func spawnItem(item):
 		var x:float = randf_range(screenBounds.position.x, screenBounds.end.x)
 		var y:float = randf_range(screenBounds.position.y, screenBounds.end.y)
 		item.global_position = Vector2(x, y)
+		get_tree().get_nodes_in_group("ballHandler")[0].add_child(item)
+	
+	if item is Boss:
+		var thePos:Vector2 = get_tree().get_nodes_in_group("bossPosition")[0].global_position
+		item.global_position = thePos
 		get_tree().current_scene.add_child(item)
+	
+	

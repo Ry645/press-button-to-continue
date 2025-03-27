@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1t2aqfvxl1lf"]
+
+[ext_resource type="Script" uid="uid://jmiy4nn8571b" path="res://balls/ballHandler/ball_handler.gd" id="1_lms1u"]
+
+[node name="ballHandler" type="Node2D" groups=["ballHandler"]]
+script = ExtResource("1_lms1u")

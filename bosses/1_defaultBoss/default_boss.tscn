@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://cx7nx6r0yj3i1"]
+
+[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="1_fqe40"]
+[ext_resource type="Script" uid="uid://cjr2um248sf1d" path="res://bosses/1_defaultBoss/default_boss.gd" id="1_x1ion"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_x1ion"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1asa"]
+atlas = ExtResource("2_x1ion")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orix2"]
+atlas = ExtResource("2_x1ion")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4dj4q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1asa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orix2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="defaultBoss" type="Node2D"]
+script = ExtResource("1_x1ion")
+
+[node name="boilSprite" parent="." instance=ExtResource("1_fqe40")]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_4dj4q")
+frame_progress = 0.206034

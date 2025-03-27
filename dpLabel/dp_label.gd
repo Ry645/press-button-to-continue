@@ -4,10 +4,15 @@ class_name DpLabel
 @export var visibleOnStart = true
 @export var revealOnPage = 1
 
+var debugDp:float = 999999999.0
+
 func _ready() -> void:
 	super._ready()
 	
 	visible = visibleOnStart
+	
+	if GameGlobal.debugMode:
+		$dpStat.reset(debugDp)
 
 func _onUpdate(_currentVal, _minVal, _maxVal):
 	$label.text = "DP: " + str(int(_currentVal))

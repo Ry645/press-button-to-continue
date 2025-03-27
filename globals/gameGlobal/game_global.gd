@@ -7,6 +7,7 @@ extends Node
 @onready var game_timer:TimerGame = $gameTimer
 var shopNodeRef:ShopNode
 var dpLabelRef:DpLabel
+var combatEnabled:bool = false
 
 var rng = RandomNumberGenerator.new()
 
@@ -26,6 +27,8 @@ signal shopSpawnItem(item)
 
 signal ballCaught(ball:Ball)
 signal ballLeftRing(ball:Ball)
+
+signal setCombatEnabled(enabled:bool)
 
 func _ready() -> void:
 	if !debugMode:
@@ -104,3 +107,7 @@ func canBeInteractedWith(node:Node) -> bool:
 
 func alterDP(amount:float):
 	dpLabelRef.alterDP(amount)
+
+
+func _on_set_combat_enabled(enabled:bool) -> void:
+	combatEnabled = enabled
