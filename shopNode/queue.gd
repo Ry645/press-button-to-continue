@@ -35,6 +35,15 @@ func buyItem(charge:int):
 	if charge in range(1, 5):
 		var child = item_holder.get_child(charge - 1)
 		
+		# if not enough money
+		if child.itemData.baseCost > GameGlobal.dpLabelRef.statNodeRef.currentVal:
+			GameGlobal.shopDeclinePurchase.emit()
+			SoundFX.playAudioPlayer(6)
+			return
+		
+		# decrease money
+		GameGlobal.dpLabelRef.statNodeRef.alter(-child.itemData.baseCost)
+		
 		var scene:PackedScene = load(child.itemData.itemScenePath)
 		GameGlobal.shopSpawnItem.emit(scene.instantiate())
 		

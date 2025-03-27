@@ -1,6 +1,7 @@
 extends "res://statUI/statControlNode/stat_control_node.gd"
 
-@onready var filled_meter: AnimatedSprite2D = $transform/filledMeter
+@onready var empty_meter: AnimatedSprite2D = %emptyMeter
+@onready var filled_meter: AnimatedSprite2D = %filledMeter
 
 var chargeToProgress:Dictionary[int, float] = {
 	0 : 0.0,
@@ -24,11 +25,11 @@ func _ready() -> void:
 	filled_meter.set_instance_shader_parameter("leftUpMostPoint", Vector2(0.0, 256.0))
 	filled_meter.set_instance_shader_parameter("rightDownMostPoint", Vector2(511.0, 383.0))
 	
-	$transform/emptyMeter.stop()
-	$transform/filledMeter.stop()
+	empty_meter.stop()
+	filled_meter.stop()
 	
-	$transform/emptyMeter.play()
-	$transform/filledMeter.play()
+	empty_meter.play()
+	filled_meter.play()
 
 func _physics_process(delta: float) -> void:
 	#if resetting:

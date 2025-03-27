@@ -10,6 +10,7 @@ func _ready() -> void:
 	
 	GameGlobal.connect("shopOpened", Callable(self, "onShopOpen"))
 	GameGlobal.connect("shopClosed", Callable(self, "onShopClosed"))
+	GameGlobal.connect("shopDeclinePurchase", Callable(self, "onShopDecline"))
 
 func spacePressed():
 	setPushed(true)
@@ -97,4 +98,9 @@ func _on_buy_timer_timeout() -> void:
 
 
 func _on_buy_sound_timer_timeout() -> void:
-	SoundFX.playAudioPlayer(9)
+	if $chargeMeter/chargeMeterStat.currentVal > 0.0:
+		SoundFX.playAudioPlayer(9)
+
+func onShopDecline():
+	%shakeParentNode.applyShake()
+	$chargeMeter/chargeMeterStat.reset(0.0)

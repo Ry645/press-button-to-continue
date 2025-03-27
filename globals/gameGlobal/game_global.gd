@@ -6,6 +6,7 @@ extends Node
 
 @onready var game_timer:TimerGame = $gameTimer
 var shopNodeRef:ShopNode
+var dpLabelRef:DpLabel
 
 var rng = RandomNumberGenerator.new()
 
@@ -20,6 +21,7 @@ signal shopOpened
 signal shopClosed
 
 signal buttonBuyItem(buttonCharge:int)
+signal shopDeclinePurchase()
 signal shopSpawnItem(item)
 
 signal ballEnter
@@ -29,6 +31,7 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	shopNodeRef = get_tree().get_nodes_in_group("shop")[0]
+	dpLabelRef = get_tree().get_nodes_in_group("dpLabel")[0]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

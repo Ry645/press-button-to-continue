@@ -1,4 +1,5 @@
 extends "res://statUI/statControlNode/stat_control_node.gd"
+class_name DpLabel
 
 @export var visibleOnStart = true
 @export var revealOnPage = 1

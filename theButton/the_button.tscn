@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://5j3nm7sqx8gc"]
+[gd_scene load_steps=22 format=3 uid="uid://5j3nm7sqx8gc"]
 
 [ext_resource type="Script" uid="uid://cybf5fltgc4kn" path="res://theButton/the_button.gd" id="1_ka8fm"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_yeawr"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b4chwmlka6sq0" path="res://statNodes/statNode/stat_node.tscn" id="4_u15ji"]
 [ext_resource type="Shader" uid="uid://drplk5ngvsolc" path="res://theButton/filledMeter.gdshader" id="6_pqtug"]
 [ext_resource type="PackedScene" uid="uid://c7708kbkgbb7c" path="res://ballRing/ball_ring.tscn" id="7_3hfcd"]
+[ext_resource type="PackedScene" uid="uid://bqs657dlm7v2v" path="res://shakeParentNode/shake_parent_node.tscn" id="7_5uhv7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5rgsa"]
 atlas = ExtResource("2_yeawr")
@@ -155,16 +156,25 @@ z_index = -1
 position = Vector2(-426, 0)
 scale = Vector2(3, 3)
 
-[node name="emptyMeter" type="AnimatedSprite2D" parent="chargeMeter/transform"]
+[node name="shakeAnchor" type="Node2D" parent="chargeMeter/transform"]
+z_index = -1
+
+[node name="emptyMeter" type="AnimatedSprite2D" parent="chargeMeter/transform/shakeAnchor"]
+unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_k4oei")
 autoplay = "default"
 
-[node name="filledMeter" type="AnimatedSprite2D" parent="chargeMeter/transform"]
+[node name="filledMeter" type="AnimatedSprite2D" parent="chargeMeter/transform/shakeAnchor"]
+unique_name_in_owner = true
 material = SubResource("ShaderMaterial_3hfcd")
 instance_shader_parameters/progress = 0.0
 sprite_frames = SubResource("SpriteFrames_saw7m")
 autoplay = "default"
 frame_progress = 0.703591
+
+[node name="shakeParentNode" parent="chargeMeter/transform/shakeAnchor" instance=ExtResource("7_5uhv7")]
+unique_name_in_owner = true
+maxStrength = 5.0
 
 [node name="lerpPositionOverTimeNode" parent="chargeMeter" instance=ExtResource("3_5rgsa")]
 firstPosition = Vector2(200, 0)
