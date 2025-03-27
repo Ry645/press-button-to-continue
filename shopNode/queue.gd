@@ -41,11 +41,14 @@ func buyItem(charge:int):
 		# weak
 		item_holder.remove_child(child)
 		
-		# forgive me my children
+		# prepare thyself
 		addItem()
 		
-		# waaaaaaaaaaaaaaaaaaaaaaa
+		# forgive me my children
 		updateChargeOrder()
+		
+		# waaaaaaaaaaaaaaaaaaaaaaa
+		SoundFX.playLayerSoundNode(4)
 	
 	if charge == 5:
 		restockShop()

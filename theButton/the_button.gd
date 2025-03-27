@@ -52,7 +52,7 @@ func startTimers():
 	if GameGlobal.shopNodeRef.shopOpen:
 		# WARNING continues to buy things when hold button down, may be a bad thing, but may be convenient
 		$timers/buyTimer.start()
-		$timers/buySoundTimer
+		$timers/buySoundTimer.start()
 	
 	$timers/spamThresholdTimer.start()
 
@@ -93,3 +93,8 @@ func onShopClosed():
 
 func _on_buy_timer_timeout() -> void:
 	GameGlobal.buttonBuyItem.emit(int($chargeMeter/chargeMeterStat.currentVal))
+	$timers/buySoundTimer.start()
+
+
+func _on_buy_sound_timer_timeout() -> void:
+	SoundFX.playAudioPlayer(9)
