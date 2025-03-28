@@ -118,6 +118,9 @@ sprite_frames = SubResource("SpriteFrames_5uhv7")
 autoplay = "default"
 frame_progress = 0.399596
 
+[node name="shakeParentNode" parent="transform" instance=ExtResource("7_5uhv7")]
+maxStrength = 10.0
+
 [node name="timers" type="Node" parent="."]
 
 [node name="shopTimer" type="Timer" parent="timers"]

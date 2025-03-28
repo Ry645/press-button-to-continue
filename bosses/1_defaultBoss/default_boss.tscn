@@ -49,6 +49,10 @@ offset_top = 24.0
 offset_right = -196.0
 offset_bottom = 24.0
 
+[node name="patience" parent="patienceBar" index="0"]
+currentVal = 50.0
+maxVal = 50.0
+
 [node name="bossTimer" parent="." instance=ExtResource("6_4dj4q")]
 offset_top = -266.0
 offset_bottom = -266.0
@@ -61,3 +65,5 @@ autostart = true
 
 [connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]
 [connection signal="timeout" from="ballSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]
+
+[editable path="patienceBar"]

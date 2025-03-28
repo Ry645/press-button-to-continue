@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://djlk37ccww6io"]
+[gd_scene load_steps=16 format=3 uid="uid://djlk37ccww6io"]
 
 [ext_resource type="Script" uid="uid://dp4qldfalq64c" path="res://buttonShield/button_shield.gd" id="1_itoai"]
 [ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="2_4r8ya"]
@@ -83,44 +83,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iad42"]
-radius = 268.0
-height = 704.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_t0vj5"]
-atlas = ExtResource("3_fs0qv")
-region = Rect2(768, 1280, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ahjt"]
-atlas = ExtResource("3_fs0qv")
-region = Rect2(896, 1280, 128, 128)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_mx6ad"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fs0qv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7x1pq")
-}],
-"loop": true,
-"name": &"active",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_t0vj5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8ahjt")
-}],
-"loop": true,
-"name": &"default",
-"speed": 18.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ylrco"]
-radius = 12.0
+radius = 223.0
+height = 644.0
 
 [node name="buttonShield" type="Node2D" groups=["buttonShield"]]
 script = ExtResource("1_itoai")
@@ -138,7 +102,6 @@ frame = 3
 frame_progress = 1.0
 
 [node name="interactingArea" parent="." instance=ExtResource("4_ylrco")]
-visible = false
 rotation = 1.5708
 collision_layer = 8
 collision_mask = 8
@@ -147,20 +110,4 @@ collision_mask = 8
 position = Vector2(-1.90735e-06, -11)
 shape = SubResource("CapsuleShape2D_iad42")
 
-[node name="damageZone" parent="." instance=ExtResource("2_4r8ya")]
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_mx6ad")
-frame = 1
-frame_progress = 0.514702
-
-[node name="damageInteractingArea" parent="." instance=ExtResource("4_ylrco")]
-visible = false
-scale = Vector2(3, 3)
-collision_layer = 8
-collision_mask = 8
-
-[node name="collisionShape2d" parent="damageInteractingArea" index="0"]
-shape = SubResource("CircleShape2D_ylrco")
-
 [editable path="interactingArea"]
-[editable path="damageInteractingArea"]

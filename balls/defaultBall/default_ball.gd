@@ -82,6 +82,6 @@ func _on_interactable_area_area_exited(area: Area2D) -> void:
 		if is_queued_for_deletion():
 			return
 		
-		GameGlobal.alterPatience.emit(1.0)
+		GameGlobal.alterPatience.emit(5.0)
 		SoundFX.playAudioPlayer(6)
 		queue_free()

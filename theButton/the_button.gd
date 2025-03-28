@@ -13,6 +13,8 @@ func _ready() -> void:
 	GameGlobal.connect("shopClosed", Callable(self, "onShopClosed"))
 	GameGlobal.connect("shopDeclinePurchase", Callable(self, "onShopDecline"))
 	
+	GameGlobal.alterPatience.connect(Callable(self, "onAlterPatience"))
+	
 	print($ballRing.global_position)
 
 func spacePressed():
@@ -112,3 +114,8 @@ func _on_buy_sound_timer_timeout() -> void:
 func onShopDecline():
 	%shakeParentNode.applyShake()
 	$chargeMeter/chargeMeterStat.reset(0.0)
+
+func onAlterPatience(patience:float):
+	if patience > 0:
+		$transform/shakeParentNode.applyShake()
+		SoundFX.playAudioPlayer(11)
