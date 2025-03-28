@@ -79,4 +79,9 @@ func _on_interactable_area_area_exited(area: Area2D) -> void:
 	if area.get_parent() is BallRing:
 		GameGlobal.ballLeftRing.emit(self)
 	if area.get_parent() is ButtonShield:
+		if is_queued_for_deletion():
+			return
+		
 		GameGlobal.alterPatience.emit(1.0)
+		SoundFX.playAudioPlayer(6)
+		queue_free()

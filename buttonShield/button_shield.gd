@@ -42,6 +42,7 @@ func tryHover(args:Array = []):
 func tryInteract(_args:Array = []):
 	if storedBallAreas.size() > 0:
 		SoundFX.playAudioPlayer(8)
+		activateEffect()
 	
 	for area in storedBallAreas:
 		GameGlobal.alterPatience.emit(-1.0)
