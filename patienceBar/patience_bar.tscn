@@ -64,7 +64,8 @@ script = ExtResource("1_m6g0p")
 
 [node name="transform" type="Control" parent="."]
 anchors_preset = 0
-scale = Vector2(4, 2)
+rotation = -1.5708
+scale = Vector2(3, 2)
 
 [node name="empty" parent="transform" instance=ExtResource("3_8087g")]
 sprite_frames = SubResource("SpriteFrames_3t7k0")
@@ -82,9 +83,9 @@ frame_progress = 0.407808
 
 [node name="label" type="Label" parent="."]
 layout_mode = 0
-offset_left = -209.0
-offset_top = -31.0
-offset_right = -181.0
-offset_bottom = 33.0
+offset_left = -12.0
+offset_top = -166.0
+offset_right = 16.0
+offset_bottom = -102.0
 theme_override_font_sizes/font_size = 64
 text = "P"

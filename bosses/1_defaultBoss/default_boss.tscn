@@ -42,12 +42,14 @@ offset_top = -216.0
 offset_right = 163.0
 offset_bottom = -216.0
 
+[node name="patienceBar" parent="." instance=ExtResource("5_orix2")]
+offset_left = -196.0
+offset_top = 24.0
+offset_right = -196.0
+offset_bottom = 24.0
+
 [node name="dialogueWait" type="Timer" parent="."]
 one_shot = true
-
-[node name="patienceBar" parent="." instance=ExtResource("5_orix2")]
-offset_top = -213.0
-offset_bottom = -213.0
 
 [node name="ballSpawnTimer" type="Timer" parent="."]
 autostart = true
