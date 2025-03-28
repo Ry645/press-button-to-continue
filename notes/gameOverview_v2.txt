@@ -30,8 +30,58 @@ inspirations:
     Sandwich SAM usage
     ULTRAKILL
     random street i saw
+    used to be ledge mogger
 	
 	
 animation inspirations:
 	doobus goobus and raxdflipnote for the 2-frame BOIL
 	undertale for the background and concept
+
+
+pr shtuff:
+    in code to press button 10 times handled differently by other systems
+    willow is street, but mainly coincidence, plant symbolism
+    wanted to play off of undertale = intentionally getting hit
+    litterally just searched up baby names for different time periods
+    "END IT ALL" was kinda a retcon, but it worked out well, a subtle end-off to the ending, pun entirely intended
+    sam from ultrakill
+        i had to like do some weird f*kin satanic sh** to the words i put in Sam to make him articluate it correctly
+        really funny though, and it came out great
+    repeating "WORK" text insprired from Chara from Undertale
+    In fact, Avius Lassus is literally just Chara
+    used to be heavily inspired from let's find larry, like happy go lucky, ledge mogger, but that didn't work out
+    heavily used subtext and symbolism and abstraction
+    willow's gender is intentionally not stated, wanted a gender-neutral, but still feminine name
+    Avius Lassus inspired by hourglass, since it just felt really f*kin' cool
+    Hakita's powerpoint presentation, really inspired me, need to watch it again for my next game
+    alan becker's recent animation was at the back of my mind when i came up with the game idea
+    idea for many different balls instead of conventional upgrades came from Risk of Rain 2 and its item system
+    Willow obviously has ADHD
+    Godot is really f**king convenient, so convenient that i wonder if the convenience comes at a performance cost
+    Also there is an unintentional connection to Frankenstein, the novel, not the movie you imbeciles
+        Victor Frankenstein was shut in away from his family and work,
+        and the hodge-podged Avius Lassus sorta reflects that
+    I used to have their names based on their color scheme,
+        but I decided against it since that would make one of them black,
+        because uhhh that might come off as a little racist
+    font is [insert] and is oh so coincidentally used in Undertale, i wonder why that is
+    ooh yeah the 2-frame boil and general artstyle was heavily inspired by Raxdflipnote,
+        and to some extent Doobus Goobus,
+        it gives life to the animation without needing too much experience in art, like i don't need disney type sh**
+    a lot of unique decisions came from solving a problem,
+        shop used to be based on basic upgrades, but now it's just a bunch of balls
+        it just came naturally, like oh Avius Lassus is black, so he blends in with the background, what to doooo.....
+        oh like wouldn't it be cool if he did blend in,
+        and the screen slowly transitions to white to reveal him, that goes really f*kin hard holy sh**,
+        and so i slapped it on the design document (which is literally just a text file)
+    yes, i did make the game, effectively by myself,
+        i did use a font, have unofficial playtesters from r/destroymygame,
+        and used Godot, Aseprite, Git, jsfxr, and a little bit of Ardour, all of them being open source
+    oh yeah NEVER lock yourself into propretiary software, ALWAYS go open source with an active community
+        unless all the OSS options are terrible, which usually they aren't
+        for example, i started with unreal, and while i enjoyed it, i switched to Godot since it was open source
+        also godot stores everything in text, which is so much easier to edit in case something corrupts
+        oh yeah and unity was doing weird sh** like partnering with Microsoft wtf?
+    oh yeah and with what hakita said on what game engie you should start with,
+        i think in his video he said to not worry,
+        my take on this is that you first check for open source (Godot) and if it is, then USE IT
