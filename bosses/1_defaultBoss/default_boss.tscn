@@ -46,8 +46,8 @@ offset_bottom = -216.0
 one_shot = true
 
 [node name="patienceBar" parent="." instance=ExtResource("5_orix2")]
-offset_top = -301.0
-offset_bottom = -301.0
+offset_top = -213.0
+offset_bottom = -213.0
 
 [node name="ballSpawnTimer" type="Timer" parent="."]
 autostart = true
