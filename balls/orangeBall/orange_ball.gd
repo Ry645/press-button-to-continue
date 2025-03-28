@@ -6,12 +6,12 @@ extends "res://balls/defaultBall/default_ball.gd"
 func _ready() -> void:
 	super._ready()
 	
-	var directionToPoint:Vector2 = (centerPoint - global_position).normalized()
-	velocity = directionToPoint * speed
+	startBallToCenterPoint(self, centerPoint)
 
 func reflectBall(n:Vector2):
 	velocity = -velocity
-	$shootTimer.start(randf_range(timerRange.x, timerRange.y))
+	if friendly:
+		$shootTimer.start(randf_range(timerRange.x, timerRange.y))
 
 func _physics_process(delta: float) -> void:
 	if !$shootTimer.is_stopped():

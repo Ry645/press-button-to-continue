@@ -49,6 +49,10 @@ func randomizeVelocity():
 	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
 	velocity = randomUnitVector * speed
 
+static func startBallToCenterPoint(ball:Ball, centerPoint:Vector2):
+	var directionToPoint:Vector2 = (centerPoint - ball.global_position).normalized()
+	ball.velocity = directionToPoint * ball.speed
+
 # hover, interact, canHover, canInteract
 ## does nothing since it's all handled by ball ring, no outline
 func hover(args:Array = []):

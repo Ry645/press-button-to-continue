@@ -31,6 +31,7 @@ animations = [{
 
 [node name="defaultBoss" type="Node2D" groups=["hasSpaceAction"]]
 script = ExtResource("1_x1ion")
+volleySpawnTime = 2.0
 
 [node name="boilSprite" parent="." instance=ExtResource("1_fqe40")]
 scale = Vector2(3, 3)
@@ -48,10 +49,6 @@ offset_left = -196.0
 offset_top = 24.0
 offset_right = -196.0
 offset_bottom = 24.0
-
-[node name="patience" parent="patienceBar" index="0"]
-currentVal = 50.0
-maxVal = 50.0
 
 [node name="bossTimer" parent="." instance=ExtResource("6_4dj4q")]
 offset_top = -266.0

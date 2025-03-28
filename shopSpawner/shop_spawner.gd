@@ -20,4 +20,5 @@ func spawnItem(item):
 		item.global_position = thePos
 		get_tree().current_scene.add_child(item)
 	
-	
+	if item is BallVolley:
+		get_tree().current_scene.add_child(item)
