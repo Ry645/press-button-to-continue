@@ -84,7 +84,7 @@ animations = [{
 "speed": 20.0
 }]
 
-[node name="ballRing" type="Node2D"]
+[node name="ballRing" type="Node2D" groups=["ballRing"]]
 script = ExtResource("1_qvugq")
 
 [node name="mainRing" type="AnimatedSprite2D" parent="."]
@@ -100,7 +100,7 @@ collision_mask = 4
 [node name="collisionShape2d" parent="interactingArea" index="0"]
 shape = SubResource("CircleShape2D_5045x")
 
-[node name="effect" type="AnimatedSprite2D" parent="." groups=["ballRing"]]
+[node name="effect" type="AnimatedSprite2D" parent="."]
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_cn168")
 frame = 3

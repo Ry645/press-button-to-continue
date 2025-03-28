@@ -1,4 +1,6 @@
 extends Node2D
+class_name ButtonShield
+
 
 var storedBallAreas:Array[InteractableArea] = []
 
@@ -42,7 +44,7 @@ func tryInteract(_args:Array = []):
 		SoundFX.playAudioPlayer(8)
 	
 	for area in storedBallAreas:
-		GameGlobal.unfriendlyBallDestroyed.emit(area.user)
+		GameGlobal.alterPatience.emit(-1.0)
 		area.user.queue_free()
 
 ## opposite of ball ring

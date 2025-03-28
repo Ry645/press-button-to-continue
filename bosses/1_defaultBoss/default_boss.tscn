@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://cx7nx6r0yj3i1"]
+[gd_scene load_steps=9 format=3 uid="uid://cx7nx6r0yj3i1"]
 
 [ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="1_fqe40"]
 [ext_resource type="Script" uid="uid://cjr2um248sf1d" path="res://bosses/1_defaultBoss/default_boss.gd" id="1_x1ion"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_x1ion"]
 [ext_resource type="PackedScene" uid="uid://cey4ds3g7osvi" path="res://textBubble/text_bubble.tscn" id="4_q1asa"]
+[ext_resource type="PackedScene" uid="uid://dhf8nt3yafk2u" path="res://patienceBar/patience_bar.tscn" id="5_orix2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1asa"]
 atlas = ExtResource("2_x1ion")
@@ -44,4 +45,12 @@ offset_bottom = -216.0
 [node name="dialogueWait" type="Timer" parent="."]
 one_shot = true
 
+[node name="patienceBar" parent="." instance=ExtResource("5_orix2")]
+offset_top = -301.0
+offset_bottom = -301.0
+
+[node name="ballSpawnTimer" type="Timer" parent="."]
+autostart = true
+
 [connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]
+[connection signal="timeout" from="ballSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]

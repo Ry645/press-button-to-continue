@@ -1,4 +1,5 @@
 extends Node2D
+class_name TheButton
 
 signal pushed
 signal released
@@ -20,6 +21,7 @@ func spacePressed():
 	SoundFX.getLayerSoundNode(0).playSounds()
 	
 	$ballRing.tryInteract()
+	$buttonShield.tryInteract()
 	
 	startTimers()
 

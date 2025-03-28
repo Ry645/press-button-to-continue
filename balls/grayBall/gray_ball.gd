@@ -4,6 +4,8 @@ extends "res://balls/defaultBall/default_ball.gd"
 @export var pointOfGravity:Vector2 = Vector2(960.0, 270.0)
 
 func _ready() -> void:
+	super._ready()
+	
 	randomizeVelocity()
 
 func _physics_process(delta: float) -> void:

@@ -18,8 +18,8 @@ var interactedWith:bool = false
 
 func _ready() -> void:
 	if !friendly:
-		$interactableArea.collision_layer = 0b0001
-		$interactableArea.collision_mask = 0b0001
+		$interactableArea.collision_layer = 0b1000
+		$interactableArea.collision_mask = 0b1000
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
@@ -78,3 +78,5 @@ func setInteractedWith(yes:bool):
 func _on_interactable_area_area_exited(area: Area2D) -> void:
 	if area.get_parent() is BallRing:
 		GameGlobal.ballLeftRing.emit(self)
+	if area.get_parent() is ButtonShield:
+		GameGlobal.alterPatience.emit(1.0)

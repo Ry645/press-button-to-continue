@@ -7,6 +7,7 @@ extends Node
 @onready var game_timer:TimerGame = $gameTimer
 var shopNodeRef:ShopNode
 var dpLabelRef:DpLabel
+var buttonRef:TheButton
 var combatEnabled:bool = false
 
 var rng = RandomNumberGenerator.new()
@@ -29,7 +30,8 @@ signal ballCaught(ball:Ball)
 signal ballLeftRing(ball:Ball)
 
 signal setCombatEnabled(enabled:bool)
-signal unfriendlyBallDestroyed(ball:Ball)
+signal alterPatience(amount:float)
+signal bossDefeated(bossAtFullPatience:bool)
 
 func _ready() -> void:
 	initClasses()
@@ -39,6 +41,7 @@ func _ready() -> void:
 	
 	shopNodeRef = get_tree().get_nodes_in_group("shop")[0]
 	dpLabelRef = get_tree().get_nodes_in_group("dpLabel")[0]
+	buttonRef = get_tree().get_nodes_in_group("theButton")[0]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -101,7 +101,7 @@ animations = [{
 "speed": 18.0
 }]
 
-[node name="theButton" type="Node2D" groups=["hasSpaceAction"]]
+[node name="theButton" type="Node2D" groups=["hasSpaceAction", "theButton"]]
 script = ExtResource("1_ka8fm")
 
 [node name="transform" type="Node2D" parent="."]
