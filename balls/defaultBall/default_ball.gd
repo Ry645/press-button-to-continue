@@ -7,12 +7,19 @@ class_name Ball
 ## pixels per second
 @export var speed:float = 400.0
 @export var ballColor:String = "default"
+## only affects collision layer on ready
+@export var friendly:bool = true
 
 var velocity:Vector2
 var screenBounds:Rect2 = Rect2(0, 0, 1920, 1080)
 ## determines dec stat boost
 ## resets to false on bounce
 var interactedWith:bool = false
+
+func _ready() -> void:
+	if !friendly:
+		$interactableArea.collision_layer = 0b0001
+		$interactableArea.collision_mask = 0b0001
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta

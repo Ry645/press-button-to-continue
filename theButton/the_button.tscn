@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://5j3nm7sqx8gc"]
+[gd_scene load_steps=23 format=3 uid="uid://5j3nm7sqx8gc"]
 
 [ext_resource type="Script" uid="uid://cybf5fltgc4kn" path="res://theButton/the_button.gd" id="1_ka8fm"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_yeawr"]
@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://drplk5ngvsolc" path="res://theButton/filledMeter.gdshader" id="6_pqtug"]
 [ext_resource type="PackedScene" uid="uid://c7708kbkgbb7c" path="res://ballRing/ball_ring.tscn" id="7_3hfcd"]
 [ext_resource type="PackedScene" uid="uid://bqs657dlm7v2v" path="res://shakeParentNode/shake_parent_node.tscn" id="7_5uhv7"]
+[ext_resource type="PackedScene" uid="uid://djlk37ccww6io" path="res://buttonShield/button_shield.tscn" id="9_k4oei"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5rgsa"]
 atlas = ExtResource("2_yeawr")
@@ -182,6 +183,9 @@ firstPosition = Vector2(200, 0)
 [node name="ballRing" parent="." instance=ExtResource("7_3hfcd")]
 z_index = -2
 position = Vector2(4, -488)
+
+[node name="buttonShield" parent="." instance=ExtResource("9_k4oei")]
+position = Vector2(0, -33)
 
 [connection signal="timeout" from="timers/shopTimer" to="." method="_on_shop_timer_timeout"]
 [connection signal="timeout" from="timers/shopChargeTimer" to="." method="_on_shop_charge_timer_timeout"]

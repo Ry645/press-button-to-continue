@@ -1,0 +1,113 @@
+[gd_scene load_steps=16 format=3 uid="uid://djlk37ccww6io"]
+
+[ext_resource type="Script" uid="uid://dp4qldfalq64c" path="res://buttonShield/button_shield.gd" id="1_itoai"]
+[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="2_4r8ya"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_fs0qv"]
+[ext_resource type="PackedScene" uid="uid://dmdmsjvauc7px" path="res://interactingArea/interacting_area.tscn" id="4_ylrco"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs0qv"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(256, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x1pq"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(384, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylrco"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(0, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iad42"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(128, 1792, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7x1pq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs0qv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7x1pq")
+}],
+"loop": true,
+"name": &"active",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylrco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iad42")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbh3c"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(640, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6eid"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(768, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oto50"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(896, 1792, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnstn"]
+atlas = ExtResource("3_fs0qv")
+region = Rect2(512, 1792, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t0vj5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbh3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6eid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oto50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnstn")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iad42"]
+radius = 268.0
+height = 704.0
+
+[node name="buttonShield" type="Node2D"]
+script = ExtResource("1_itoai")
+
+[node name="transform" type="Node2D" parent="."]
+scale = Vector2(6, 6)
+
+[node name="boilSprite" parent="transform" instance=ExtResource("2_4r8ya")]
+sprite_frames = SubResource("SpriteFrames_7x1pq")
+
+[node name="effect" type="AnimatedSprite2D" parent="transform" groups=["ballRing"]]
+sprite_frames = SubResource("SpriteFrames_t0vj5")
+frame = 3
+frame_progress = 1.0
+
+[node name="interactingArea" parent="." instance=ExtResource("4_ylrco")]
+visible = false
+rotation = 1.5708
+collision_layer = 8
+collision_mask = 8
+
+[node name="collisionShape2d" parent="interactingArea" index="0"]
+position = Vector2(-1.90735e-06, -11)
+shape = SubResource("CapsuleShape2D_iad42")
+
+[editable path="interactingArea"]

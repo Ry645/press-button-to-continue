@@ -29,6 +29,7 @@ signal ballCaught(ball:Ball)
 signal ballLeftRing(ball:Ball)
 
 signal setCombatEnabled(enabled:bool)
+signal unfriendlyBallDestroyed(ball:Ball)
 
 func _ready() -> void:
 	initClasses()
