@@ -5,6 +5,12 @@ disappear shop, buy character, text bubble with dialogue, speech struct,
 array of speech structs, timer, button shield sprite and logic, projectiles, spawn projectiles, boss health,
 boss timer, button shake, boss regen, stop attacks at full health
 
+movement:
+    use lerp position over time node
+    edit curve to kinda move like sans at the end of his boss fight
+    need special effects function
+    need timer for waiting n' stuff
+
 R : movement, reward ball modifier, revert back to normal on boss done,
 F : all 5 boss attacks, cross sprite on balls, progress tutorial with book node, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing, if you listen to ONE family member then you get house ending
 S : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
