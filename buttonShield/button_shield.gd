@@ -4,10 +4,14 @@ class_name ButtonShield
 
 var storedBallAreas:Array[InteractableArea] = []
 
+var peaceMode:bool
+var buttonPressesInPeaceMode:int
+
 func _ready() -> void:
 	$transform/boilSprite.animation = "default"
 	
 	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
+	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
 	
 	onSetCombatEnabled(GameGlobal.combatEnabled)
 
@@ -40,6 +44,16 @@ func tryHover(args:Array = []):
 	storedBallAreas = allBallAreas
 
 func tryInteract(_args:Array = []):
+	if peaceMode:
+		buttonPressesInPeaceMode += 1
+		$peaceModeButtonTimer.start()
+		if buttonPressesInPeaceMode >= 10:
+			#SOUND
+			GameGlobal.setPeaceMode.emit(false)
+			GameGlobal.alterPatience.emit(-70.0)
+		
+		return
+	
 	if storedBallAreas.size() > 0:
 		SoundFX.playAudioPlayer(8)
 		activateEffect()
@@ -50,5 +64,14 @@ func tryInteract(_args:Array = []):
 
 ## opposite of ball ring
 func onSetCombatEnabled(combatEnabled:bool):
-	visible = combatEnabled
-	process_mode = Node.PROCESS_MODE_DISABLED if !combatEnabled else Node.PROCESS_MODE_INHERIT
+	Util.setEnabled(self, combatEnabled)
+
+func onSetPeaceMode(mode:bool):
+	peaceMode = mode
+	
+	if mode:
+		buttonPressesInPeaceMode = 0
+
+
+func _on_peace_mode_button_timer_timeout() -> void:
+	buttonPressesInPeaceMode = 0

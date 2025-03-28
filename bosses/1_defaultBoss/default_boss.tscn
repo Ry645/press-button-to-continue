@@ -60,6 +60,7 @@ one_shot = true
 [node name="ballSpawnTimer" type="Timer" parent="."]
 autostart = true
 
+[connection signal="updated" from="patienceBar/patience" to="." method="_on_patience_updated"]
 [connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]
 [connection signal="timeout" from="ballSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]
 

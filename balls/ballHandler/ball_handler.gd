@@ -5,5 +5,4 @@ func _ready() -> void:
 
 ## sets process and visiblity
 func setCombatMode(combatMode:bool):
-	visible = !combatMode
-	process_mode = Node.PROCESS_MODE_DISABLED if combatMode else Node.PROCESS_MODE_INHERIT
+	Util.setEnabled(self, !combatMode)

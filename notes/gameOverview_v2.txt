@@ -85,3 +85,4 @@ pr shtuff:
     oh yeah and with what hakita said on what game engie you should start with,
         i think in his video he said to not worry,
         my take on this is that you first check for open source (Godot) and if it is, then USE IT
+    use a written or typed week plan, always cut steps into simpler ones if you're stuck

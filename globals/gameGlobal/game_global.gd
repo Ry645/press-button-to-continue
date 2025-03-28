@@ -33,6 +33,8 @@ signal setCombatEnabled(enabled:bool)
 signal alterPatience(amount:float)
 signal bossDefeated(bossAtFullPatience:bool)
 
+signal setPeaceMode(mode:bool)
+
 func _ready() -> void:
 	initClasses()
 	

@@ -42,8 +42,7 @@ func onSetCombatEnabled(combat:bool):
 		setEnabled(true)
 
 func setEnabled(enabled:bool):
-	visible = enabled
-	process_mode = Node.PROCESS_MODE_DISABLED if !enabled else Node.PROCESS_MODE_INHERIT
+	Util.setEnabled(self, enabled)
 
 func _on_move_timer_timeout() -> void:
 	if GameGlobal.combatEnabled:

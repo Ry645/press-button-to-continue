@@ -69,8 +69,7 @@ func endSpeech():
 	startSpeech("")
 
 func setBubbleEnabled(enabled:bool):
-	visible = enabled
-	process_mode = Node.PROCESS_MODE_DISABLED if !enabled else Node.PROCESS_MODE_INHERIT
+	Util.setEnabled(self, enabled)
 
 func setBubbleFlipped(flip:bool):
 	if flip:

@@ -47,5 +47,4 @@ func tryInteract(_args:Array = []):
 
 
 func onSetCombatEnabled(combatEnabled:bool):
-	visible = !combatEnabled
-	process_mode = Node.PROCESS_MODE_DISABLED if combatEnabled else Node.PROCESS_MODE_INHERIT
+	Util.setEnabled(self, !combatEnabled)

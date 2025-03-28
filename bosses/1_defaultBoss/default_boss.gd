@@ -6,11 +6,13 @@ var spacePriority = 1
 var dialogueIndex:int = 0
 @export var dialogueCharacter:StringName = "orangeGirl"
 var dialogueArray:Array
-#TODO implement later
-var isFighting:bool = false
+var peaceMode:bool = false
 
 var ballVolleyScene
 @export var volleySpawnTime:float = 5.0
+
+var volliesSincePatienceDecrease:int = 0
+var buttonPresses:int = 0
 
 func _ready() -> void:
 	dialogueArray = DialogueData.characterToDialogueGet(dialogueCharacter)
@@ -19,6 +21,8 @@ func _ready() -> void:
 	enableCombat()
 	#early start
 	$ballSpawnTimer.start(2.0)
+	
+	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
 
 ## disables ball ring and balls and enables button shield
 func enableCombat():
@@ -68,4 +72,29 @@ func _on_dialogue_wait_timeout() -> void:
 
 func _on_ball_spawn_timer_timeout() -> void:
 	$ballSpawnTimer.start(volleySpawnTime)
+	
+	if volliesSincePatienceDecrease >= 2:
+		GameGlobal.setPeaceMode.emit(true)
+		return
+	
+	# only stop at full health
+	if $patienceBar/patience.currentVal >= $patienceBar/patience.maxVal:
+		volliesSincePatienceDecrease += 1
+	
 	_spawnBallVolley()
+
+
+func _on_patience_updated(currentVal: Variant, minVal: Variant, maxVal: Variant) -> void:
+	if currentVal < 0:
+		volliesSincePatienceDecrease = 0
+
+func onSetPeaceMode(mode:bool):
+	peaceMode = mode
+	
+	if mode:
+		Util.setEnabled($patienceBar, false)
+		Util.setEnabled($bossTimer, false)
+	else:
+		volliesSincePatienceDecrease = 0
+		Util.setEnabled($patienceBar, true)
+		Util.setEnabled($bossTimer, true)

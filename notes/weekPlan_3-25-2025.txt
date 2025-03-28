@@ -5,6 +5,13 @@ disappear shop, buy character, text bubble with dialogue, speech struct,
 array of speech structs, timer, button shield sprite and logic, projectiles, spawn projectiles, boss health,
 boss timer, button shake, boss regen,
 
-F : stop attacks at full health, movement, reward ball modifier, revert back to normal on boss done,
-S : all 5 boss attacks, cross sprite on balls, progress tutorial with book node, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing,
-U : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
+B : stop attacks at full health, only when hit by 5 ball vollies
+    int vollies since patience decrease
+    if vollies >= 5 then stop attacks and disable health bar and timer (process mode and visiblity)
+    if player presses button 10 times in rapid succession fight continues with health bar and timer
+    need music for boss fights , fade out when boss good
+
+R : movement, reward ball modifier, revert back to normal on boss done,
+F : all 5 boss attacks, cross sprite on balls, progress tutorial with book node, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing, if you listen to ONE family member then you get house ending
+S : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
+U : look at reddit comments and change game
