@@ -10,6 +10,12 @@ var textBuffer:String = ""
 var timeSinceText:float = 0.0
 var timeSinceSound:float = 0.0
 
+var specialCharactersAndWaitTimes:Array[Array] = [
+	[".", 0.6],
+	[",", 0.2],
+	[";", 0.4],
+]
+
 signal textDone
 
 func _process(delta: float) -> void:
@@ -31,7 +37,15 @@ func addText():
 		return
 	timeSinceText = 0.0
 	
-	$text.text += textBuffer.substr(0, 1)
+	var character:String = textBuffer.substr(0, 1)
+	$text.text += character
+	
+	for element in specialCharactersAndWaitTimes:
+		if element[0] == character:
+			timeSinceText -= element[1]
+			# guarantees play sound
+			# holy sh** that actually works
+			timeSinceSound -= element[1] - (1.0 / soundSpeed - 1.0 / textSpeed)
 	
 	if textBuffer.length() == 1:
 		textBuffer = ""

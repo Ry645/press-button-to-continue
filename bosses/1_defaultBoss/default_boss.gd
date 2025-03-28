@@ -30,7 +30,7 @@ func advanceDialogue():
 	if element is DialogueData.SpeechStruct:
 		$textBubble.setBubbleEnabled(true)
 		$textBubble.startSpeech(element.text)
-	elif element is float:
+	elif element is float && !GameGlobal.debugMode:
 		$textBubble.setBubbleEnabled(false)
 		$dialogueWait.start(element)
 	
