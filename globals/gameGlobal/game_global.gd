@@ -31,6 +31,8 @@ signal ballLeftRing(ball:Ball)
 signal setCombatEnabled(enabled:bool)
 
 func _ready() -> void:
+	initClasses()
+	
 	if !debugMode:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
@@ -45,6 +47,9 @@ func _process(delta: float) -> void:
 		print(get_tree().get_nodes_in_group("hasSpaceAction"))
 	if Input.is_action_just_pressed("toggleDebugMode") && Engine.is_embedded_in_editor(): #WARNING could leak debug mode to player
 		debugMode = !debugMode
+
+func initClasses():
+	DialogueData.startUp()
 
 func loadScene(scene:String):
 	get_tree().change_scene_to_packed(load(scene))

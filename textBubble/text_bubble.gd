@@ -58,6 +58,14 @@ func setBubbleEnabled(enabled:bool):
 	visible = enabled
 	process_mode = Node.PROCESS_MODE_DISABLED if !enabled else Node.PROCESS_MODE_INHERIT
 
+func setBubbleFlipped(flip:bool):
+	if flip:
+		$transform.scale.x = -1.0
+		$text.position = Vector2(84.0, 87.0)
+	else:
+		$transform.scale.x = 1.0
+		$text.position = Vector2(125.0, 87.0)
+
 func inputProcess():
 	if GameGlobal.debugMode && Input.is_action_just_pressed("ui_up") && get_tree().current_scene is TextBubble:
 		startSpeech("need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here need a dispenser here")

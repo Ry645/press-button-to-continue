@@ -1,0 +1,17 @@
+Alex:
+
+"Willow?",
+"Are you there?",
+"Hi, I know you’ve been busy working, but,",
+"It’s been a little… while since you left your room.",
+"I’m worried for you, you know?",
+"You haven’t come downstairs for anything, even dinner.",
+"You used to love what mom made, but now…",
+"… (contemplates confronting them about how they’re stuck at the computer)",
+"Never mind.",
+"Is there anything I can do to help you?",
+"You’re so focused on the computer; surely there’s something I can help with.",
+"No?",
+"…",
+"Alright.",
+"…",

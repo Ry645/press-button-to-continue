@@ -34,8 +34,10 @@ script = ExtResource("2_xhfnb")
 textSpeed = 40.0
 soundSpeed = 20.0
 
-[node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
+[node name="transform" type="Node2D" parent="."]
 position = Vector2(256, 256)
+
+[node name="animatedSprite2d" type="AnimatedSprite2D" parent="transform"]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_b5xtp")
 autoplay = "default"

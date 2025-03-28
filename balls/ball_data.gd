@@ -1,4 +1,3 @@
-extends Node
 class_name BallData
 
 static var colorToStruct:Dictionary[StringName, BallStruct] = {
@@ -22,5 +21,5 @@ class BallStruct:
 		self.baseDp = baseDp
 		self.multiplierInfluence = multiplierInfluence
 	
-	func duplicate():
+	func duplicate() -> BallStruct:
 		return BallStruct.new(baseDp, multiplierInfluence)
