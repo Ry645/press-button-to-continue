@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://cx7nx6r0yj3i1"]
+[gd_scene load_steps=10 format=3 uid="uid://cx7nx6r0yj3i1"]
 
 [ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="1_fqe40"]
 [ext_resource type="Script" uid="uid://cjr2um248sf1d" path="res://bosses/1_defaultBoss/default_boss.gd" id="1_x1ion"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_x1ion"]
 [ext_resource type="PackedScene" uid="uid://cey4ds3g7osvi" path="res://textBubble/text_bubble.tscn" id="4_q1asa"]
 [ext_resource type="PackedScene" uid="uid://dhf8nt3yafk2u" path="res://patienceBar/patience_bar.tscn" id="5_orix2"]
+[ext_resource type="PackedScene" uid="uid://bb7jnjr25fu2k" path="res://bossTimer/boss_timer.tscn" id="6_4dj4q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1asa"]
 atlas = ExtResource("2_x1ion")
@@ -47,6 +48,10 @@ offset_left = -196.0
 offset_top = 24.0
 offset_right = -196.0
 offset_bottom = 24.0
+
+[node name="bossTimer" parent="." instance=ExtResource("6_4dj4q")]
+offset_top = -266.0
+offset_bottom = -266.0
 
 [node name="dialogueWait" type="Timer" parent="."]
 one_shot = true

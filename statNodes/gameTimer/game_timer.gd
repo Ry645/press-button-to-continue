@@ -22,11 +22,15 @@ func giveTimeString() -> String:
 func giveStoredTimeString() -> String:
 	return convertTimeSecondsToString(storedTime)
 
-func convertTimeSecondsToString(secs:float):
+static func convertTimeSecondsToString(secs:float):
 	var minutes:int = int(secs) / 60
 	var seconds:int = int(secs) % 60
 	var milliseconds:int = int(fmod(secs, 1.0) * 1000.0)
-	var result = "%02d:%02d.%03d" % [minutes, seconds, milliseconds]
+	var result = "%d:%d.%03d" % [minutes, seconds, milliseconds]
+	
+	if minutes == 0:
+		result = "%d.%03d" % [seconds, milliseconds]
+	
 	return result
 
 ## necessary for timer to extend into infinity

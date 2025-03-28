@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bb7jnjr25fu2k"]
+
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_bha00"]
+[ext_resource type="PackedScene" uid="uid://bmr2uv5en7854" path="res://statUI/timerLabel/timer_label.tscn" id="1_m0kxe"]
+
+[node name="bossTimer" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_bha00")
+
+[node name="timerLabel" parent="." instance=ExtResource("1_m0kxe")]
+layout_mode = 1
+
+[node name="label" parent="timerLabel" index="0"]
+offset_left = -256.0
+offset_right = 256.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+
+[editable path="timerLabel"]
