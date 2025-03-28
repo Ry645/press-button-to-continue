@@ -95,11 +95,15 @@ func onShopClosed():
 
 
 func _on_buy_timer_timeout() -> void:
+	if GameGlobal.combatEnabled:
+		return
 	GameGlobal.buttonBuyItem.emit(int($chargeMeter/chargeMeterStat.currentVal))
 	$timers/buySoundTimer.start()
 
 
 func _on_buy_sound_timer_timeout() -> void:
+	if GameGlobal.combatEnabled:
+		return
 	if $chargeMeter/chargeMeterStat.currentVal > 0.0:
 		SoundFX.playAudioPlayer(9)
 

@@ -27,7 +27,7 @@ animations = [{
 "speed": 18.0
 }]
 
-[node name="defaultBoss" type="Node2D"]
+[node name="defaultBoss" type="Node2D" groups=["hasSpaceAction"]]
 script = ExtResource("1_x1ion")
 
 [node name="boilSprite" parent="." instance=ExtResource("1_fqe40")]
@@ -40,3 +40,8 @@ offset_left = 163.0
 offset_top = -216.0
 offset_right = 163.0
 offset_bottom = -216.0
+
+[node name="dialogueWait" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]

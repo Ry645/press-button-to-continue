@@ -25,7 +25,7 @@ static func startUp():
 
 static func convertToUsableArray(array:Array):
 	for i in range(array.size()):
-		if array[i] == "...":
+		if array[i] is String && array[i] == "...":
 			SpeechStruct.new(array[i], ellipsisSpeeds)
 		
 		if array[i] is String:
@@ -70,7 +70,9 @@ static var keys:Array[StringName] = [
 ## float means disabling the speech bubble and waiting the float time to progress
 static var orangeGirlDialogue:Array = [
 	"Willow?",
+	2.0,
 	"Are you there?",
+	2.0,
 	"Hi, I know you’ve been busy working, but,",
 	"It’s been a little... while since you left your room.",
 	"I’m worried for you, you know?",
