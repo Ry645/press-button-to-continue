@@ -11,7 +11,7 @@ movement:
     need special effects function
     need timer for waiting n' stuff
 
-R : movement, reward ball modifier, revert back to normal on boss done,
+R : reward ball modifier (maybe just x2 for now), revert back to normal on boss done,
 F : all 5 boss attacks, cross sprite on balls, progress tutorial with book node, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing, if you listen to ONE family member then you get house ending
 S : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
 U : look at reddit comments and change game

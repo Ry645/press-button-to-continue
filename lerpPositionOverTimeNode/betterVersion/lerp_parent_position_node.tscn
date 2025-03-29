@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3bobwci14fiq"]
+
+[ext_resource type="Script" uid="uid://bmk7ca2xhxm8u" path="res://lerpPositionOverTimeNode/betterVersion/lerp_parent_position_node.gd" id="1_6qxnc"]
+
+[sub_resource type="Curve" id="Curve_6qxnc"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="lerpPositionOverTimeNode" type="Node2D"]
+script = ExtResource("1_6qxnc")
+moveTimeArr = Array[float]([1.0])
+positionArr = Array[Vector2]([Vector2(0, 0), Vector2(1920, 1080)])
+moveCurve = SubResource("Curve_6qxnc")
+
+[node name="moveTimer" type="Timer" parent="."]
+one_shot = true
