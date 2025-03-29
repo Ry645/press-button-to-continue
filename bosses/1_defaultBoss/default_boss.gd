@@ -1,3 +1,4 @@
+#BUG said wip twice
 extends Node2D
 class_name Boss
 

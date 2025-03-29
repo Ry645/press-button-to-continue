@@ -4,6 +4,7 @@ func _ready() -> void:
 	GameGlobal.connect("ballCaught", Callable(self, "incStat"))
 	GameGlobal.connect("ballLeftRing", Callable(self, "decStat"))
 	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
+	GameGlobal.alterPatience.connect(Callable(self, "onAlterPatience"))
 
 func incStat(ball:Ball):
 	increaseDp(ball)
@@ -46,3 +47,8 @@ func increaseDp(ball:Ball):
 
 func onSetPeaceMode(mode:bool):
 	Util.setEnabled(self, !mode)
+
+func onAlterPatience(amount:float):
+	if amount > 0.0:
+		for child:StatBoostNode in get_children():
+			child.decrementStatBoost()
