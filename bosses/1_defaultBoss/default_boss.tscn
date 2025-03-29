@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cx7nx6r0yj3i1"]
+[gd_scene load_steps=12 format=3 uid="uid://cx7nx6r0yj3i1"]
 
 [ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="1_fqe40"]
 [ext_resource type="Script" uid="uid://cjr2um248sf1d" path="res://bosses/1_defaultBoss/default_boss.gd" id="1_x1ion"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cey4ds3g7osvi" path="res://textBubble/text_bubble.tscn" id="4_q1asa"]
 [ext_resource type="PackedScene" uid="uid://dhf8nt3yafk2u" path="res://patienceBar/patience_bar.tscn" id="5_orix2"]
 [ext_resource type="PackedScene" uid="uid://bb7jnjr25fu2k" path="res://bossTimer/boss_timer.tscn" id="6_4dj4q"]
-[ext_resource type="PackedScene" uid="uid://30a8ui7auq05" path="res://lerpPositionOverTimeNode/lerp_position_over_time_node.tscn" id="7_7djkr"]
+[ext_resource type="PackedScene" uid="uid://b3bobwci14fiq" path="res://lerpPositionOverTimeNode/betterVersion/better_lerp_parent_position_node.tscn" id="7_7djkr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1asa"]
 atlas = ExtResource("2_x1ion")
@@ -29,6 +29,10 @@ animations = [{
 "name": &"default",
 "speed": 18.0
 }]
+
+[sub_resource type="Curve" id="Curve_7djkr"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="defaultBoss" type="Node2D" groups=["hasSpaceAction"]]
 script = ExtResource("1_x1ion")
@@ -61,10 +65,14 @@ one_shot = true
 [node name="ballSpawnTimer" type="Timer" parent="."]
 autostart = true
 
-[node name="lerpPositionOverTimeNode" parent="." instance=ExtResource("7_7djkr")]
+[node name="betterLerpPositionOverTimeNode" parent="." instance=ExtResource("7_7djkr")]
+moveCurve = SubResource("Curve_7djkr")
+
+[node name="timer" type="Timer" parent="betterLerpPositionOverTimeNode"]
 
 [connection signal="updated" from="patienceBar/patience" to="." method="_on_patience_updated"]
 [connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]
 [connection signal="timeout" from="ballSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]
+[connection signal="done" from="betterLerpPositionOverTimeNode" to="." method="_on_better_lerp_position_over_time_node_done"]
 
 [editable path="patienceBar"]

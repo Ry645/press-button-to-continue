@@ -14,6 +14,8 @@ var ballVolleyScene
 var volliesSincePatienceDecrease:int = 0
 var buttonPresses:int = 0
 
+#@export var times:Array[float]
+
 func _ready() -> void:
 	dialogueArray = DialogueData.characterToDialogueGet(dialogueCharacter)
 	ballVolleyScene = load(BossData.bossToBallVolleyPathGet(dialogueCharacter))
@@ -98,3 +100,7 @@ func onSetPeaceMode(mode:bool):
 		volliesSincePatienceDecrease = 0
 		Util.setEnabled($patienceBar, true)
 		Util.setEnabled($bossTimer, true)
+
+## controls special effects
+func _on_better_lerp_position_over_time_node_done(index: int) -> void:
+	pass

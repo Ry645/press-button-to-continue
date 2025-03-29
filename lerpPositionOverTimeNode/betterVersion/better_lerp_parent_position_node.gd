@@ -8,6 +8,10 @@ extends Node2D
 var targetPosition:Vector2
 var beginPosition:Vector2
 
+var isLerping:bool
+
+signal done(index:int)
+
 func _ready() -> void:
 	$moveTimer.wait_time = moveTimeArr[positionIndex]
 	get_parent().position = positionArr[positionIndex]
@@ -27,8 +31,12 @@ func setPositionToLerp(index:int):
 	beginPosition = get_parent().position
 
 func advancePosition():
-	if positionIndex >= positionArr.size() - 1:
+	if positionIndex >= positionArr.size() - 1 || positionIndex <= 0:
 		print(self, "reached end of positionArr")
 		return
 	
 	setPositionToLerp(positionIndex + 1)
+
+
+func _on_move_timer_timeout() -> void:
+	done.emit(positionIndex)
