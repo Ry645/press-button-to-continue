@@ -3,6 +3,7 @@ class_name Boss
 
 var spacePriority = 1
 
+# main controller of event progression
 var dialogueIndex:int = 0
 @export var dialogueCharacter:StringName = "orangeGirl"
 var dialogueArray:Array
@@ -19,19 +20,32 @@ var buttonPresses:int = 0
 func _ready() -> void:
 	dialogueArray = DialogueData.characterToDialogueGet(dialogueCharacter)
 	ballVolleyScene = load(BossData.bossToBallVolleyPathGet(dialogueCharacter))
-	advanceDialogue()
-	enableCombat()
-	#early start
-	$ballSpawnTimer.start(2.0)
+	setDialogue(dialogueIndex)
 	
 	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
-
-## disables ball ring and balls and enables button shield
-func enableCombat():
+	
+	# disables ball ring and balls and enables button shield
 	GameGlobal.setCombatEnabled.emit(true)
+	GameGlobal.setPeaceMode.emit(true)
+
+func _process(delta: float) -> void:
+	inputProcess()
+
+@export var debugDialogueIndex = 0
+func inputProcess():
+	if GameGlobal.debugMode && Input.is_action_just_pressed("ui_up"):
+		DialogueData.startUp()
+		dialogueArray = DialogueData.characterToDialogueGet(dialogueCharacter)
+		setDialogue(debugDialogueIndex)
 
 func advanceDialogue():
-	if dialogueIndex >= dialogueArray.size():
+	dialogueIndex += 1
+	setDialogue(dialogueIndex)
+
+func setDialogue(index:int):
+	dialogueIndex = index
+	
+	if dialogueIndex >= dialogueArray.size() - 1:
 		$textBubble.setBubbleEnabled(false)
 		return
 	
@@ -48,7 +62,25 @@ func advanceDialogue():
 		$textBubble.setBubbleEnabled(false)
 		$dialogueWait.start(element)
 	
-	dialogueIndex += 1
+	#important
+	_specialEffects()
+
+## special effects 
+func _specialEffects():
+	match dialogueIndex:
+		0:
+			$textBubble.position = Vector2(-797.0, -247.0)
+			$textBubble.setBubbleFlipped(true)
+		5:
+			$betterLerpPositionOverTimeNode.setPositionToLerp(1)
+		7:
+			$betterLerpPositionOverTimeNode.setPositionToLerp(2)
+			$textBubble.position = Vector2(163.0, -216.0)
+			$textBubble.setBubbleFlipped(false)
+		11:
+			#early start
+			$ballSpawnTimer.start(2.0)
+			GameGlobal.setPeaceMode.emit(false)
 
 func spacePressed():
 	advanceDialogue()
@@ -100,7 +132,3 @@ func onSetPeaceMode(mode:bool):
 		volliesSincePatienceDecrease = 0
 		Util.setEnabled($patienceBar, true)
 		Util.setEnabled($bossTimer, true)
-
-## controls special effects
-func _on_better_lerp_position_over_time_node_done(index: int) -> void:
-	pass

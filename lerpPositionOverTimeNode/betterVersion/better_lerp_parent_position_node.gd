@@ -27,11 +27,15 @@ func _physics_process(delta: float) -> void:
 func setPositionToLerp(index:int):
 	positionIndex = index
 	$moveTimer.start(moveTimeArr[index % moveTimeArr.size()])
+	if index >= 1:
+		beginPosition = positionArr[index - 1]
+	else:
+		beginPosition = get_parent().global_position
+	
 	targetPosition = positionArr[index]
-	beginPosition = get_parent().position
 
 func advancePosition():
-	if positionIndex >= positionArr.size() - 1 || positionIndex <= 0:
+	if positionIndex + 1 >= positionArr.size():
 		print(self, "reached end of positionArr")
 		return
 	

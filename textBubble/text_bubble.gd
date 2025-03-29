@@ -63,6 +63,10 @@ func addSound():
 
 func startSpeech(text:String):
 	$text.text = ""
+	# prevents weird pause
+	timeSinceText = 0.0
+	timeSinceSound = 0.0
+	
 	textBuffer = text
 
 func endSpeech():

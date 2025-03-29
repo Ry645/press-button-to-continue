@@ -71,6 +71,8 @@ func onSetPeaceMode(mode:bool):
 	
 	if mode:
 		buttonPressesInPeaceMode = 0
+	else:
+		SoundFX.playAudioPlayer(12)
 
 
 func _on_peace_mode_button_timer_timeout() -> void:

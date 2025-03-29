@@ -6,6 +6,8 @@ array of speech structs, timer, button shield sprite and logic, projectiles, spa
 boss timer, button shake, boss regen, stop attacks at full health
 
 movement:
+    onready, 
+    
     2 text boxes, then come in with steps controlled by signals and timer 
     
     use lerp position over time node

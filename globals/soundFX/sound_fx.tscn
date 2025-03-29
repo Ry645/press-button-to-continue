@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://i6ih6difrjd3"]
+[gd_scene load_steps=26 format=3 uid="uid://i6ih6difrjd3"]
 
 [ext_resource type="Script" uid="uid://sxc83lepq62u" path="res://globals/soundFX/sound_fx.gd" id="1_qav0d"]
 [ext_resource type="PackedScene" uid="uid://b7fgu6ndumhb8" path="res://soundLayerNode/sound_layer_node.tscn" id="2_hyyev"]
@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://dgbkglo8kh3s1" path="res://assets/audio/sfxr/shopCharge.wav" id="22_6fnyr"]
 [ext_resource type="AudioStream" uid="uid://e7df8tb4jj18" path="res://assets/audio/sfxr/talk.wav" id="23_1er6n"]
 [ext_resource type="AudioStream" uid="uid://b5ykiivesnvjf" path="res://assets/audio/sfxr/buttonHit.wav" id="24_g1van"]
+[ext_resource type="AudioStream" uid="uid://t5pps35xvyj8" path="res://assets/audio/sfxr/peaceModeOff.wav" id="25_1h6y4"]
 
 [node name="soundFX" type="Node"]
 script = ExtResource("1_qav0d")
@@ -134,4 +135,8 @@ volume_db = -18.0
 stream = ExtResource("24_g1van")
 volume_db = -5.0
 
-[node name="sound_12" type="AudioStreamPlayer" parent="."]
+[node name="peaceModeOff_12" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_1h6y4")
+volume_db = -5.0
+
+[node name="sound_13" type="AudioStreamPlayer" parent="."]

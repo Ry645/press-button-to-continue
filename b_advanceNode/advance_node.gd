@@ -12,7 +12,8 @@ func advance():
 	setIndex(index + 1)
 
 func setIndex(i:int):
-	if index >= maxIndex - 1 || index <= minIndex:
+	if i > maxIndex - 1 || i < minIndex:
+		print(self, "no")
 		return
 	
 	index = i

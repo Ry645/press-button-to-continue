@@ -31,7 +31,7 @@ animations = [{
 }]
 
 [sub_resource type="Curve" id="Curve_7djkr"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 4.10046, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="defaultBoss" type="Node2D" groups=["hasSpaceAction"]]
@@ -63,16 +63,14 @@ offset_bottom = -266.0
 one_shot = true
 
 [node name="ballSpawnTimer" type="Timer" parent="."]
-autostart = true
 
 [node name="betterLerpPositionOverTimeNode" parent="." instance=ExtResource("7_7djkr")]
+moveTimeArr = Array[float]([2.0])
+positionArr = Array[Vector2]([Vector2(2100, 300), Vector2(1500, 300), Vector2(960, 300)])
 moveCurve = SubResource("Curve_7djkr")
-
-[node name="timer" type="Timer" parent="betterLerpPositionOverTimeNode"]
 
 [connection signal="updated" from="patienceBar/patience" to="." method="_on_patience_updated"]
 [connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]
 [connection signal="timeout" from="ballSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]
-[connection signal="done" from="betterLerpPositionOverTimeNode" to="." method="_on_better_lerp_position_over_time_node_done"]
 
 [editable path="patienceBar"]

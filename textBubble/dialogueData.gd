@@ -20,7 +20,7 @@ static func characterToDialogueGet(key:StringName) -> Array:
 
 static func startUp():
 	convertToUsableArray(orangeGirlDialogue)
-	
+	characterToDialogue.clear()
 	characterToDialogue.get_or_add(keys[0], orangeGirlDialogue)
 
 static func convertToUsableArray(array:Array):
@@ -69,10 +69,18 @@ static var keys:Array[StringName] = [
 ## speech struct means regular speech
 ## float means disabling the speech bubble and waiting the float time to progress
 static var orangeGirlDialogue:Array = [
-	"Willow?",
+	2.0, # 0
+	SpeechStruct.new("Willow?", Vector2(40.0, 20.0), false, 0.0, true),
 	2.0,
-	"Are you there?",
+	SpeechStruct.new("Are you there?", Vector2(40.0, 20.0), false, 0.0, true),
+	1.0,
+	2.0, # 5
 	2.0,
+	2.0, # 7
+	2.0,
+	"Um...",
+	1.0,
+	1.0, # 11
 	"Hi, I know you’ve been busy working, but,",
 	"It’s been a little... while since you left your room.",
 	"I’m worried for you, you know?",
