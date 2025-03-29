@@ -44,7 +44,8 @@ func tryHover(args:Array = []):
 	storedBallAreas = allBallAreas
 
 func tryInteract(_args:Array = []):
-	if peaceMode:
+	#HACK
+	if peaceMode && get_tree().get_nodes_in_group("boss")[0].bossStart:
 		buttonPressesInPeaceMode += 1
 		$peaceModeButtonTimer.start()
 		if buttonPressesInPeaceMode >= 10:

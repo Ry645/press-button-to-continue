@@ -9,6 +9,7 @@ var dialogueIndex:int = 0
 var dialogueArray:Array
 var peaceMode:bool = false
 var fightState:int = 0
+var bossStart:bool = false
 
 var ballVolleyScene
 @export var volleySpawnTime:float = 5.0
@@ -41,21 +42,24 @@ func inputProcess():
 		setDialogue(debugDialogueIndex)
 
 func advanceDialogue():
+	print(dialogueIndex)
+	
 	dialogueIndex += 1
-	setDialogue(dialogueIndex)
+	var advanced = setDialogue(dialogueIndex)
+	if !advanced:
+		dialogueIndex -= 1
 
-func setDialogue(index:int):
+func setDialogue(index:int) -> bool:
 	dialogueIndex = index
 	
 	if dialogueIndex > dialogueArray.size() - 1:
-		dialogueIndex = dialogueArray.size() - 1
 		$textBubble.setBubbleEnabled(false)
 		dialogueDone()
-		return
+		return false
 	
 	# wait for timer end
 	if !$dialogueWait.is_stopped():
-		return
+		return false
 	
 	var element = dialogueArray[dialogueIndex]
 	
@@ -68,6 +72,8 @@ func setDialogue(index:int):
 	
 	#important
 	_specialEffects()
+	
+	return true
 
 ## special effects 
 func _specialEffects():
@@ -96,6 +102,7 @@ func regularSpecialEffects():
 			#early start
 			$ballSpawnTimer.start(0.0)
 			$peaceTimer.start()
+			bossStart = true
 			GameGlobal.setPeaceMode.emit(false)
 
 func timerEndFX():
@@ -190,4 +197,9 @@ func _on_peace_timer_timeout() -> void:
 
 func onAlterPatience(alter:float):
 	if alter < 0.0 && !peaceMode:
+		$peaceTimer.stop()
+
+
+func _on_patience_reached_max() -> void:
+	if $peaceTimer.is_stopped() && !peaceMode:
 		$peaceTimer.start()
