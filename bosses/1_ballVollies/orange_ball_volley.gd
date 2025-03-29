@@ -20,7 +20,10 @@ func launchBall():
 			queue_free()
 		return
 	
-	var ball = balls[randi_range(0, balls.size() - 1)]
+	var ball = balls[0]
+	var newBall = ball.duplicate()
+	balls.append(newBall)
+	add_child(newBall)
 	# FIXED bug where freed ball
 	if ball == null:
 		return

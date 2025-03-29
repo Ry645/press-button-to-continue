@@ -37,6 +37,7 @@ point_count = 2
 [node name="defaultBoss" type="Node2D" groups=["hasSpaceAction"]]
 script = ExtResource("1_x1ion")
 volleySpawnTime = 2.0
+oneVolley = true
 
 [node name="boilSprite" parent="." instance=ExtResource("1_fqe40")]
 scale = Vector2(3, 3)
@@ -66,6 +67,8 @@ timeInSeconds = 60.0
 one_shot = true
 
 [node name="ballSpawnTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
 
 [node name="betterLerpPositionOverTimeNode" parent="." instance=ExtResource("7_7djkr")]
 moveTimeArr = Array[float]([2.0])

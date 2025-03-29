@@ -12,6 +12,7 @@ var fightState:int = 0
 
 var ballVolleyScene
 @export var volleySpawnTime:float = 5.0
+@export var oneVolley:bool = false
 
 var volliesSincePatienceDecrease:int = 0
 var buttonPresses:int = 0
@@ -150,7 +151,8 @@ func _on_dialogue_wait_timeout() -> void:
 
 
 func _on_ball_spawn_timer_timeout() -> void:
-	$ballSpawnTimer.start(volleySpawnTime)
+	if !oneVolley:
+		$ballSpawnTimer.start(volleySpawnTime)
 	
 	if volliesSincePatienceDecrease >= 3:
 		GameGlobal.setPeaceMode.emit(true)
