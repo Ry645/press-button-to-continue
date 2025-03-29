@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 	if GameGlobal.debugMode:
 		$dpStat.reset(debugDp)
+	
+	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
 
 func _onUpdate(_currentVal, _minVal, _maxVal):
 	$label.text = "DP: " + str(int(_currentVal))
@@ -29,3 +31,6 @@ func setVisibleOnPage(page:int):
 	if page == revealOnPage:
 		visible = true
 		SoundFX.playAudioPlayer(0)
+
+func onSetPeaceMode(mode:bool):
+	Util.setEnabled(self, !mode)

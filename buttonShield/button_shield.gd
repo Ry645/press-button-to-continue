@@ -55,7 +55,7 @@ func tryInteract(_args:Array = []):
 		return
 	
 	if storedBallAreas.size() > 0:
-		SoundFX.playAudioPlayer(8)
+		SoundFX.playAudioPlayer(13)
 		activateEffect()
 	
 	for area in storedBallAreas:

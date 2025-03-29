@@ -3,6 +3,7 @@ extends VBoxContainer
 func _ready() -> void:
 	GameGlobal.connect("ballCaught", Callable(self, "incStat"))
 	GameGlobal.connect("ballLeftRing", Callable(self, "decStat"))
+	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
 
 func incStat(ball:Ball):
 	increaseDp(ball)
@@ -41,3 +42,6 @@ func increaseDp(ball:Ball):
 	var dpInc = ballStruct.baseDp * max(1.0, multiplier * ballStruct.multiplierInfluence)
 	
 	GameGlobal.alterDP(dpInc)
+
+func onSetPeaceMode(mode:bool):
+	Util.setEnabled(self, !mode)
