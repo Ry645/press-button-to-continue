@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=15 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dxo4xs08dsqxv" path="res://dpLabel/dp_label.tscn" id="4_7f0s1"]
 [ext_resource type="PackedScene" uid="uid://djjoxqe8xfh18" path="res://bookNodeAdvancer/book_node_advancer.tscn" id="4_gej3k"]
 [ext_resource type="PackedScene" uid="uid://784ntybhmilv" path="res://shopSpawner/shop_spawner.tscn" id="4_pd1tf"]
+[ext_resource type="PackedScene" uid="uid://c1t2aqfvxl1lf" path="res://balls/ballHandler/ball_handler.tscn" id="6_bijjc"]
 [ext_resource type="PackedScene" uid="uid://di6l27oqrkmn2" path="res://shopNode/shop_node.tscn" id="6_p7fha"]
 [ext_resource type="PackedScene" uid="uid://b158n2jtq3gb3" path="res://textBox/text_box.tscn" id="7_ixcuw"]
 [ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
@@ -31,6 +32,8 @@ position = Vector2(956, 788)
 
 [node name="bossPosition" type="Node2D" parent="." groups=["bossPosition"]]
 position = Vector2(960, 300)
+
+[node name="ballHandler" parent="." instance=ExtResource("6_bijjc")]
 
 [node name="bookNodeAdvancer" parent="." instance=ExtResource("4_gej3k")]
 

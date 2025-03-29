@@ -9,6 +9,7 @@ var shopNodeRef:ShopNode
 var dpLabelRef:DpLabel
 var buttonRef:TheButton
 var combatEnabled:bool = false
+var bossesDefeated:Array[StringName]
 
 var rng = RandomNumberGenerator.new()
 
@@ -35,7 +36,7 @@ signal bossDefeated(bossAtFullPatience:bool)
 
 signal setPeaceMode(mode:bool)
 ## 0 = try again, 1 = bad, 2 = good
-signal fightEnd(state:bool)
+signal fightEnd(state:int)
 
 func _ready() -> void:
 	initClasses()
@@ -124,3 +125,9 @@ func alterDP(amount:float):
 
 func _on_set_combat_enabled(enabled:bool) -> void:
 	combatEnabled = enabled
+
+## 1 = timer, 2 = bad, 3 = good
+func _on_fight_end(state: int) -> void:
+	# adds boss if defeated
+	if state == 2:
+		bossesDefeated.append(get_tree().get_nodes_in_group("boss")[0].dialogueCharacter) 

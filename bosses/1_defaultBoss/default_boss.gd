@@ -14,7 +14,6 @@ var ballVolleyScene
 @export var volleySpawnTime:float = 5.0
 @export var oneVolley:bool = false
 
-var volliesSincePatienceDecrease:int = 0
 var buttonPresses:int = 0
 
 func _ready() -> void:
@@ -25,6 +24,7 @@ func _ready() -> void:
 	
 	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
 	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
+	GameGlobal.alterPatience.connect(Callable(self, "onAlterPatience"))
 	
 	# disables ball ring and balls and enables button shield
 	GameGlobal.setCombatEnabled.emit(true)
@@ -94,7 +94,8 @@ func regularSpecialEffects():
 			$textBubble.setBubbleFlipped(false)
 		11:
 			#early start
-			$ballSpawnTimer.start(2.0)
+			$ballSpawnTimer.start(0.0)
+			$peaceTimer.start()
 			GameGlobal.setPeaceMode.emit(false)
 
 func timerEndFX():
@@ -154,29 +155,19 @@ func _on_ball_spawn_timer_timeout() -> void:
 	if !oneVolley:
 		$ballSpawnTimer.start(volleySpawnTime)
 	
-	if volliesSincePatienceDecrease >= 3:
-		GameGlobal.setPeaceMode.emit(true)
-		return
-	
-	# only stop at full health
-	if $patienceBar/patience.currentVal >= $patienceBar/patience.maxVal:
-		volliesSincePatienceDecrease += 1
-	
 	_spawnBallVolley()
-
-
-func _on_patience_updated(currentVal: Variant, minVal: Variant, maxVal: Variant) -> void:
-	if currentVal < 0:
-		volliesSincePatienceDecrease = 0
 
 func onSetPeaceMode(mode:bool):
 	peaceMode = mode
 	
 	if mode:
+		for node in get_tree().get_nodes_in_group("ballVolley"):
+			node.queue_free()
 		Util.setEnabled($patienceBar, false)
 		Util.setEnabled($bossTimer, false)
 	else:
-		volliesSincePatienceDecrease = 0
+		$peaceTimer.start()
+		$ballSpawnTimer.start()
 		Util.setEnabled($patienceBar, true)
 		Util.setEnabled($bossTimer, true)
 
@@ -192,3 +183,11 @@ func _on_patience_reached_zero() -> void:
 func onSetCombatEnabled(enabled:bool):
 	if !enabled:
 		queue_free()
+
+
+func _on_peace_timer_timeout() -> void:
+	GameGlobal.setPeaceMode.emit(true)
+
+func onAlterPatience(alter:float):
+	if alter < 0.0 && !peaceMode:
+		$peaceTimer.start()
