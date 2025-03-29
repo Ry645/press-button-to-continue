@@ -69,8 +69,12 @@ moveTimeArr = Array[float]([2.0])
 positionArr = Array[Vector2]([Vector2(2100, 300), Vector2(1500, 300), Vector2(960, 300)])
 moveCurve = SubResource("Curve_7djkr")
 
+[connection signal="reachedZero" from="patienceBar/patience" to="." method="_on_patience_reached_zero"]
 [connection signal="updated" from="patienceBar/patience" to="." method="_on_patience_updated"]
+[connection signal="timeout" from="bossTimer/timerLabel/timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="dialogueWait" to="." method="_on_dialogue_wait_timeout"]
 [connection signal="timeout" from="ballSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]
 
 [editable path="patienceBar"]
+[editable path="bossTimer"]
+[editable path="bossTimer/timerLabel"]

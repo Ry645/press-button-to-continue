@@ -94,6 +94,7 @@ static var orangeGirlDialogue:Array = [
 	"...",
 	"Alright.",
 	"...",
+	"die",
 ]
 
 

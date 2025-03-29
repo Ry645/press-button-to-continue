@@ -65,6 +65,10 @@ func tryInteract(_args:Array = []):
 ## opposite of ball ring
 func onSetCombatEnabled(combatEnabled:bool):
 	Util.setEnabled(self, combatEnabled)
+	if combatEnabled:
+		pass
+	else:
+		storedBallAreas.clear()
 
 func onSetPeaceMode(mode:bool):
 	peaceMode = mode

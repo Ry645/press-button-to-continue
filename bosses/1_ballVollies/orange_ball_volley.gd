@@ -5,6 +5,8 @@ var balls:Array[Ball]
 var ballSetSpeeds = 1600.0
 
 func _ready() -> void:
+	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
+	
 	for child in get_children():
 		if child is Ball:
 			balls.append(child)
@@ -40,3 +42,7 @@ func _on_start_timer_timeout() -> void:
 
 func _on_launch_timer_timeout() -> void:
 	launchBall()
+
+func onSetCombatEnabled(enabled:bool):
+	if !enabled:
+		queue_free()

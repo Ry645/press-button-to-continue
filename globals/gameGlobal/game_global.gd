@@ -34,6 +34,8 @@ signal alterPatience(amount:float)
 signal bossDefeated(bossAtFullPatience:bool)
 
 signal setPeaceMode(mode:bool)
+## 0 = try again, 1 = bad, 2 = good
+signal fightEnd(state:bool)
 
 func _ready() -> void:
 	initClasses()
