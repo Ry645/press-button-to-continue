@@ -15,6 +15,7 @@ func _ready() -> void:
 	for bossDefeated in GameGlobal.bossesDefeated:
 		if BallData.personToBallColor.get(bossDefeated) == BallData.ballDisplayNameToBallColor.get(itemData.displayName):
 			textToAdd += " X"
+			break
 	
 	$vBoxContainer_2/panel/itemNameLabel.text = itemData.displayName + textToAdd
 	$vBoxContainer_2/panel/priceLabel.text = str(int(itemData.baseCost)) + " DP"

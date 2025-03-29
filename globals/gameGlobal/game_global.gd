@@ -32,7 +32,6 @@ signal ballLeftRing(ball:Ball)
 
 signal setCombatEnabled(enabled:bool)
 signal alterPatience(amount:float)
-signal bossDefeated(bossAtFullPatience:bool)
 
 signal setPeaceMode(mode:bool)
 ## 0 = try again, 1 = bad, 2 = good

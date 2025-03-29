@@ -16,7 +16,7 @@ func _onUpdate(_currentVal, _minVal, _maxVal):
 	$transform/fill.set_instance_shader_parameter("progress", $patience.currentVal / $patience.maxVal)
 
 func _onZero():
-	GameGlobal.bossDefeated.emit(false)
+	pass
 
 func resetAnimation(node:AnimatedSprite2D):
 	node.stop()

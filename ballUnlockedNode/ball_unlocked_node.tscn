@@ -1,0 +1,172 @@
+[gd_scene load_steps=19 format=3 uid="uid://b7p21hqeh7yxr"]
+
+[ext_resource type="Script" uid="uid://c2sxex6lu3aek" path="res://ballUnlockedNode/ball_unlocked_node.gd" id="1_ba6gi"]
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_pc2vk"]
+[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="3_0n50n"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="4_mbmun"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sdh0"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(0, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnytu"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(128, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox3fb"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(256, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7rv0"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(384, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s74aa"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(256, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04l5n"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(384, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rub6r"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(512, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwct5"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(640, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lliyl"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(768, 1152, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twb2q"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(896, 1152, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mqgeo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sdh0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnytu")
+}],
+"loop": true,
+"name": &"blueMom",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox3fb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7rv0")
+}],
+"loop": true,
+"name": &"grayGrandma",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s74aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04l5n")
+}],
+"loop": true,
+"name": &"greenGuy",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rub6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwct5")
+}],
+"loop": true,
+"name": &"orangeGirl",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lliyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twb2q")
+}],
+"loop": true,
+"name": &"redGuy",
+"speed": 18.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kym5s"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(512, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycrbp"]
+atlas = ExtResource("4_mbmun")
+region = Rect2(640, 1280, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ck2ir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kym5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycrbp")
+}],
+"loop": true,
+"name": &"xMark",
+"speed": 18.0
+}]
+
+[node name="ballUnlockedNode" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_pc2vk")
+script = ExtResource("1_ba6gi")
+
+[node name="panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 688.0
+offset_bottom = 1016.0
+
+[node name="label" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 234.0
+offset_right = 608.0
+offset_bottom = 767.0
+text = "Unlock:
+ORANGE BALL X
+
+
+
+Its multiplier
+now increases
+TWICE AS FAST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="control" type="Control" parent="panel"]
+anchors_preset = 0
+offset_left = 349.0
+offset_top = 466.0
+offset_right = 349.0
+offset_bottom = 466.0
+scale = Vector2(2, 2)
+
+[node name="ball" parent="panel/control" instance=ExtResource("3_0n50n")]
+sprite_frames = SubResource("SpriteFrames_mqgeo")
+animation = &"redGuy"
+autoplay = "orangeGirl"
+
+[node name="x" parent="panel/control" instance=ExtResource("3_0n50n")]
+sprite_frames = SubResource("SpriteFrames_ck2ir")
+animation = &"xMark"
+autoplay = "xMark"

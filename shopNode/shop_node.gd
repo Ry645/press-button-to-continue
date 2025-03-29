@@ -47,3 +47,6 @@ func setEnabled(enabled:bool):
 func _on_move_timer_timeout() -> void:
 	if GameGlobal.combatEnabled:
 		setEnabled(false)
+	
+	if !shopOpen:
+		$ballUnlockedNode.visible = false
