@@ -1,8 +1,32 @@
-[gd_scene load_steps=6 format=3 uid="uid://vamqatmtw2fa"]
+[gd_scene load_steps=11 format=3 uid="uid://vamqatmtw2fa"]
 
 [ext_resource type="Script" uid="uid://ys1svwievn5o" path="res://balls/defaultBall/default_ball.gd" id="1_tka5o"]
 [ext_resource type="SpriteFrames" uid="uid://bfitrauk6f47k" path="res://balls/defaultBall/blackBallFrames.tres" id="2_hy0pg"]
 [ext_resource type="PackedScene" uid="uid://cgx70pf3aoyoq" path="res://interactableArea/interactable_area.tscn" id="3_hy0pg"]
+[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="3_r248m"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="4_gq0u1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry5bv"]
+atlas = ExtResource("4_gq0u1")
+region = Rect2(512, 1280, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcdd4"]
+atlas = ExtResource("4_gq0u1")
+region = Rect2(640, 1280, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q67xh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry5bv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcdd4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hy0pg"]
 radius = 27.4591
@@ -10,13 +34,17 @@ radius = 27.4591
 [sub_resource type="CircleShape2D" id="CircleShape2D_62clj"]
 radius = 40.0
 
-[node name="defaultBall" type="Node2D"]
+[node name="defaultBall" type="Node2D" groups=["ball"]]
 script = ExtResource("1_tka5o")
 
 [node name="animatedSprite2d" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("2_hy0pg")
 autoplay = "default"
 frame_progress = 0.0999901
+
+[node name="xMark" parent="animatedSprite2d" instance=ExtResource("3_r248m")]
+visible = false
+sprite_frames = SubResource("SpriteFrames_q67xh")
 
 [node name="bounceArea" type="Area2D" parent="."]
 collision_layer = 0

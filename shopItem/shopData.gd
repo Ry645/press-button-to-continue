@@ -15,7 +15,6 @@ static var shopItemData:Dictionary[StringName, ItemStruct] = {
 	
 }
 
-
 # each array should have the same length as shopItemData.keys().size()
 static var itemWeights:Dictionary[int, PackedFloat32Array] = {
 	0 : PackedFloat32Array([3, 1, 0, 0, 0])

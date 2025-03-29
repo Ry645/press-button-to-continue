@@ -8,6 +8,22 @@ static var colorToStruct:Dictionary[StringName, BallStruct] = {
 	"orange" : BallStruct.new(20.0, 5.0),
 }
 
+static var personToBallColor:Dictionary[StringName, StringName] = {
+	"orangeGirl" : "orange",
+	"greenGuy" : "green",
+	"redGuy" : "red",
+	"blueMom" : "blue",
+	"grayGrandma" : "gray",
+}
+
+static var ballDisplayNameToBallColor:Dictionary[StringName, StringName] = {
+	"ORANGE BALL" : "orange",
+	"GREEN BALL" : "green",
+	"RED BALL" : "red",
+	"BLUE BALL" : "blue",
+	"GRAY BALL" : "gray",
+}
+
 static func colorToStructGet(key:StringName) -> BallStruct:
 	return colorToStruct.get(key).duplicate()
 

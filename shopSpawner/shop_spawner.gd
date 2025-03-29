@@ -11,8 +11,15 @@ func spawnItem(item):
 		var y:float = randf_range(screenBounds.position.y, screenBounds.end.y)
 		item.global_position = Vector2(x, y)
 		if item.friendly:
+			# acitvate x
+			for bossStr in GameGlobal.bossesDefeated:
+				if BallData.personToBallColor.get(bossStr) == item.ballColor:
+					item.activateX()
+					break
+			
 			get_tree().get_nodes_in_group("ballHandler")[0].add_child(item)
 		else:
+			item.activateX()
 			get_tree().current_scene.add_child(item)
 	
 	if item is Boss:

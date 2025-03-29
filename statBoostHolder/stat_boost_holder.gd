@@ -40,7 +40,8 @@ func increaseDp(ball:Ball):
 	
 	var multiplier:float = matchColor(ball.ballColor).statNodeRef.currentVal
 	var dpInc = ballStruct.baseDp * max(1.0, multiplier * ballStruct.multiplierInfluence)
-	
+	if ball.xIsActive():
+		dpInc *= 2.0
 	GameGlobal.alterDP(dpInc)
 
 func onSetPeaceMode(mode:bool):

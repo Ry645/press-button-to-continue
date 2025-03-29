@@ -12,7 +12,7 @@ var boughtItems:Array[ShopData.ItemStruct]
 
 # for debug only
 var debugTestItems:Array[StringName] = [
-	"orangeGirl", "greenGuy", "redGuy", "blueMom", "grayGrandma"
+	"orangeGirl", "greenGuy", "redGuy", "blueMom", "grayGrandma", "orangeBall"
 ]
 var debugTestItemsIndex:int = 0
 

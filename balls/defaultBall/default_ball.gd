@@ -49,6 +49,12 @@ func randomizeVelocity():
 	var randomUnitVector:Vector2 = Vector2.UP.rotated(randf_range(0, TAU)).normalized()
 	velocity = randomUnitVector * speed
 
+func activateX():
+	$animatedSprite2d/xMark.visible = true
+
+func xIsActive():
+	return $animatedSprite2d/xMark.visible
+
 static func startBallToCenterPoint(ball:Ball, centerPoint:Vector2):
 	var directionToPoint:Vector2 = (centerPoint - ball.global_position).normalized()
 	ball.velocity = directionToPoint * ball.speed

@@ -11,12 +11,21 @@ func withData(data_:ShopData.ItemStruct) -> ShopItem:
 func _ready() -> void:
 	if itemData == null:
 		return
+	var textToAdd = ""
+	for bossDefeated in GameGlobal.bossesDefeated:
+		if BallData.personToBallColor.get(bossDefeated) == BallData.ballDisplayNameToBallColor.get(itemData.displayName):
+			textToAdd += " X"
 	
-	$vBoxContainer_2/panel/itemNameLabel.text = itemData.displayName
+	$vBoxContainer_2/panel/itemNameLabel.text = itemData.displayName + textToAdd
 	$vBoxContainer_2/panel/priceLabel.text = str(int(itemData.baseCost)) + " DP"
 	
 	var scene:PackedScene = load(itemData.spritePath)
-	$vBoxContainer/panelContainer/itemTransform.add_child(scene.instantiate())
+	var sprite = scene.instantiate()
+	$vBoxContainer/panelContainer/itemTransform.add_child(sprite)
+	
+	if textToAdd != "":
+		sprite.add_child(load("res://shopItemSprites/x.tscn").instantiate())
+	
 
 func setChargeAmount(orderInLine:int):
 	chargeAmount = orderInLine + 1

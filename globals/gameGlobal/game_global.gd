@@ -130,4 +130,8 @@ func _on_set_combat_enabled(enabled:bool) -> void:
 func _on_fight_end(state: int) -> void:
 	# adds boss if defeated
 	if state == 2:
-		bossesDefeated.append(get_tree().get_nodes_in_group("boss")[0].dialogueCharacter) 
+		var boss:Boss = get_tree().get_nodes_in_group("boss")[0]
+		bossesDefeated.append(boss.dialogueCharacter)
+		for ball:Ball in get_tree().get_nodes_in_group("ball"):
+			if BallData.personToBallColor.get(boss.dialogueCharacter) == ball.ballColor:
+				ball.activateX()
