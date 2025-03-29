@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqw5xugyovh5f" path="res://bosses/1_ballVollies/orange_ball_volley.gd" id="1_dwvs2"]
 [ext_resource type="PackedScene" uid="uid://ctwavr8ti6ars" path="res://balls/orangeBall/orange_ball.tscn" id="2_wobob"]
 
-[node name="orangeBallVolley" type="Node2D"]
+[node name="orangeBallVolley" type="Node2D" groups=["ballVolley"]]
 script = ExtResource("1_dwvs2")
 
 [node name="orangeBall" parent="." instance=ExtResource("2_wobob")]

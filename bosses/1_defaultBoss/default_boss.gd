@@ -8,6 +8,7 @@ var dialogueIndex:int = 0
 @export var dialogueCharacter:StringName = "orangeGirl"
 var dialogueArray:Array
 var peaceMode:bool = false
+var fightState:int = 0
 
 var ballVolleyScene
 @export var volleySpawnTime:float = 5.0
@@ -15,14 +16,11 @@ var ballVolleyScene
 var volliesSincePatienceDecrease:int = 0
 var buttonPresses:int = 0
 
-@export var endingDialogueText:String = "die"
-
-#@export var times:Array[float]
-
 func _ready() -> void:
 	dialogueArray = DialogueData.characterToDialogueGet(dialogueCharacter)
 	ballVolleyScene = load(BossData.bossToBallVolleyPathGet(dialogueCharacter))
 	setDialogue(dialogueIndex)
+	
 	
 	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
 	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
@@ -48,8 +46,10 @@ func advanceDialogue():
 func setDialogue(index:int):
 	dialogueIndex = index
 	
-	if dialogueIndex >= dialogueArray.size() - 1:
+	if dialogueIndex > dialogueArray.size() - 1:
+		dialogueIndex = dialogueArray.size() - 1
 		$textBubble.setBubbleEnabled(false)
+		dialogueDone()
 		return
 	
 	# wait for timer end
@@ -70,6 +70,17 @@ func setDialogue(index:int):
 
 ## special effects 
 func _specialEffects():
+	match fightState:
+		0:
+			regularSpecialEffects()
+		1:
+			timerEndFX()
+		2:
+			defeatFX()
+		3:
+			peaceEndFX()
+
+func regularSpecialEffects():
 	match dialogueIndex:
 		0:
 			$textBubble.position = Vector2(-797.0, -247.0)
@@ -84,9 +95,15 @@ func _specialEffects():
 			#early start
 			$ballSpawnTimer.start(2.0)
 			GameGlobal.setPeaceMode.emit(false)
-	
-	if dialogueArray[dialogueIndex] is String && dialogueArray[dialogueIndex] == endingDialogueText && peaceMode:
-		endFight(2)
+
+func timerEndFX():
+	pass
+
+func defeatFX():
+	pass
+
+func peaceEndFX():
+	pass
 
 func spacePressed():
 	advanceDialogue()
@@ -96,26 +113,37 @@ func spaceReleased():
 
 func _spawnBallVolley():
 	var volley:BallVolley = ballVolleyScene.instantiate()
-	#ball.friendly = false
-	#if ball.centerPoint:
-		#ball.centerPoint = GameGlobal.buttonRef.get_node("buttonShield").global_position
-	#
-	## change center variable for other inherited scripts
-	## this spawns the ball into the scene in a random position
-	
 	GameGlobal.shopSpawnItem.emit(volley)
 
-## 0 = try again, 1 = bad, 2 = good
+## 1 = try again, 2 = bad, 3 = good
 func endFight(state:int):
-	#TODO have dialogue moment
+	fightState = state
+	$bossTimer/timerLabel.setTimerPaused(true)
+	$ballSpawnTimer.stop()
+	
+	for node in get_tree().get_nodes_in_group("ballVolley"):
+		node.queue_free()
+	
+	match state:
+		1:
+			dialogueArray = DialogueData.getTimerEndDialogue(dialogueCharacter)
+		2:
+			dialogueArray = DialogueData.getDefeatDialogue(dialogueCharacter)
+		3:
+			dialogueArray = DialogueData.getPeaceDialogue(dialogueCharacter)
+	
+	setDialogue(0)
+
+## usually ends something
+func dialogueDone():
+	if fightState == 0:
+		if peaceMode:
+			endFight(3)
+		return
 	
 	GameGlobal.setPeaceMode.emit(false)
 	GameGlobal.setCombatEnabled.emit(false)
-	GameGlobal.fightEnd.emit(state)
-
-#func checkEndFightPeaceMode():
-	#if peaceMode && dialogueIndex >= dialogueArray.size() - 1:
-		#endFight(2)
+	GameGlobal.fightEnd.emit(fightState)
 
 func _on_dialogue_wait_timeout() -> void:
 	advanceDialogue()
@@ -152,10 +180,12 @@ func onSetPeaceMode(mode:bool):
 
 
 func _on_timer_timeout() -> void:
-	endFight(0)
+	SoundFX.playAudioPlayer(15)
+	endFight(1)
 
 func _on_patience_reached_zero() -> void:
-	endFight(1)
+	SoundFX.playAudioPlayer(14)
+	endFight(2)
 
 func onSetCombatEnabled(enabled:bool):
 	if !enabled:

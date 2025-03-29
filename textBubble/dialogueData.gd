@@ -15,13 +15,32 @@ static var characterToDialogue:Dictionary[StringName, Array] = {}
 	#
 #}
 
+static var characterToTimerEndDialogue:Dictionary[StringName, Array]
+static var characterToDefeatDialogue:Dictionary[StringName, Array]
+static var characterToPeaceDialogue:Dictionary[StringName, Array]
+
 static func characterToDialogueGet(key:StringName) -> Array:
-	return characterToDialogue.get(key).duplicate()
+	return characterToDialogue.get(key)
+
+static func getDefeatDialogue(key:StringName) -> Array:
+	return characterToDefeatDialogue.get(key)
+
+static func getPeaceDialogue(key:StringName) -> Array:
+	return characterToPeaceDialogue.get(key)
+
+static func getTimerEndDialogue(key:StringName) -> Array:
+	return characterToTimerEndDialogue.get(key)
 
 static func startUp():
-	convertToUsableArray(orangeGirlDialogue)
-	characterToDialogue.clear()
-	characterToDialogue.get_or_add(keys[0], orangeGirlDialogue)
+	startUpDictionary(characterToDialogue, [orangeGirlDialogue, ])
+	startUpDictionary(characterToTimerEndDialogue, [orangeGirlTimerEndDialogue, ])
+	startUpDictionary(characterToDefeatDialogue, [orangeGirlDefeatDialogue, ])
+	startUpDictionary(characterToPeaceDialogue, [orangeGirlPeaceDialogue, ])
+
+static func startUpDictionary(dictionary:Dictionary, dialogueArgs:Array[Array]):
+	for i in range(dialogueArgs.size()):
+		convertToUsableArray(dialogueArgs[i])
+		dictionary.get_or_add(keys[i], dialogueArgs[i])
 
 static func convertToUsableArray(array:Array):
 	for i in range(array.size()):
@@ -75,9 +94,9 @@ static var orangeGirlDialogue:Array = [
 	SpeechStruct.new("Are you there?", Vector2(40.0, 20.0), false, 0.0, true),
 	1.0,
 	2.0, # 5
-	2.0,
+	1.0,
 	2.0, # 7
-	2.0,
+	1.0,
 	"Um...",
 	1.0,
 	1.0, # 11
@@ -89,19 +108,41 @@ static var orangeGirlDialogue:Array = [
 	"...",
 	"Never mind.",
 	"Is there anything I can do to help you?",
-	"You’re so focused on the computer; surely there’s something I can help with.",
+	"You’re so focused on the computer; surely you're struggling with something.",
 	"No?",
 	"...",
 	"Alright.",
 	"...",
-	"die",
 ]
 
+static var orangeGirlTimerEndDialogue:Array = [
+	1.0,
+	"Well, I have to go now.",
+	"Sorry if I bothered you.",
+	"I'll check up on you later, okay?",
+]
 
+static var orangeGirlDefeatDialogue:Array = [
+	2.0,
+	"...",
+	"Why?",
+	"Why do you do this to yourself?",
+	"...",
+	"I don't understand.",
+	"...",
+	"I just don't understand.",
+	"...",
+	"Alright, have it your way then.",
+	"If you want to be left alone, composing music,",
+	"I won't bother you anymore.",
+	"...",
+	"Just... don't do this to mom, okay?",
+	"Please.",
+]
 
-
-
-
+static var orangeGirlPeaceDialogue:Array = [
+	"wip"
+]
 
 
 

@@ -59,6 +59,9 @@ offset_bottom = 24.0
 offset_top = -266.0
 offset_bottom = -266.0
 
+[node name="timerLabel" parent="bossTimer" index="0"]
+timeInSeconds = 60.0
+
 [node name="dialogueWait" type="Timer" parent="."]
 one_shot = true
 
