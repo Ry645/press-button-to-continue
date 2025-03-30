@@ -1,4 +1,3 @@
-#BUG said wip twice
 extends Node2D
 class_name Boss
 
@@ -30,6 +29,7 @@ func _ready() -> void:
 	
 	# disables ball ring and balls and enables button shield
 	GameGlobal.setCombatEnabled.emit(true)
+	# start simple
 	GameGlobal.setPeaceMode.emit(true)
 
 func _process(delta: float) -> void:

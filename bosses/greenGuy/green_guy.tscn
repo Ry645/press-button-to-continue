@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://diru4d8pqsrbn"]
+
+[ext_resource type="PackedScene" uid="uid://cx7nx6r0yj3i1" path="res://bosses/1_defaultBoss/default_boss.tscn" id="1_uabug"]
+[ext_resource type="Script" uid="uid://lxikmwwcrih" path="res://bosses/greenGuy/green_guy.gd" id="2_l3xvf"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_j3cag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j313w"]
+atlas = ExtResource("3_j3cag")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1vwi"]
+atlas = ExtResource("3_j3cag")
+region = Rect2(128, 512, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q8o8t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j313w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1vwi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="greenGuy" instance=ExtResource("1_uabug")]
+script = ExtResource("2_l3xvf")
+dialogueCharacter = &"greenGuy"
+
+[node name="boilSprite" parent="." index="0"]
+position = Vector2(0, -11)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_q8o8t")
+frame_progress = 0.0
+
+[node name="patience" parent="patienceBar" index="0"]
+currentVal = 150.0
+maxVal = 150.0
+
+[editable path="patienceBar"]
+[editable path="bossTimer"]
+[editable path="bossTimer/timerLabel"]

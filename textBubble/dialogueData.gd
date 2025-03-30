@@ -32,10 +32,10 @@ static func getTimerEndDialogue(key:StringName) -> Array:
 	return characterToTimerEndDialogue.get(key)
 
 static func startUp():
-	startUpDictionary(characterToDialogue, [orangeGirlDialogue, ])
-	startUpDictionary(characterToTimerEndDialogue, [orangeGirlTimerEndDialogue, ])
-	startUpDictionary(characterToDefeatDialogue, [orangeGirlDefeatDialogue, ])
-	startUpDictionary(characterToPeaceDialogue, [orangeGirlPeaceDialogue, ])
+	startUpDictionary(characterToDialogue, [orangeGirlDialogue, greenGuyGeneralDialogue[0]])
+	startUpDictionary(characterToTimerEndDialogue, [orangeGirlTimerEndDialogue, greenGuyGeneralDialogue[1]])
+	startUpDictionary(characterToDefeatDialogue, [orangeGirlDefeatDialogue, greenGuyGeneralDialogue[2]])
+	startUpDictionary(characterToPeaceDialogue, [orangeGirlPeaceDialogue, greenGuyGeneralDialogue[3]])
 
 static func startUpDictionary(dictionary:Dictionary, dialogueArgs:Array[Array]):
 	for i in range(dialogueArgs.size()):
@@ -132,9 +132,16 @@ static var orangeGirlDefeatDialogue:Array = [
 	"...",
 	"I just don't understand.",
 	"...",
+	"Ahaha, it's funny...",
+	"You've always been in your own little world...",
+	"Your reality...", #AHAHAHAHAHAHA
+	"Thinking hard about your passions...",
+	"...",
+	"I didn't think it would get this bad...",
+	"...",
 	"Alright, have it your way then.",
-	"If you want to be left alone, composing music,",
-	"I won't bother you anymore.",
+	"If you want to be left alone...",
+	"I'll leave you be.",
 	"...",
 	"Just... don't do this to mom, okay?",
 	"Please.",
@@ -145,6 +152,28 @@ static var orangeGirlPeaceDialogue:Array = [
 ]
 
 
+## 0 = general
+## 1 = timer end
+## 2 = defeat
+## 3 = peace
+static var greenGuyGeneralDialogue:Array[Array] = [
+	[
+		"hiiiii willow!!!!!",
+		"it's sunny outside, i wanna play soccer"
+	],
+	
+	[
+		""
+	],
+	
+	[
+		""
+	],
+	
+	[
+		""
+	],
+]
 
 
 
