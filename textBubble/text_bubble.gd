@@ -10,10 +10,11 @@ var textBuffer:String = ""
 var timeSinceText:float = 0.0
 var timeSinceSound:float = 0.0
 
-var specialCharactersAndWaitTimes:Array[Array] = [
+@export var specialCharactersAndWaitTimes:Array[Array] = [
 	[".", 0.6],
 	[",", 0.2],
 	[";", 0.4],
+	["!", 0.6],
 ]
 
 signal textDone

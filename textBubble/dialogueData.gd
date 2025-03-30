@@ -168,6 +168,7 @@ static var orangeGirlPeaceDialogue:Array = [
 	"Ahahaha! Oh, stop blushing~!",
 	"You look exactly like her when I showed her your poem— [cut]",
 	"...",
+	"Oops.",
 	"Well, shoot, I guess... she knows now~",
 	"Ehehehe~!",
 	"In my defense, she asked about you~",

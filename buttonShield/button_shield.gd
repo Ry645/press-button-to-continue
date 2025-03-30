@@ -45,7 +45,11 @@ func tryHover(args:Array = []):
 
 func tryInteract(_args:Array = []):
 	#HACK
-	if peaceMode && get_tree().get_nodes_in_group("boss")[0].bossStart:
+	if get_tree().get_nodes_in_group("boss").size() == 0:
+		return
+	
+	var boss:Boss = get_tree().get_nodes_in_group("boss")[0]
+	if peaceMode && boss.bossStart && boss.fightState == 0:
 		buttonPressesInPeaceMode += 1
 		$peaceModeButtonTimer.start()
 		if buttonPressesInPeaceMode >= 10:
