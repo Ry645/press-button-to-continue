@@ -47,7 +47,7 @@ func advanceDialogue():
 	
 	dialogueIndex += 1
 	var advanced = setDialogue(dialogueIndex)
-	if !advanced:
+	if !advanced && dialogueIndex > 0:
 		dialogueIndex -= 1
 
 func setDialogue(index:int) -> bool:
