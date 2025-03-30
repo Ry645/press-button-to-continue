@@ -148,7 +148,32 @@ static var orangeGirlDefeatDialogue:Array = [
 ]
 
 static var orangeGirlPeaceDialogue:Array = [
-	"wip"
+	1.0,
+	"Oh?",
+	"You...?",
+	"Awwww! You want to go to Stubbflasks with my friends tomorrow?",
+	"Sure! They love you, you know. They always gush about how inquisitive you are!",
+	"...",
+	"And... there’s that girl you like~",
+	"...",
+	"Iris~~~",
+	"Oh, the look on your face!",
+	"You two look. So. Cute together!",
+	"Oh, stop it! I see how you act around her!",
+	"Hmmmm...",
+	"You know what? I’ll let you in on a little secret...",
+	"...",
+	"Actually...",
+	"No... that’s something for you to figure out tomorrow~",
+	"Ahahaha! Oh, stop blushing~!",
+	"You look exactly like her when I showed her your poem— [cut]",
+	"...",
+	"Well, shoot, I guess... she knows now~",
+	"Ehehehe~!",
+	"In my defense, she asked about you~",
+	"Can’t wait for tomorr— [cut]",
+	"Oh, that’s Mom, she needs help with lunch.",
+	"Goodbye, Willow!",
 ]
 
 
@@ -159,19 +184,70 @@ static var orangeGirlPeaceDialogue:Array = [
 static var greenGuyGeneralDialogue:Array[Array] = [
 	[
 		"hiiiii willow!!!!!",
-		"it's sunny outside, i wanna play soccer"
+		"it's sunny outside, i wanna play soccer with you!!",
+		"aiden keeps on winning~~~, it’s not fair!!",
+		"[prances in]",
+		"whaaaa???",
+		"[center of screen]",
+		"you’re still working???",
+		"huhhhhhh??? [fight start]",
+		"hehhhhhhhhhh???",
+		"bwhaaaaaaaaaaaaaaaaa???",
+		"it’s soooooo nice outside though~~~! you must be so cramped!",
+		"come on mann—! oh sorry [skip] [hit to button from this, no patience decrease from this though] [hmmmmm i wonder what this means]",
+		"come on!!!!!!! aiden has me like, 0 - 20 [increases by 10 each battle, String.format for this]!!!! you’re so good at soccer!!!!",
+		"i neeeeeeeeeed youuuuuuuuuuuuuuuuuu!!!!!!!!!",
+		"please??????",
+		"pleeeeeeeease????????????",
+		"pleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee [cut off here]",
+		"BWA—, oh sorry grandma!!!",
+		"wait that’s weird she usually doesn’t mind me being loud",
+		"ehhhhhhhhhhhh whateverrrrrrr...",
+		"...",
+		"you’re not budging?????? whyyyyyyyyy",
 	],
 	
 	[
-		""
+		"bruhhhhhhhhhhhhh",
+		"aiden’s yelling for me to come back",
+		"ughhhhhhhhhhhhhhhh",
+		"ill be back for you, just wait!",
+		"team jerry is blasting off agaaaaaaaaaaaaaaaaaaaain",
+		"ok bye",
 	],
 	
 	[
-		""
+		"...",
+		"ok fine whatever i’ll just keep losing",
+		"ughhhhhhhhhhhhhhhh",
+		"i love you but, lordy you can be so robot some times",
+		"okay i go now bye",
 	],
 	
 	[
-		""
+		"oh wait what’s that?",
+		"[pause]",
+		"ohhhhhhhhh you have a pollen allergy riiiiiiiight",
+		"lordy why hasn’t dad gotten- [skip]",
+		"oh",
+		"um",
+		"uh",
+		"yeah",
+		"well",
+		"mom’s getting used to that i guess",
+		".",
+		"uh",
+		".",
+		".",
+		".",
+		"WAIT YOU SAID YOU’D PLAY SOCCER WITH ME TOMORROW???????",
+		"YOOOOOOOOOOOOOOOO",
+		"THANK YOUUUUUUU",
+		"*hug*",
+		"oh aiden’s back",
+		"...",
+		"hehehehehehehehehehehehehehehehehehehehehehehehe",
+		"i’m gonna annoy him now bye",
 	],
 ]
 
