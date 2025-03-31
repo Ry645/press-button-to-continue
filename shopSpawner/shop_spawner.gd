@@ -4,6 +4,8 @@ var screenBounds:Rect2 = Rect2(0, 0, 1920, 1080)
 
 func _ready() -> void:
 	GameGlobal.connect("shopSpawnItem", Callable(self, "spawnItem"))
+	
+	GameGlobal.heIsComing.connect(Callable(self, "whenHeIsComing"))
 
 func spawnItem(item):
 	if item is Ball:
@@ -29,3 +31,8 @@ func spawnItem(item):
 	
 	if item is BallVolley:
 		get_tree().current_scene.add_child(item)
+
+func whenHeIsComing():
+	var thePos:Vector2 = get_tree().get_nodes_in_group("bossPosition")[0].global_position
+	var item = load("res://AVIUS_LASSUS/AVIUS_LASSUS.tscn").instantiate()
+	get_tree().current_scene.add_child(item)

@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3 uid="uid://dv42av40nypkx"]
+
+[ext_resource type="Script" uid="uid://o3yqkaxdjegi" path="res://AVIUS_LASSUS/AVIUS_LASSUS.gd" id="1_k0bcd"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_h1qno"]
+[ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="3_foetj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foetj"]
+atlas = ExtResource("2_h1qno")
+region = Rect2(192, 1048, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g2wv"]
+atlas = ExtResource("2_h1qno")
+region = Rect2(768, 384, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1wdn"]
+atlas = ExtResource("2_h1qno")
+region = Rect2(256, 384, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i73f0"]
+atlas = ExtResource("2_h1qno")
+region = Rect2(512, 384, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_foetj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g2wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1wdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i73f0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="AVIUS_LASSUS" type="Node2D"]
+script = ExtResource("1_k0bcd")
+
+[node name="background" type="TextureRect" parent="."]
+z_index = 2
+offset_left = -84.0
+offset_top = -63.0
+offset_right = 2010.0
+offset_bottom = 1168.0
+texture = SubResource("AtlasTexture_foetj")
+
+[node name="boilSprite" parent="." instance=ExtResource("3_foetj")]
+z_index = 2
+position = Vector2(960, 540)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_foetj")
