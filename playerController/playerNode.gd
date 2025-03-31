@@ -13,7 +13,7 @@ func inputProcess(delta: float):
 		GameGlobal.spaceReleased()
 	
 	if GameGlobal.debugMode && Input.is_action_just_pressed("ui_left"):
-		GameGlobal.heIsComing.emit()
+		GameGlobal.heIsComing.emit(true)
 
-func whenHeIsComing():
-	Util.setEnabled(self, false)
+func whenHeIsComing(yes:bool):
+	Util.setEnabled(self, !yes)

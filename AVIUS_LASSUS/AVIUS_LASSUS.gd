@@ -23,7 +23,7 @@ var elapsedTime:float = 0.0
 	40.112,
 ]
 var dialogue:Array
-var dialogueIndex:int = 15
+var dialogueIndex:int = 0
 var timeThreshold:float = 0.0
 
 var SPEAKING:bool = false
@@ -38,7 +38,7 @@ func _ready() -> void:
 	$node2d/textBubble/transform/animatedSprite2d.stop()
 	%textBubble.visible = false
 	dialogue = DialogueData.AVIUS_LASSUS_THAT_IS_MY_NAME
-	#await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	SoundFX.playAudioPlayer(16)
 	%textBubble.visible = true
 	SPEAKING = true
@@ -46,10 +46,6 @@ func _ready() -> void:
 # TODO change later to single words
 func _physics_process(delta: float) -> void:
 	$background.self_modulate.a = clampf((elapsedTime - 15.0) / 30.0, 0.0, 1.0)
-	#if elapsedTime >= 45.0:
-		#$background.self_modulate.a = 1.0
-	#if !$timer.is_stopped():
-		#return
 	
 	if !SPEAKING:
 		return
@@ -68,11 +64,6 @@ func _physics_process(delta: float) -> void:
 		timeSet = times[dialogueIndex]
 	
 	if elapsedTime > timeThreshold:
-		#$timer.start()
-		#SoundFX.getAudioPlayer(16).stream_paused = true
-		#await $timer.timeout
-		#SoundFX.getAudioPlayer(16).stream_paused = false
-		
 		if dialogueIndex >= dialogue.size():
 			dialogueIndex += 1
 			return
@@ -98,4 +89,13 @@ func addWork():
 	if $workTimer.wait_time < 0.01:
 		$workText.text += "WORK "
 	if $workTimer.wait_time < 0.001:
+		if !$node2d/boilSprite.is_playing():
+			$node2d/boilSprite.play()
 		$workText.text += "WORK "
+
+
+func _on_time_in_work_timeout() -> void:
+	GameGlobal.setCombatEnabled.emit(false)
+	GameGlobal.setPeaceMode.emit(false)
+	GameGlobal.heIsComing.emit(false)
+	queue_free()

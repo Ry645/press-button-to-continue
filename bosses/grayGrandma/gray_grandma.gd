@@ -53,6 +53,6 @@ func dialogueDone():
 
 func endGame():
 	if willDie:
-		GameGlobal.heIsComing.emit()
+		GameGlobal.heIsComing.emit(true)
 	else:
 		get_tree().change_scene_to_file("res://endings/good_ending.tscn")

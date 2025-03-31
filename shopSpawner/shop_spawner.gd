@@ -32,7 +32,10 @@ func spawnItem(item):
 	if item is BallVolley:
 		get_tree().current_scene.add_child(item)
 
-func whenHeIsComing():
+func whenHeIsComing(yes:bool):
+	if !yes:
+		return
+	
 	var thePos:Vector2 = get_tree().get_nodes_in_group("bossPosition")[0].global_position
 	var item = load("res://AVIUS_LASSUS/AVIUS_LASSUS.tscn").instantiate()
 	get_tree().current_scene.add_child(item)

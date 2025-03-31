@@ -121,7 +121,8 @@ func onAlterPatience(patience:float):
 		$transform/shakeParentNode.applyShake()
 		SoundFX.playAudioPlayer(11)
 
-func whenHeIsComing():
-	GameGlobal.setCombatEnabled.emit(true)
-	GameGlobal.setPeaceMode.emit(true)
-	Util.setEnabled(self, false)
+func whenHeIsComing(yes:bool):
+	if yes:
+		GameGlobal.setCombatEnabled.emit(true)
+		GameGlobal.setPeaceMode.emit(true)
+	Util.setEnabled(self, !yes)

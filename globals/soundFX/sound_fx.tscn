@@ -157,11 +157,11 @@ stream = ExtResource("28_otfmy")
 
 [node name="AVIUS_LASSUS_16" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("29_otfmy")
-volume_db = -7.0
+volume_db = -14.0
 
 [node name="WORK_17" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("30_7uqpc")
-volume_db = -7.0
+volume_db = -14.0
 max_polyphony = 10
 
 [node name="sound_18" type="AudioStreamPlayer" parent="."]

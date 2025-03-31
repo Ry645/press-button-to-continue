@@ -36,8 +36,11 @@ func setVisibleOnPage(page:int):
 func onSetPeaceMode(mode:bool):
 	Util.setEnabled(self, !mode)
 
-func whenHeIsComing():
-	Util.setEnabled(self, false)
-	# needed to fix bug
-	await get_tree().physics_frame
-	Util.setEnabled(self, false)
+func whenHeIsComing(yes:bool):
+	if yes:
+		Util.setEnabled(self, false)
+		# needed to fix bug
+		await get_tree().physics_frame
+		Util.setEnabled(self, false)
+	else:
+		Util.setEnabled(self, true)
