@@ -38,9 +38,13 @@ func specialEffects():
 		SoundFX.getLayerSoundNode(2).playSounds()
 	
 	if getPageName() == "shop_2":
-		canAdvance = false
-		await GameGlobal.shopOpened
-		canAdvance = true
+		waitForSignal(GameGlobal.shopOpened)
+
+func waitForSignal(sig):
+	canAdvance = false
+	await sig
+	canAdvance = true
+	advance()
 
 func getPageName(pageNum = -1) -> String:
 	if pageNum < 0:
