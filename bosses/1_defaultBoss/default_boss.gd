@@ -6,6 +6,7 @@ var spacePriority = 1
 # main controller of event progression
 var dialogueIndex:int = 0
 @export var dialogueCharacter:StringName = "orangeGirl"
+var willCutNextLineOff:bool = false
 var dialogueArray:Array
 var peaceMode:bool = false
 var fightState:int = 0
@@ -101,10 +102,7 @@ func regularSpecialEffects():
 			$textBubble.setBubbleFlipped(false)
 		11:
 			#early start
-			$ballSpawnTimer.start(0.0)
-			$peaceTimer.start()
-			bossStart = true
-			GameGlobal.setPeaceMode.emit(false)
+			startBoss()
 
 func timerEndFX():
 	pass
@@ -113,7 +111,11 @@ func defeatFX():
 	pass
 
 func peaceEndFX():
-	pass
+	match dialogueIndex:
+		18:
+			willCutNextLineOff = true
+		24:
+			willCutNextLineOff = true
 
 func spacePressed():
 	advanceDialogue()
@@ -124,6 +126,12 @@ func spaceReleased():
 func _spawnBallVolley():
 	var volley:BallVolley = ballVolleyScene.instantiate()
 	GameGlobal.shopSpawnItem.emit(volley)
+
+func startBoss():
+	$ballSpawnTimer.start(0.0)
+	$peaceTimer.start()
+	bossStart = true
+	GameGlobal.setPeaceMode.emit(false)
 
 ## 1 = try again, 2 = bad, 3 = good
 func endFight(state:int):
@@ -204,3 +212,9 @@ func onAlterPatience(alter:float):
 func _on_patience_reached_max() -> void:
 	if $peaceTimer.is_stopped() && !peaceMode:
 		$peaceTimer.start()
+
+
+func _on_text_bubble_text_done() -> void:
+	if willCutNextLineOff:
+		willCutNextLineOff = false
+		advanceDialogue()

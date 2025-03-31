@@ -10,7 +10,13 @@
 extends "res://bosses/1_defaultBoss/default_boss.gd"
 
 func regularSpecialEffects():
-	pass
+	match dialogueIndex:
+		5:
+			startBoss()
+		9:
+			willCutNextLineOff = true
+		14:
+			willCutNextLineOff = true
 
 func timerEndFX():
 	pass

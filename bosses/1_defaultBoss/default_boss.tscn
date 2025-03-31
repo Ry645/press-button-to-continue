@@ -79,6 +79,7 @@ moveTimeArr = Array[float]([2.0])
 positionArr = Array[Vector2]([Vector2(2100, 300), Vector2(1500, 300), Vector2(960, 300)])
 moveCurve = SubResource("Curve_7djkr")
 
+[connection signal="textDone" from="textBubble" to="." method="_on_text_bubble_text_done"]
 [connection signal="reachedMax" from="patienceBar/patience" to="." method="_on_patience_reached_max"]
 [connection signal="reachedZero" from="patienceBar/patience" to="." method="_on_patience_reached_zero"]
 [connection signal="timeout" from="bossTimer/timerLabel/timer" to="." method="_on_timer_timeout"]

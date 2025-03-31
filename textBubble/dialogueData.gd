@@ -166,14 +166,14 @@ static var orangeGirlPeaceDialogue:Array = [
 	"Actually...",
 	"No... that’s something for you to figure out tomorrow~",
 	"Ahahaha! Oh, stop blushing~!",
-	"You look exactly like her when I showed her your poem— [cut]",
+	"You look exactly like her when I showed her your poem—", # 18
 	"...",
 	"Oops.",
 	"Well, shoot, I guess... she knows now~",
 	"Ehehehe~!",
 	"In my defense, she asked about you~",
-	"Can’t wait for tomorr— [cut]",
-	"Oh, that’s Mom, she needs help with lunch.",
+	"Can’t wait for tomorr— ", # 24
+	"Oh, that’s Mom, she needs help with dinner.",
 	"Goodbye, Willow!",
 ]
 
@@ -187,20 +187,18 @@ static var greenGuyGeneralDialogue:Array[Array] = [
 		"hiiiii willow!!!!!",
 		"it's sunny outside, i wanna play soccer with you!!",
 		"aiden keeps on winning~~~, it’s not fair!!",
-		"[prances in]",
 		"whaaaa???",
-		"[center of screen]",
 		"you’re still working???",
-		"huhhhhhh??? [fight start]",
+		"huhhhhhh???", #5
 		"hehhhhhhhhhh???",
 		"bwhaaaaaaaaaaaaaaaaa???",
 		"it’s soooooo nice outside though~~~! you must be so cramped!",
-		"come on mann—! oh sorry [skip] [hit to button from this, no patience decrease from this though] [hmmmmm i wonder what this means]",
-		"come on!!!!!!! aiden has me like, 0 - 20 [increases by 10 each battle, String.format for this]!!!! you’re so good at soccer!!!!",
+		"come on mann—! oh sorry—", #9
+		"come on!!!!!!! aiden has me like, 0 - 20!!!! you’re so good at soccer!!!!",
 		"i neeeeeeeeeed youuuuuuuuuuuuuuuuuu!!!!!!!!!",
 		"please??????",
 		"pleeeeeeeease????????????",
-		"pleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee [cut off here]",
+		"pleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee—", #14
 		"BWA—, oh sorry grandma!!!",
 		"wait that’s weird she usually doesn’t mind me being loud",
 		"ehhhhhhhhhhhh whateverrrrrrr...",
@@ -227,7 +225,6 @@ static var greenGuyGeneralDialogue:Array[Array] = [
 	
 	[
 		"oh wait what’s that?",
-		"[pause]",
 		"ohhhhhhhhh you have a pollen allergy riiiiiiiight",
 		"lordy why hasn’t dad gotten- [skip]",
 		"oh",
