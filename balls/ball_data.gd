@@ -1,11 +1,11 @@
 class_name BallData
 
 static var colorToStruct:Dictionary[StringName, BallStruct] = {
-	"green" : BallStruct.new(1.0, 0.2),
-	"red" : BallStruct.new(5.0, 5.0),
-	"blue" : BallStruct.new(2.0, 10.0),
-	"gray" : BallStruct.new(10.0, 20.0),
-	"orange" : BallStruct.new(20.0, 15.0),
+	"green" : BallStruct.new(1.0, 5.0),
+	"red" : BallStruct.new(5.0, 20.0),
+	"blue" : BallStruct.new(2.0, 50.0),
+	"gray" : BallStruct.new(10.0, 60.0),
+	"orange" : BallStruct.new(20.0, 80.0),
 }
 
 static var personToBallColor:Dictionary[StringName, StringName] = {

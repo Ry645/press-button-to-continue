@@ -6,7 +6,6 @@
 [node name="gameGlobal" type="Node"]
 process_mode = 3
 script = ExtResource("1_mljr7")
-debugMode = true
 
 [node name="gameTimer" parent="." instance=ExtResource("2_4hvmj")]
 

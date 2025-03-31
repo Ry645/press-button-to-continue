@@ -75,6 +75,15 @@ theme_override_fonts/font = ExtResource("5_b1wdn")
 theme_override_font_sizes/font_size = 40
 autowrap_mode = 3
 
+[node name="background_2" type="TextureRect" parent="."]
+self_modulate = Color(0, 0, 0, 1)
+z_index = 2
+offset_left = -84.0
+offset_top = -63.0
+offset_right = 2010.0
+offset_bottom = 1168.0
+texture = SubResource("AtlasTexture_foetj")
+
 [node name="background" type="TextureRect" parent="."]
 self_modulate = Color(1, 1, 1, 0)
 z_index = 2

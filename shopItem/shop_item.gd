@@ -44,3 +44,4 @@ func editPrice():
 	itemData = itemData.duplicate()
 	if GameGlobal.shopNodeRef.queue:
 		itemData.baseCost *= ShopData.getPriceModifier(GameGlobal.shopNodeRef.queue.boughtItems.size())
+		itemData.baseCost /= 2

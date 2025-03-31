@@ -79,7 +79,7 @@ func buyItem(charge:int):
 		SoundFX.playLayerSoundNode(4)
 	
 	if charge == 5:
-		if get_parent().get_parent().endGame:
+		if get_parent().get_parent().endGame && !GameGlobal.debugMode:
 			get_tree().change_scene_to_file("res://endings/bad_ending.tscn")
 		
 		restockShop()

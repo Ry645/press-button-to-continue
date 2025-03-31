@@ -4,7 +4,7 @@ class_name DpLabel
 @export var visibleOnStart = true
 @export var revealOnPage = 1
 
-var debugDp:float = 5000000.0
+var debugDp:float = 5000000000.0
 
 func _ready() -> void:
 	super._ready()

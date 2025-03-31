@@ -43,7 +43,7 @@ func increaseDp(ball:Ball):
 	var dpInc = ballStruct.baseDp * max(1.0, multiplier * ballStruct.multiplierInfluence)
 	if ball.xIsActive():
 		dpInc *= 2.0
-	GameGlobal.alterDP(dpInc)
+	GameGlobal.alterDP(dpInc * 2)
 
 func onSetPeaceMode(mode:bool):
 	Util.setEnabled(self, !mode)

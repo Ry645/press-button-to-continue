@@ -43,8 +43,8 @@ signal heIsComing(yes:bool)
 func _ready() -> void:
 	initClasses()
 	
-	if !debugMode:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#if !debugMode:
+		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	shopNodeRef = get_tree().get_nodes_in_group("shop")[0]
 	dpLabelRef = get_tree().get_nodes_in_group("dpLabel")[0]
@@ -56,8 +56,8 @@ func _process(delta: float) -> void:
 		breakpoint
 	if Input.is_action_just_pressed("ui_text_backspace") && debugMode:
 		print(get_tree().get_nodes_in_group("hasSpaceAction"))
-	if Input.is_action_just_pressed("toggleDebugMode") && Engine.is_embedded_in_editor(): #WARNING could leak debug mode to player
-		debugMode = !debugMode
+	#if Input.is_action_just_pressed("toggleDebugMode") && Engine.is_embedded_in_editor(): #WARNING could leak debug mode to player
+		#debugMode = !debugMode
 
 func initClasses():
 	DialogueData.startUp()
