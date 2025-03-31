@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b1bj7ol3fohxo"]
+[gd_scene load_steps=14 format=3 uid="uid://b1bj7ol3fohxo"]
 
 [ext_resource type="PackedScene" uid="uid://5j3nm7sqx8gc" path="res://theButton/the_button.tscn" id="1_lw0h0"]
 [ext_resource type="PackedScene" uid="uid://urr05otnf30w" path="res://playerController/playerNode.tscn" id="1_n83hg"]
@@ -14,13 +14,13 @@
 [ext_resource type="PackedScene" uid="uid://ki6pmxe5dcoi" path="res://boundingBox/bounding_box.tscn" id="11_u6lcd"]
 [ext_resource type="PackedScene" uid="uid://bumqxy7mgvscx" path="res://statBoostHolder/stat_boost_holder.tscn" id="12_5nulm"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_v0l06"]
-font_size = 32
-
 [node name="mainLevel" type="Node2D"]
 
 [node name="theButton" parent="." instance=ExtResource("1_lw0h0")]
 position = Vector2(956, 788)
+
+[node name="ballRing" parent="theButton" index="4"]
+visible = false
 
 [node name="playerController" parent="." instance=ExtResource("1_n83hg")]
 
@@ -86,146 +86,13 @@ offset_bottom = 40.0
 [node name="dpExplain" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
 layout_mode = 0
-offset_left = 79.0
-offset_top = 123.0
-offset_right = 512.0
-offset_bottom = 321.0
+offset_left = 73.0
+offset_top = 108.0
+offset_right = 448.0
+offset_bottom = 239.0
 theme_override_font_sizes/font_size = 64
-text = "That's your DP. The more you make, the better."
+text = "Use DP to buy from the shop."
 autowrap_mode = 3
-
-[node name="waitKeep" type="Control" parent="mainControl/bookNode"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="keep" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 642.0
-offset_top = 306.0
-offset_right = 1278.0
-offset_bottom = 370.0
-theme_override_font_sizes/font_size = 64
-text = "Keep pressing the button."
-
-[node name="waitBlip" type="Control" parent="mainControl/bookNode"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="hahaFunnyBlip" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 633.0
-offset_top = 323.0
-offset_right = 1269.0
-offset_bottom = 355.0
-theme_override_font_sizes/font_size = 64
-text = "don't stop"
-label_settings = SubResource("LabelSettings_v0l06")
-horizontal_alignment = 1
-
-[node name="waitExplainBlip" type="Control" parent="mainControl/bookNode"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="explainBlip" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 558.0
-offset_top = 279.0
-offset_right = 1342.0
-offset_bottom = 410.0
-theme_override_font_sizes/font_size = 64
-text = "You saw that?
-The button controls time."
-horizontal_alignment = 1
-
-[node name="explainBlip_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 558.0
-offset_top = 223.0
-offset_right = 1342.0
-offset_bottom = 421.0
-theme_override_font_sizes/font_size = 64
-text = "Slow down to observe the world.
-Or, go faster.
-Ignore it."
-horizontal_alignment = 1
-
-[node name="explainBlip_3" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 558.0
-offset_top = 279.0
-offset_right = 1342.0
-offset_bottom = 343.0
-theme_override_font_sizes/font_size = 64
-text = "Not that it matters."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="waitEnough" type="Control" parent="mainControl/bookNode"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="enough" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 558.0
-offset_top = 279.0
-offset_right = 1342.0
-offset_bottom = 343.0
-theme_override_font_sizes/font_size = 64
-text = "Enough of this."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="enough_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 558.0
-offset_top = 279.0
-offset_right = 1342.0
-offset_bottom = 343.0
-theme_override_font_sizes/font_size = 64
-text = "Let's make things more...
-interesting."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="waitDing" type="Control" parent="mainControl/bookNode"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="waitDing_2" type="Control" parent="mainControl/bookNode"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="shop" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
-visible = false
-layout_mode = 0
-offset_left = 558.0
-offset_top = 279.0
-offset_right = 1342.0
-offset_bottom = 410.0
-theme_override_font_sizes/font_size = 64
-text = "There.
-That'll do."
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="shop_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
@@ -235,22 +102,198 @@ offset_top = 297.0
 offset_right = 1425.0
 offset_bottom = 428.0
 theme_override_font_sizes/font_size = 64
-text = "Hold down the button for... let's say...
-Two seconds."
+text = "Hold down the button for 2 seconds."
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="shop_3" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
 visible = false
 layout_mode = 0
-offset_left = 509.0
-offset_top = 297.0
-offset_right = 1425.0
-offset_bottom = 428.0
+offset_left = 33.0
+offset_top = 477.0
+offset_right = 391.0
+offset_bottom = 608.0
 theme_override_font_sizes/font_size = 64
-text = "die"
+text = "This is the charge meter."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="shop_4" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 26.0
+offset_top = 406.0
+offset_right = 384.0
+offset_bottom = 604.0
+theme_override_font_sizes/font_size = 64
+text = "Quickly tap the button to fill it."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="shop_5" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 438.0
+offset_top = 166.0
+offset_right = 796.0
+offset_bottom = 431.0
+theme_override_font_sizes/font_size = 64
+text = "Hold the button for 1 second to buy an item."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="shop_6" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 404.0
+offset_top = 183.0
+offset_right = 848.0
+offset_bottom = 448.0
+theme_override_font_sizes/font_size = 64
+text = "The item bought depends on the charge meter's progress."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="shop_7" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 380.0
+offset_top = 192.0
+offset_right = 841.0
+offset_bottom = 457.0
+theme_override_font_sizes/font_size = 64
+text = "Fill the charge meter completely to close the shop."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="balls" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 736.0
+offset_top = 164.0
+offset_right = 1197.0
+offset_bottom = 429.0
+theme_override_font_sizes/font_size = 64
+text = "Now, balls."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="balls_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "Pressing the button as the ball enters the ring adds to a multiplier."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="balls_3" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "Keep a streak going to earn more DP."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="fight" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "One more thing."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="fight_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "Whenever the ring disappears, you will be in danger."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="fight_3" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "If this happens, spam the button."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="fight_4" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "It will shield you."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="work" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 1227.0
+offset_top = 154.0
+offset_right = 1688.0
+offset_bottom = 486.0
+theme_override_font_sizes/font_size = 64
+text = "Now."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="work_2" parent="mainControl/bookNode" instance=ExtResource("7_ixcuw")]
+visible = false
+layout_mode = 0
+offset_left = 736.0
+offset_top = 164.0
+offset_right = 1197.0
+offset_bottom = 429.0
+theme_override_font_sizes/font_size = 64
+text = "Get to work."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="control" type="Control" parent="mainControl/bookNode"]
+anchors_preset = 0
+offset_left = 736.0
+offset_top = 164.0
+offset_right = 776.0
+offset_bottom = 204.0
 
 [node name="dpLabel" parent="mainControl" instance=ExtResource("4_7f0s1")]
 layout_mode = 1
@@ -275,3 +318,5 @@ offset_bottom = 1062.0
 [connection signal="pushed" from="theButton" to="dpGenerator" method="generateDP"]
 [connection signal="pushed" from="theButton" to="bookNodeAdvancer" method="advance"]
 [connection signal="turnedToPage" from="mainControl/bookNode" to="mainControl/dpLabel" method="setVisibleOnPage"]
+
+[editable path="theButton"]
