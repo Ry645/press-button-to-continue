@@ -36,6 +36,8 @@ static func startUp():
 	startUpDictionary(characterToTimerEndDialogue, [orangeGirlTimerEndDialogue, greenGuyGeneralDialogue[1], redGuyGeneralDialogue[1], blueMomGeneralDialogue[1], grayGrandmaGeneralDialogue[1] ])
 	startUpDictionary(characterToDefeatDialogue, [orangeGirlDefeatDialogue, greenGuyGeneralDialogue[2], redGuyGeneralDialogue[2], blueMomGeneralDialogue[2], grayGrandmaGeneralDialogue[2] ])
 	startUpDictionary(characterToPeaceDialogue, [orangeGirlPeaceDialogue, greenGuyGeneralDialogue[3], redGuyGeneralDialogue[3], blueMomGeneralDialogue[3], grayGrandmaGeneralDialogue[3] ])
+	
+	convertToUsableArray(grayGrandmaPityDialogue)
 
 static func startUpDictionary(dictionary:Dictionary, dialogueArgs:Array[Array]):
 	for i in range(dialogueArgs.size()):
@@ -414,7 +416,7 @@ static var grayGrandmaPityDialogue:Array = [
 	"Jesus, it's like I'm pulling hair with you!",
 	"Yeah, I take the Lord's name in vain, whataboutit?",
 	"Oh well.",
-	"You've treated one of your mates well. I assume that's good enough.",
+	"You've treated at least one of your mates well. Surely, that's good enough.",
 	"Now, come downstairs for dinner.",
 	"That's an order.",
 ]

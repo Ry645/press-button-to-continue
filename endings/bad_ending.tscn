@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dut8kuomog05u"]
+
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_h6iac"]
+[ext_resource type="Script" uid="uid://d1wfdqo8102sx" path="res://endings/bad_ending.gd" id="2_h6iac"]
+
+[node name="bad" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_h6iac")
+script = ExtResource("2_h6iac")
+
+[node name="label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 412.0
+offset_right = 1728.0
+offset_bottom = 668.0
+theme_override_font_sizes/font_size = 256
+text = "ENDING 2: GRIEF "

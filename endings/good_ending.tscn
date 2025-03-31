@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://q32j80mbxsnv"]
+
+[ext_resource type="Theme" uid="uid://dxrsgk27njkyr" path="res://default_theme.tres" id="1_6aglj"]
+[ext_resource type="Script" uid="uid://dymyubc3vtofi" path="res://endings/ending.gd" id="1_tw167"]
+
+[node name="goodEnding" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_6aglj")
+script = ExtResource("1_tw167")
+
+[node name="label" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 272.0
+offset_top = 412.0
+offset_right = 1648.0
+offset_bottom = 668.0
+theme_override_font_sizes/font_size = 256
+text = "Ending 1: Rest"

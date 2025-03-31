@@ -10,6 +10,7 @@
 extends "res://bosses/1_defaultBoss/default_boss.gd"
 
 var NO_POLITICS:bool = false
+var willDie:bool = false
 
 func regularSpecialEffects():
 	match dialogueIndex:
@@ -27,3 +28,26 @@ func defeatFX():
 
 func peaceEndFX():
 	pass
+
+func endFight(state:int):
+	super.endFight(state)
+	
+	if state == 2:
+		if GameGlobal.bossesDefeated.size() < 4:
+			dialogueArray = DialogueData.grayGrandmaPityDialogue
+			setDialogue(0)
+		else:
+			willDie = true
+
+func dialogueDone():
+	if fightState != 0 && fightState != 1:
+		endGame()
+		return
+	
+	super.dialogueDone()
+
+func endGame():
+	if willDie:
+		get_tree().change_scene_to_file("res://endings/bad_ending.tscn")
+	else:
+		get_tree().change_scene_to_file("res://endings/good_ending.tscn")
