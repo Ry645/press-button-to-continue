@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpa0mr74dhp7"]
+
+[ext_resource type="PackedScene" uid="uid://cx7nx6r0yj3i1" path="res://bosses/1_defaultBoss/default_boss.tscn" id="1_ig8oy"]
+[ext_resource type="Script" uid="uid://dbdi5d7nh4bvf" path="res://bosses/blueMom/blue_mom.gd" id="2_x4aer"]
+[ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="3_a4wlw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eelt"]
+atlas = ExtResource("3_a4wlw")
+region = Rect2(0, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svxlu"]
+atlas = ExtResource("3_a4wlw")
+region = Rect2(128, 768, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e0es3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eelt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svxlu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="greenGuy" instance=ExtResource("1_ig8oy")]
+script = ExtResource("2_x4aer")
+dialogueCharacter = &"blueMom"
+
+[node name="boilSprite" parent="." index="0"]
+position = Vector2(0, -11)
+sprite_frames = SubResource("SpriteFrames_e0es3")
+frame_progress = 0.0
+
+[node name="textBubble" parent="." index="1"]
+specialCharactersAndWaitTimes = Array[Array]([[".", 0.6], [",", 0.2], [";", 0.4]])
+
+[node name="patience" parent="patienceBar" index="0"]
+currentVal = 150.0
+maxVal = 150.0
+
+[node name="betterLerpPositionOverTimeNode" parent="." index="7"]
+positionArr = Array[Vector2]([Vector2(960, 300), Vector2(1500, 300), Vector2(960, 300)])
+
+[editable path="patienceBar"]
+[editable path="bossTimer"]
+[editable path="bossTimer/timerLabel"]

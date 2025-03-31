@@ -9,9 +9,9 @@ static var shopItemData:Dictionary[StringName, ItemStruct] = {
 	"orangeBall" : ItemStruct.new("ORANGE BALL", 200.0, "res://shopItemSprites/orangeBallSprite.tscn", "res://balls/orangeBall/orange_ball.tscn"),
 	"orangeGirl" : ItemStruct.new("ALEXA", 1000.0, "res://shopItemSprites/z_orangeGirl.tscn", "res://bosses/1_defaultBoss/default_boss.tscn"),
 	"greenGuy" : ItemStruct.new("JEREMIAH", 2000.0, "res://shopItemSprites/z_greenGuy.tscn", "res://bosses/greenGuy/green_guy.tscn"),
-	"redGuy" : ItemStruct.new("AIDEN", 3000.0, "res://shopItemSprites/z_redGuy.tscn", ""),
-	"blueMom" : ItemStruct.new("SUSAN", 4000.0, "res://shopItemSprites/z_blueMom.tscn", ""),
-	"grayGrandma" : ItemStruct.new("LINDA", 5000.0, "res://shopItemSprites/z_grayGrandma.tscn", ""),
+	"redGuy" : ItemStruct.new("AIDEN", 3000.0, "res://shopItemSprites/z_redGuy.tscn", "res://bosses/redGuy/red_guy.tscn"),
+	"blueMom" : ItemStruct.new("SUSAN", 4000.0, "res://shopItemSprites/z_blueMom.tscn", "res://bosses/redGuy/blue_mom.tscn"),
+	"grayGrandma" : ItemStruct.new("LINDA", 5000.0, "res://shopItemSprites/z_grayGrandma.tscn", "res://bosses/redGuy/gray_grandma.tscn"),
 	
 }
 

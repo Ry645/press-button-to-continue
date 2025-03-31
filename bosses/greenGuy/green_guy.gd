@@ -1,4 +1,4 @@
-# duplicate this scene its script
+# duplicate this scene and its script
 # ShopData.shopItemData
 # DialogueData.startUp()
 # BossData.bossToBallVolleyPath

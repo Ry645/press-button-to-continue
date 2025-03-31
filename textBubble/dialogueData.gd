@@ -32,10 +32,10 @@ static func getTimerEndDialogue(key:StringName) -> Array:
 	return characterToTimerEndDialogue.get(key)
 
 static func startUp():
-	startUpDictionary(characterToDialogue, [orangeGirlDialogue, greenGuyGeneralDialogue[0]])
-	startUpDictionary(characterToTimerEndDialogue, [orangeGirlTimerEndDialogue, greenGuyGeneralDialogue[1]])
-	startUpDictionary(characterToDefeatDialogue, [orangeGirlDefeatDialogue, greenGuyGeneralDialogue[2]])
-	startUpDictionary(characterToPeaceDialogue, [orangeGirlPeaceDialogue, greenGuyGeneralDialogue[3]])
+	startUpDictionary(characterToDialogue, [orangeGirlDialogue, greenGuyGeneralDialogue[0], redGuyGeneralDialogue[0], blueMomGeneralDialogue[0], grayGrandmaGeneralDialogue[0] ])
+	startUpDictionary(characterToTimerEndDialogue, [orangeGirlTimerEndDialogue, greenGuyGeneralDialogue[1], redGuyGeneralDialogue[1], blueMomGeneralDialogue[1], grayGrandmaGeneralDialogue[1] ])
+	startUpDictionary(characterToDefeatDialogue, [orangeGirlDefeatDialogue, greenGuyGeneralDialogue[2], redGuyGeneralDialogue[2], blueMomGeneralDialogue[2], grayGrandmaGeneralDialogue[2] ])
+	startUpDictionary(characterToPeaceDialogue, [orangeGirlPeaceDialogue, greenGuyGeneralDialogue[3], redGuyGeneralDialogue[3], blueMomGeneralDialogue[3], grayGrandmaGeneralDialogue[3] ])
 
 static func startUpDictionary(dictionary:Dictionary, dialogueArgs:Array[Array]):
 	for i in range(dialogueArgs.size()):
