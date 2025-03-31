@@ -4,8 +4,14 @@ shop data with characters, spawn in, affect ring, ball handler, default boss,
 disappear shop, buy character, text bubble with dialogue, speech struct,
 array of speech structs, timer, button shield sprite and logic, projectiles, spawn projectiles, boss health,
 boss timer, button shake, boss regen, stop attacks at full health, movement, revert back to normal on boss done,
-reward ball modifier, make modifiers decrease on hit
+reward ball modifier, make modifiers decrease on hit, cross sprite on balls, story, undertones and subtext,
 
-F : all 5 boss attacks, cross sprite on balls, progress tutorial with book node, story, undertones and subtext, 2 endings, hourglass ending, house ending, price curve, dp balancing, if you listen to ONE family member then you get house ending
-S : pass over, polish, sound focus, maybe boss music, game page, reddit post asking for feedback
-U : look at reddit comments and change game
+No: hourglass ending, house ending, price curve, dp balancing, if you listen to ONE family member then you get house ending, "Shun your entire family to get the 2nd ending"
+
+U : dialogue
+    all 5 boss attacks
+    revamp tutorial
+    avius sprite
+    sam fiddling
+    balance dp
+    
