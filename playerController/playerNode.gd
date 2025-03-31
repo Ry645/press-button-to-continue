@@ -1,5 +1,8 @@
 extends Node2D
 
+func _ready() -> void:
+	GameGlobal.heIsComing.connect(Callable(self, "whenHeIsComing"))
+
 func _physics_process(delta: float) -> void:
 	inputProcess(delta)
 
@@ -11,3 +14,6 @@ func inputProcess(delta: float):
 	
 	if GameGlobal.debugMode && Input.is_action_just_pressed("ui_left"):
 		GameGlobal.heIsComing.emit()
+
+func whenHeIsComing():
+	Util.setEnabled(self, false)

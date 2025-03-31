@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://dv42av40nypkx"]
+[gd_scene load_steps=14 format=3 uid="uid://dv42av40nypkx"]
 
 [ext_resource type="Script" uid="uid://o3yqkaxdjegi" path="res://AVIUS_LASSUS/AVIUS_LASSUS.gd" id="1_k0bcd"]
 [ext_resource type="Texture2D" uid="uid://bon06bsup6loq" path="res://assets/sprites/mainSpriteSheet/mainSpriteSheet.png" id="2_h1qno"]
 [ext_resource type="PackedScene" uid="uid://djiyk1ylwbli0" path="res://boilSprite/boil_sprite.tscn" id="3_foetj"]
+[ext_resource type="PackedScene" uid="uid://3j33tl4q8vun" path="res://AVIUS_LASSUS/text_bubble_AVIUS.tscn" id="4_5g2wv"]
+[ext_resource type="FontFile" uid="uid://dfo2ac2ogdth1" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="5_b1wdn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_foetj"]
 atlas = ExtResource("2_h1qno")
@@ -37,10 +39,33 @@ animations = [{
 "speed": 18.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh4eq"]
+atlas = ExtResource("2_h1qno")
+region = Rect2(0, 1024, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhfnb"]
+atlas = ExtResource("2_h1qno")
+region = Rect2(128, 1024, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5g2wv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eh4eq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhfnb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
 [node name="AVIUS_LASSUS" type="Node2D"]
 script = ExtResource("1_k0bcd")
 
 [node name="background" type="TextureRect" parent="."]
+self_modulate = Color(0.49, 0.49, 0.49, 1)
 z_index = 2
 offset_left = -84.0
 offset_top = -63.0
@@ -48,8 +73,27 @@ offset_right = 2010.0
 offset_bottom = 1168.0
 texture = SubResource("AtlasTexture_foetj")
 
-[node name="boilSprite" parent="." instance=ExtResource("3_foetj")]
+[node name="node2d" type="Node2D" parent="."]
 z_index = 2
+
+[node name="boilSprite" parent="node2d" instance=ExtResource("3_foetj")]
 position = Vector2(960, 540)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_foetj")
+
+[node name="textBubble" parent="node2d" instance=ExtResource("4_5g2wv")]
+unique_name_in_owner = true
+offset_left = 1172.0
+offset_top = 190.0
+offset_right = 1172.0
+offset_bottom = 190.0
+
+[node name="animatedSprite2d" parent="node2d/textBubble/transform" index="0"]
+sprite_frames = SubResource("SpriteFrames_5g2wv")
+autoplay = ""
+
+[node name="text" parent="node2d/textBubble" index="1"]
+theme_override_fonts/font = ExtResource("5_b1wdn")
+theme_override_font_sizes/font_size = 40
+
+[editable path="node2d/textBubble"]

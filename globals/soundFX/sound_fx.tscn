@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://i6ih6difrjd3"]
+[gd_scene load_steps=30 format=3 uid="uid://i6ih6difrjd3"]
 
 [ext_resource type="Script" uid="uid://sxc83lepq62u" path="res://globals/soundFX/sound_fx.gd" id="1_qav0d"]
 [ext_resource type="PackedScene" uid="uid://b7fgu6ndumhb8" path="res://soundLayerNode/sound_layer_node.tscn" id="2_hyyev"]
@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://p14w1mwno68u" path="res://assets/audio/sfxr/attacc.wav" id="26_iaj11"]
 [ext_resource type="AudioStream" uid="uid://bk3mnqysd6ne" path="res://assets/audio/sfxr/defeatBoss.wav" id="27_0a0b5"]
 [ext_resource type="AudioStream" uid="uid://tgj3hjc7ldd" path="res://assets/audio/sfxr/timerEnd.wav" id="28_otfmy"]
+[ext_resource type="AudioStream" uid="uid://cbv7thnbt1vy2" path="res://assets/audio/sfxr/AVIUS_LASSUS.wav" id="29_otfmy"]
 
 [node name="soundFX" type="Node"]
 script = ExtResource("1_qav0d")
@@ -153,4 +154,8 @@ volume_db = -10.306
 [node name="timerEnd_15" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("28_otfmy")
 
-[node name="sound_16" type="AudioStreamPlayer" parent="."]
+[node name="AVIUS_LASSUS_16" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("29_otfmy")
+volume_db = -7.0
+
+[node name="sound_17" type="AudioStreamPlayer" parent="."]
