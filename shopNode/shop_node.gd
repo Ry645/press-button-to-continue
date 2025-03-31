@@ -4,6 +4,11 @@ class_name ShopNode
 var spacePriority = 0
 var shopOpen:bool = false
 
+@onready var queue: ShopQueue = $panel/queue
+
+var endItAll:bool = true
+var endGame:bool = false
+
 #func _process(delta: float) -> void:
 	#if GameGlobal.debugMode && Input.is_action_just_pressed("space"):
 		#open()
@@ -20,6 +25,7 @@ func _ready() -> void:
 	GameGlobal.connect("shopClosed", Callable(self, "close"))
 	
 	GameGlobal.setCombatEnabled.connect(Callable(self, "onSetCombatEnabled"))
+	GameGlobal.heIsComing.connect(Callable(self, "heCame"))
 	
 	visible = true
 	
@@ -50,3 +56,8 @@ func _on_move_timer_timeout() -> void:
 	
 	if !shopOpen:
 		$ballUnlockedNode.visible = false
+
+func heCame(yes:bool):
+	endGame = true
+	$panel/queue/label.text = "IDEAS"
+	$panel/restockPos/panel_2/label.text = "END IT ALL" if endItAll else "EXIT"

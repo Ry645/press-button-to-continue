@@ -39,6 +39,9 @@ func tryHover(args:Array = []):
 	storedBallAreas = allBallAreas
 
 func tryInteract(_args:Array = []):
+	if process_mode == ProcessMode.PROCESS_MODE_DISABLED:
+		return
+	
 	if storedBallAreas.size() > 0:
 		SoundFX.playAudioPlayer(8)
 	

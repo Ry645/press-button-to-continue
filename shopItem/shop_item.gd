@@ -17,7 +17,14 @@ func _ready() -> void:
 			textToAdd += " X"
 			break
 	
+	#TODO prevent duped bosses
+	var color = BallData.useless.get(itemData.displayName)
+	for name in GameGlobal.bossesEncountered:
+		if color == BallData.personToBallColor.get(name):
+			itemData = ShopData.shopItemDataGet("greenBall")
+	
 	$vBoxContainer_2/panel/itemNameLabel.text = itemData.displayName + textToAdd
+	editPrice()
 	$vBoxContainer_2/panel/priceLabel.text = str(int(itemData.baseCost)) + " DP"
 	
 	var scene:PackedScene = load(itemData.spritePath)
@@ -32,3 +39,8 @@ func setChargeAmount(orderInLine:int):
 	chargeAmount = orderInLine + 1
 	
 	$vBoxContainer/panelContainer_2/chargeReqPos/chargeReqSprite.setCharge(chargeAmount)
+
+func editPrice():
+	itemData = itemData.duplicate()
+	if GameGlobal.shopNodeRef.queue:
+		itemData.baseCost *= ShopData.getPriceModifier(GameGlobal.shopNodeRef.queue.boughtItems.size())

@@ -2,10 +2,10 @@ class_name BallData
 
 static var colorToStruct:Dictionary[StringName, BallStruct] = {
 	"green" : BallStruct.new(1.0, 0.2),
-	"red" : BallStruct.new(5.0, 2.0),
-	"blue" : BallStruct.new(2.0, 1.0),
-	"gray" : BallStruct.new(10.0, 3.0),
-	"orange" : BallStruct.new(20.0, 5.0),
+	"red" : BallStruct.new(5.0, 5.0),
+	"blue" : BallStruct.new(2.0, 10.0),
+	"gray" : BallStruct.new(10.0, 20.0),
+	"orange" : BallStruct.new(20.0, 15.0),
 }
 
 static var personToBallColor:Dictionary[StringName, StringName] = {
@@ -22,6 +22,14 @@ static var ballDisplayNameToBallColor:Dictionary[StringName, StringName] = {
 	"RED BALL" : "red",
 	"BLUE BALL" : "blue",
 	"GRAY BALL" : "gray",
+}
+
+static var useless:Dictionary[StringName, StringName] = {
+	"ALEXA" : "orange",
+	"JEREMIAH" : "green",
+	"AIDEN" : "red",
+	"SUSAN" : "blue",
+	"LINDA" : "gray",
 }
 
 static func colorToStructGet(key:StringName) -> BallStruct:

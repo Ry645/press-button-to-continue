@@ -37,7 +37,11 @@ func addItem():
 		data = ShopData.shopItemDataGet(debugTestItems[debugTestItemsIndex])
 		debugTestItemsIndex = (debugTestItemsIndex + 1) % debugTestItems.size()
 	
-	item_holder.add_child(shopItemScene.instantiate().withData(data)) # need item data with weights
+	var item = shopItemScene.instantiate().withData(data)
+	#HACK WARNING why
+	#if item is Boss:
+		#GameGlobal.bossesEncountered.append(item.dialogueCharacter)
+	item_holder.add_child(item) # need item data with weights
 
 func updateChargeOrder():
 	for i in range(item_holder.get_children().size()):
@@ -75,13 +79,20 @@ func buyItem(charge:int):
 		SoundFX.playLayerSoundNode(4)
 	
 	if charge == 5:
+		if get_parent().get_parent().endGame:
+			get_tree().change_scene_to_file("res://endings/bad_ending.tscn")
+		
 		restockShop()
-		#TODO play sound
+		SoundFX.playAudioPlayer(12)
 
 func restockShop():
 	#clear children to fill in with own
 	for child in item_holder.get_children():
 		child.queue_free()
+		#HACK
+		#if child.itemData:
+			#var color = BallData.useless.get(child.itemData.displayName)
+			#GameGlobal.bossesEncountered.erase(BallData.personToBallColor.find_key(color))
 		# prevent charge order bug
 		item_holder.remove_child(child)
 	#yahoo

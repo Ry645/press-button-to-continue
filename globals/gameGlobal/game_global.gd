@@ -10,6 +10,7 @@ var dpLabelRef:DpLabel
 var buttonRef:TheButton
 var combatEnabled:bool = false
 var bossesDefeated:Array[StringName]
+var bossesEncountered:Array[StringName]
 
 var rng = RandomNumberGenerator.new()
 
@@ -51,8 +52,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("pauseExecution") && debugMode:
-		SoundFX.getAudioPlayer(16).stream_paused = true
+	if Input.is_action_just_pressed("pauseExecution"):
 		breakpoint
 	if Input.is_action_just_pressed("ui_text_backspace") && debugMode:
 		print(get_tree().get_nodes_in_group("hasSpaceAction"))
@@ -130,10 +130,14 @@ func _on_set_combat_enabled(enabled:bool) -> void:
 
 ## 1 = timer, 2 = bad, 3 = good
 func _on_fight_end(state: int) -> void:
+	var boss:Boss = get_tree().get_nodes_in_group("boss")[0]
 	# adds boss if defeated
 	if state == 2:
-		var boss:Boss = get_tree().get_nodes_in_group("boss")[0]
 		bossesDefeated.append(boss.dialogueCharacter)
+		bossesEncountered.append(boss.dialogueCharacter)
 		for ball:Ball in get_tree().get_nodes_in_group("ball"):
 			if BallData.personToBallColor.get(boss.dialogueCharacter) == ball.ballColor:
 				ball.activateX()
+	
+	if state == 3:
+		bossesEncountered.append(boss.dialogueCharacter)

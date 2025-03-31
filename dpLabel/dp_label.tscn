@@ -15,7 +15,7 @@ statNodeRef = NodePath("dpStat")
 
 [node name="dpStat" parent="." instance=ExtResource("1_fyo01")]
 currentVal = 0.0
-maxVal = 6.942e+07
+maxVal = 6.942e+13
 
 [node name="label" type="Label" parent="."]
 layout_mode = 0
