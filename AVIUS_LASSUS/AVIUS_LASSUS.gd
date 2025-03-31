@@ -23,12 +23,17 @@ var elapsedTime:float = 0.0
 	40.112,
 ]
 var dialogue:Array
-var dialogueIndex:int = 0
+var dialogueIndex:int = 15
 var timeThreshold:float = 0.0
 
 var SPEAKING:bool = false
+var WORKING:bool = false
 
 func _ready() -> void:
+	if dialogueIndex != 0:
+		elapsedTime = times[dialogueIndex]
+	self_modulate.a = 0.0
+	
 	$node2d/boilSprite.stop()
 	$node2d/textBubble/transform/animatedSprite2d.stop()
 	%textBubble.visible = false
@@ -40,17 +45,27 @@ func _ready() -> void:
 
 # TODO change later to single words
 func _physics_process(delta: float) -> void:
+	$background.self_modulate.a = clampf((elapsedTime - 15.0) / 30.0, 0.0, 1.0)
+	#if elapsedTime >= 45.0:
+		#$background.self_modulate.a = 1.0
 	#if !$timer.is_stopped():
 		#return
 	
-	if !SPEAKING || dialogueIndex >= dialogue.size():
+	if !SPEAKING:
 		return
 	
 	elapsedTime += delta
 	
-	var timeAdd = 2.0
+	if WORKING:
+		return
+	
+	if dialogueIndex > dialogue.size():
+		WORKING = true
+		activateWork()
+	
+	var timeSet
 	if dialogueIndex < times.size():
-		timeAdd = times[dialogueIndex]
+		timeSet = times[dialogueIndex]
 	
 	if elapsedTime > timeThreshold:
 		#$timer.start()
@@ -58,6 +73,29 @@ func _physics_process(delta: float) -> void:
 		#await $timer.timeout
 		#SoundFX.getAudioPlayer(16).stream_paused = false
 		
+		if dialogueIndex >= dialogue.size():
+			dialogueIndex += 1
+			return
+		
 		%textBubble.setText(dialogue[dialogueIndex])
-		timeThreshold = timeAdd
+		timeThreshold = timeSet
 		dialogueIndex += 1
+
+func activateWork():
+	%textBubble.setText("")
+	addWork()
+	$workTimer.start()
+	$timeInWork.start()
+
+
+func _on_work_timer_timeout() -> void:
+	addWork()
+
+func addWork():
+	$node2d/textBubble/text.text += "WORK "
+	SoundFX.playAudioPlayer(17)
+	$workTimer.start($workTimer.wait_time / 1.1)
+	if $workTimer.wait_time < 0.01:
+		$workText.text += "WORK "
+	if $workTimer.wait_time < 0.001:
+		$workText.text += "WORK "
