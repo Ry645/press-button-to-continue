@@ -131,7 +131,6 @@ Susan
 "Um... sorry...",
 "I can’t say his name. It hurts.",
 "I’m a bad mother.",
-"",
 
 Timer
 "Wait...",

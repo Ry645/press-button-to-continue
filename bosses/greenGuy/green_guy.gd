@@ -5,6 +5,7 @@
 
 # self: boilSprite, dialogueCharacter
 # regularSpecialEffects(), timerEndFX(), defeatFX(), peaceEndFX()
+# lerpposition
 
 extends "res://bosses/1_defaultBoss/default_boss.gd"
 
