@@ -52,7 +52,7 @@ func tryInteract(_args:Array = []):
 	if peaceMode && boss.bossStart && boss.fightState == 0:
 		buttonPressesInPeaceMode += 1
 		$peaceModeButtonTimer.start()
-		if buttonPressesInPeaceMode >= 10:
+		if buttonPressesInPeaceMode >= 5:
 			#SOUND
 			GameGlobal.setPeaceMode.emit(false)
 			GameGlobal.alterPatience.emit(-70.0)

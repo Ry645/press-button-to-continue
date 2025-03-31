@@ -25,4 +25,6 @@ func defeatFX():
 	pass
 
 func peaceEndFX():
-	pass
+	match dialogueIndex:
+		2:
+			willCutNextLineOff = true

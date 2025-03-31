@@ -217,4 +217,5 @@ func _on_patience_reached_max() -> void:
 func _on_text_bubble_text_done() -> void:
 	if willCutNextLineOff:
 		willCutNextLineOff = false
+		await get_tree().create_timer(0.5).timeout
 		advanceDialogue()

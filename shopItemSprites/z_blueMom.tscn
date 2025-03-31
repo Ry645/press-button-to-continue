@@ -27,4 +27,4 @@ animations = [{
 [node name="boilSprite" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_52y3o")
 autoplay = "default"
-frame_progress = 0.0483344
+frame_progress = 0.767976

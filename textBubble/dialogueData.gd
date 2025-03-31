@@ -226,7 +226,7 @@ static var greenGuyGeneralDialogue:Array[Array] = [
 	[
 		"oh wait what’s that?",
 		"ohhhhhhhhh you have a pollen allergy riiiiiiiight",
-		"lordy why hasn’t dad gotten- [skip]",
+		"lordy why hasn’t dad gotten—", #2
 		"oh",
 		"um",
 		"uh",
@@ -252,18 +252,22 @@ static var greenGuyGeneralDialogue:Array[Array] = [
 static var redGuyGeneralDialogue:Array[Array] = [
 	
 	[
+		1.0,
 		"Hi.",
 	],
 	
 	[
+		1.0,
 		"Bye.",
 	],
 	
 	[
+		2.0,
 		"You’re just like Dad.",
 	],
 	
 	[
+		1.0,
 		"Help Mom from now on. Okay?",
 	],
 	
@@ -293,6 +297,7 @@ static var blueMomGeneralDialogue:Array[Array] = [
 	],
 	
 	[
+		2.0,
 		"...",
 		"No, you’re not like him, you’re not like him, you’re not like him",
 		"No, you’d stay here, you’d stay here, you’d stay here",
@@ -380,11 +385,13 @@ static var grayGrandmaGeneralDialogue:Array[Array] = [
 	],
 	
 	[
+		2.0,
 		"...",
 		"May God have mercy on your soul.",
 	],
 	
 	[
+		1.0,
 		"I'm not morbid? Seriously?",
 		"Why, your generation says the wildest things nowadays.",
 		"...I like it. It gives character.",
