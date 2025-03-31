@@ -37,6 +37,8 @@ signal setPeaceMode(mode:bool)
 ## 0 = try again, 1 = bad, 2 = good
 signal fightEnd(state:int)
 
+signal heIsComing
+
 func _ready() -> void:
 	initClasses()
 	

@@ -5,12 +5,13 @@ disappear shop, buy character, text bubble with dialogue, speech struct,
 array of speech structs, timer, button shield sprite and logic, projectiles, spawn projectiles, boss health,
 boss timer, button shake, boss regen, stop attacks at full health, movement, revert back to normal on boss done,
 reward ball modifier, make modifiers decrease on hit, cross sprite on balls, story, undertones and subtext, all 5 boss attacks
+revamp tutorial, 
 
 No: hourglass ending, house ending, price curve, dp balancing, if you listen to ONE family member then you get house ending, "Shun your entire family to get the 2nd ending"
 
 U : dialogue
-    revamp tutorial
     avius sprite
+    ultrakill text
     sam fiddling
     balance dp
     shop progression

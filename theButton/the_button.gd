@@ -14,6 +14,7 @@ func _ready() -> void:
 	GameGlobal.connect("shopDeclinePurchase", Callable(self, "onShopDecline"))
 	
 	GameGlobal.alterPatience.connect(Callable(self, "onAlterPatience"))
+	GameGlobal.heIsComing.connect(Callable(self, "whenHeIsComing"))
 	
 	print($ballRing.global_position)
 
@@ -119,3 +120,8 @@ func onAlterPatience(patience:float):
 	if patience > 0:
 		$transform/shakeParentNode.applyShake()
 		SoundFX.playAudioPlayer(11)
+
+func whenHeIsComing():
+	GameGlobal.setCombatEnabled.emit(true)
+	GameGlobal.setPeaceMode.emit(true)
+	Util.setEnabled(self, false)

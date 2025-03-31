@@ -15,6 +15,7 @@ func _ready() -> void:
 		$dpStat.reset(debugDp)
 	
 	GameGlobal.setPeaceMode.connect(Callable(self, "onSetPeaceMode"))
+	GameGlobal.heIsComing.connect(Callable(self, "whenHeIsComing"))
 
 func _onUpdate(_currentVal, _minVal, _maxVal):
 	$label.text = "DP: " + str(int(_currentVal))
@@ -34,3 +35,9 @@ func setVisibleOnPage(page:int):
 
 func onSetPeaceMode(mode:bool):
 	Util.setEnabled(self, !mode)
+
+func whenHeIsComing():
+	Util.setEnabled(self, false)
+	# needed to fix bug
+	await get_tree().physics_frame
+	Util.setEnabled(self, false)

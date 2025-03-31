@@ -12,6 +12,12 @@ extends "res://bosses/1_defaultBoss/default_boss.gd"
 var NO_POLITICS:bool = false
 var willDie:bool = false
 
+func _ready() -> void:
+	super._ready()
+	
+	if GameGlobal.debugMode:
+		willDie = true
+
 func regularSpecialEffects():
 	match dialogueIndex:
 		4:
@@ -42,12 +48,11 @@ func endFight(state:int):
 func dialogueDone():
 	if fightState != 0 && fightState != 1:
 		endGame()
-		return
 	
 	super.dialogueDone()
 
 func endGame():
 	if willDie:
-		get_tree().change_scene_to_file("res://endings/bad_ending.tscn")
+		GameGlobal.heIsComing.emit()
 	else:
 		get_tree().change_scene_to_file("res://endings/good_ending.tscn")
