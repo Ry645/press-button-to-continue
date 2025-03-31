@@ -9,8 +9,15 @@
 
 extends "res://bosses/1_defaultBoss/default_boss.gd"
 
+var NO_POLITICS:bool = false
+
 func regularSpecialEffects():
-	pass
+	match dialogueIndex:
+		4:
+			startBoss()
+		21:
+			if NO_POLITICS:
+				advanceDialogue()
 
 func timerEndFX():
 	pass

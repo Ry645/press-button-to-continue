@@ -10,7 +10,9 @@
 extends "res://bosses/1_defaultBoss/default_boss.gd"
 
 func regularSpecialEffects():
-	pass
+	match dialogueIndex:
+		2:
+			startBoss()
 
 func timerEndFX():
 	pass
