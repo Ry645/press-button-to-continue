@@ -10,8 +10,8 @@ static var shopItemData:Dictionary[StringName, ItemStruct] = {
 	"orangeGirl" : ItemStruct.new("ALEXA", 1000.0, "res://shopItemSprites/z_orangeGirl.tscn", "res://bosses/1_defaultBoss/default_boss.tscn"),
 	"greenGuy" : ItemStruct.new("JEREMIAH", 2000.0, "res://shopItemSprites/z_greenGuy.tscn", "res://bosses/greenGuy/green_guy.tscn"),
 	"redGuy" : ItemStruct.new("AIDEN", 3000.0, "res://shopItemSprites/z_redGuy.tscn", "res://bosses/redGuy/red_guy.tscn"),
-	"blueMom" : ItemStruct.new("SUSAN", 4000.0, "res://shopItemSprites/z_blueMom.tscn", "res://bosses/redGuy/blue_mom.tscn"),
-	"grayGrandma" : ItemStruct.new("LINDA", 5000.0, "res://shopItemSprites/z_grayGrandma.tscn", "res://bosses/redGuy/gray_grandma.tscn"),
+	"blueMom" : ItemStruct.new("SUSAN", 4000.0, "res://shopItemSprites/z_blueMom.tscn", "res://bosses/blueMom/blue_mom.tscn"),
+	"grayGrandma" : ItemStruct.new("LINDA", 5000.0, "res://shopItemSprites/z_grayGrandma.tscn", "res://bosses/grayGrandma/gray_grandma.tscn"),
 	
 }
 

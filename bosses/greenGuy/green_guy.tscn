@@ -37,7 +37,7 @@ sprite_frames = SubResource("SpriteFrames_q8o8t")
 frame_progress = 0.0
 
 [node name="textBubble" parent="." index="1"]
-specialCharactersAndWaitTimes = Array[Array]([[".", 0.6], [",", 0.2], [";", 0.4]])
+specialCharactersAndWaitTimes = Array[Array]([[".", 0.6], [",", 0.2], [";", 0.4], ["—", 0.2]])
 
 [node name="patience" parent="patienceBar" index="0"]
 currentVal = 150.0
